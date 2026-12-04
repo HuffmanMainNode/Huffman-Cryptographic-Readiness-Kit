@@ -100,7 +100,7 @@ def _algorithm(category: str, evidence: str) -> tuple[str, dict] | None:
 def _protocol(category: str, evidence: str) -> tuple[str,dict] | None:
     text=evidence or ""
     if category=="TLS":
-        match=re.search(r"TLSv?1\.([0-3])",text,re.I)
+        match=re.search(r"TLS\s*v?\s*1\.([0-3])",text,re.I)
         version="1."+match.group(1) if match else "unknown"
         return "TLS "+version,{"type":"tls","version":version}
     if category=="SSL":
