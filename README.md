@@ -68,6 +68,7 @@ hcrk profile validate profiles/cnsa-2/profile.json
 hcrk profile validate profiles/general-nist/profile.json
 hcrk transition validate ./transition-record.json
 hcrk tls example.org --port 443 --output tls-observation.json
+hcrk tls-matrix example.org --port 443 --output tls-matrix.json
 ```
 
 Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).

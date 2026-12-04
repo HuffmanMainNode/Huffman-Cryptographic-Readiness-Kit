@@ -29,3 +29,14 @@ def test_scan_cli_cyclonedx_export(tmp_path: Path):
     assert data["bomFormat"] == "CycloneDX"
     assert data["specVersion"] == "1.7"
     assert data["components"][0]["cryptoProperties"]["assetType"] == "algorithm"
+
+
+def test_tls_matrix_cli_writes_report(tmp_path: Path, monkeypatch):
+    import hcrk.cli as cli
+    output = tmp_path / "tls-matrix.json"
+    monkeypatch.setattr(cli, "inspect_tls_matrix", lambda host, port, timeout: {
+        "target": {"host": host, "port": port}, "summary": {"versions_negotiated": 0}
+    })
+    assert cli.main(["tls-matrix", "example.invalid", "--output", str(output)]) == 0
+    data = json.loads(output.read_text(encoding="utf-8"))
+    assert data["target"]["host"] == "example.invalid"

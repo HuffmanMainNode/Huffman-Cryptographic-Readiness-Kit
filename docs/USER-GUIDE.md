@@ -62,6 +62,10 @@ The validator fails closed on unknown profile identifiers, missing required algo
 
 Use `hcrk transition validate ./transition-record.json` to check migration state, profile scope, review dates, and evidence gates. A CNSA 1.0 interim record must name a CNSA 2.0 target, include an expiry, risk owner, approval reference, and compensating controls, and explicitly claim `interim-not-cnsa2`. A `pqc-verified` record must identify an independent verifier distinct from the implementer and cite verification evidence. This is a record validator, not an evidence authenticator or migration engine. It never authorizes deployment.
 
+## Probe TLS 1.2 and TLS 1.3 separately
+
+Use `hcrk tls-matrix example.org --port 443 --output tls-matrix.json` to attempt one independently constrained handshake for TLS 1.2 and one for TLS 1.3. The report records each outcome separately and retains failures rather than treating one failed attempt as proof that a protocol is unsupported. The standard Python SSL API used here does not expose the negotiated TLS named group, so PQC/hybrid key exchange status is explicitly `unknown`. This is not a complete TLS audit. Only probe systems you own or are authorized to assess.
+
 ## Inspect one TLS endpoint
 
 Only inspect systems you own or are authorized to assess.

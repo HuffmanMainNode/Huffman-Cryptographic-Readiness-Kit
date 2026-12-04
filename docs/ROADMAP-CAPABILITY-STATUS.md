@@ -7,6 +7,7 @@ Last updated: 2026-12-04
 | Local source/configuration text scan | Implemented, initial | Regex plus Python AST import/call discovery; deterministic triage bands; bounded files and secret-file exclusions |
 | JSON source discovery report | Implemented, initial | Schema 1.0; review excerpts before sharing |
 | Explicit single TLS endpoint observation | Implemented, initial | Platform trust and local Python/OpenSSL; one negotiated connection |
+| TLS 1.2/1.3 version matrix | Implemented, initial | Independent constrained handshakes; named group and hybrid KEX remain unknown through Python ssl API |
 | Offline dependency manifest inventory | Implemented, initial | Python project/requirements, npm package.json, Rust Cargo.toml, Go go.mod; no registry access or CVE verdicts |
 | X.509 certificate metadata inventory | Implemented, initial | Optional cryptography parser; PEM/DER metadata only; no private-key parsing or chain validation |
 | General NIST PQC planning profile | Draft guidance, validator implemented | Family-level checks only; not an approved operational policy |
