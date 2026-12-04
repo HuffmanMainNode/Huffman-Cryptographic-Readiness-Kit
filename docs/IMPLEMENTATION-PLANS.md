@@ -1,10 +1,12 @@
 # Implementation Plans for Remaining Capabilities
 
-Status: design and acceptance criteria. This document does not claim that planned components are implemented.
+Status: implementation plans for remaining capabilities. Existing initial implementations are marked explicitly below; this document does not claim production readiness.
 
 The first release is a local-first discovery and planning tool. Production migration and cryptographic operations are separate, later capabilities requiring independent review.
 
 ## 1. Asset and cryptographic inventory
+
+**Current implementation:** bounded regex/Python-AST discovery, CycloneDX 1.7 CBOM export, offline dependency-manifest inventory, and a local asset-record validator exist. These are initial local tools, not enterprise-wide or dynamic asset discovery.
 
 **Goal:** Normalize assets and cryptographic uses from local files, operating-system inventories, cloud exports supplied by the operator, network observations, and vendor records.
 
@@ -19,6 +21,8 @@ The first release is a local-first discovery and planning tool. Production migra
 
 ## 2. TLS and protocol assessment
 
+**Current implementation:** single-endpoint TLS observation, constrained TLS 1.2/1.3 probes, and pre-auth SSH KEXINIT inspection exist. Negotiated hybrid key exchange and named-group reporting remain unavailable through the current standard-library TLS interface.
+
 **Goal:** Determine observed TLS versions, negotiated cipher suite, peer certificate chain, certificate validity, and whether an approved hybrid/PQC key exchange is actually negotiated.
 
 **Design:**
@@ -31,6 +35,8 @@ The first release is a local-first discovery and planning tool. Production migra
 **Acceptance:** repeatable test server fixtures; hostname verification; trust-chain handling; explicit timeout and scope; protocol negotiation evidence; negative tests for unsupported providers.
 
 ## 3. Certificate, CA, PKI, and trust-root inventory
+
+**Current implementation:** PEM/DER X.509 metadata inventory exists as an optional-parser feature. It does not validate chains, enumerate OS trust stores, or inspect CA infrastructure.
 
 **Goal:** Inventory certificates and trust stores without exposing private key material.
 
@@ -46,6 +52,8 @@ The first release is a local-first discovery and planning tool. Production migra
 
 ## 4. Software, firmware, and hardware roots of trust
 
+**Current implementation:** an evidence-record validator checks firmware signing, LMS/XMSS and FIPS references, secure-boot declarations, and hardware-root metadata. It does not collect device state or cryptographically verify firmware.
+
 **Goal:** Build a hardware and firmware readiness register that identifies updateability and vendor evidence.
 
 **Design:**
@@ -59,6 +67,8 @@ The first release is a local-first discovery and planning tool. Production migra
 **Acceptance:** vendor-neutral import schema; evidence attachment references; unknown-state handling; test fixtures for upgradeable, unsupported, and unknown devices.
 
 ## 5. Vendor readiness and procurement
+
+**Current implementation:** a local vendor-evidence validator exists. No vendor database or external claim-verification service exists.
 
 **Goal:** Let organizations request consistent evidence from vendors.
 
@@ -76,6 +86,8 @@ The first release is a local-first discovery and planning tool. Production migra
 
 ## 6. Non-upgradable systems and remediation exceptions
 
+**Current implementation:** a remediation-exception validator checks required ownership, review, controls, and evidence fields. It does not accept risk or enforce remediation.
+
 **Goal:** Track systems that cannot meet a selected profile.
 
 **Required fields:** asset ID, affected cryptographic use, algorithm, data lifetime, criticality, exposure, vendor support response, reason upgrade is blocked, compensating controls, owner, review date, target retirement date, and residual-risk acceptance authority.
@@ -83,6 +95,8 @@ The first release is a local-first discovery and planning tool. Production migra
 **Acceptance:** exception records require an owner and review date; overdue exceptions are reported; no automated acceptance of risk.
 
 ## 7. Migration planning and controlled execution
+
+**Current implementation:** transition-state and migration-plan validators exist, including CNSA 1.0 interim states and approval/rollback/verification fields. No migration execution engine exists.
 
 **Goal:** Generate plans before any cryptographic change is attempted.
 
@@ -103,6 +117,8 @@ The first release is a local-first discovery and planning tool. Production migra
 
 ## 8. Independent verification and audit
 
+**Current implementation:** offline bundle integrity verification and a local agent-authorization audit ledger exist. Neither is an independent verifier of cryptographic migration outcomes.
+
 **Goal:** Ensure an operator or agent cannot self-certify its own work.
 
 **Design:**
@@ -116,6 +132,8 @@ The first release is a local-first discovery and planning tool. Production migra
 **Acceptance:** tamper-evident report format; negative tests for missing evidence, stale evidence, mismatched hashes, and false completion claims.
 
 ## 9. Agent identity and authorization
+
+**Current implementation:** signed Ed25519 policy/request/approval evaluation, default-deny scoped permissions, non-overridable deny actions, a local SQLite hash-chain audit, and transactional nonce uniqueness exist. The evaluator does not enforce decisions at the actual execution boundary.
 
 **Goal:** Permit AI-assisted analysis without allowing agents to self-authorize.
 
@@ -143,6 +161,8 @@ The first release is a local-first discovery and planning tool. Production migra
 **Acceptance:** documented restore drills, evidence manifests, and negative tests for incomplete or corrupted backups.
 
 ## 11. Offline packaging and release provenance
+
+**Current implementation:** local wheel/sdist bundle building, SHA-256 manifest generation, offline verification, and CI installation smoke tests exist. Bundles are unsigned; reproducible builds and cross-platform release bundles remain outstanding.
 
 **Goal:** Distribute reproducible, inspectable packages without a hosted HCRK service.
 

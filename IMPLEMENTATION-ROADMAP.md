@@ -1,102 +1,137 @@
 # Implementation Roadmap
 
-This roadmap is staged to avoid building a large, untestable monolith. Each stage must produce a working, independently testable checkpoint.
+Last reconciled: 2026-12-04
 
-## Stage 0: Foundation and requirements
+HCRK is currently an **alpha discovery, evidence-validation, and planning toolkit**. It is not a cryptographic library, production migration engine, FIPS-validated module, or certified compliance product.
 
-- [x] Establish repository and project scope.
-- [x] Record initial architecture and threat model.
-- [x] Map public NSA transition workstreams to proposed capabilities.
-- [ ] Verify and pin primary-source references and revisions.
-- [x] Select Apache License 2.0 (approved 2026-12-04).
-- [ ] Define supported operating systems and minimum runtime versions.
-- [ ] Define contribution, release, and security-review processes.
+## Stage 0: Requirements and architecture
 
-**Exit gate:** requirements are source-linked, scoped, and reviewed; project license and support boundaries are explicit.
+- [x] Establish local-first, offline-first project scope.
+- [x] Document threat model, trust boundaries, and agent governance.
+- [x] Map public NSA PQC transition workstreams to HCRK requirements.
+- [x] Separate general NIST planning from the CNSA 2.0 NSS reference profile.
+- [x] Select Apache License 2.0.
+- [ ] Re-verify and pin primary-source references and revisions as a release gate.
+- [ ] Publish a formally versioned support policy and contribution/security-review process.
 
-## Stage 1: Read-only cryptographic inventory
+## Stage 1: Read-only discovery and inventory
 
-- [x] Publish initial inventory field documentation and report contracts.
-- [ ] Enforce formal JSON Schema validation for every emitted report.
-- [x] Add initial local text-pattern discovery.
-- [x] Add offline dependency manifest inventory for Python, npm, Rust, and Go.
-- [x] Add explicit single-endpoint TLS observation.
-- [x] Add initial local text-pattern discovery.
-- [x] Add offline dependency manifest inventory for Python, npm, Rust, and Go.
-- [x] Add TLS endpoint inspection as an optional, explicitly invoked adapter.
-- [ ] Implement certificate discovery with a vetted X.509 parser.
-- Record algorithm, protocol, product/version, owner, source, timestamp, confidence, and limitations.
-- [x] Publish initial asset, vendor, remediation-exception, and migration-plan schema drafts.
-- [x] Document global locale, timestamp, encoding, and data-minimization rules.
-- [x] Document designs and acceptance criteria for all remaining major capability areas.
-- Add deterministic fixtures and tests.
-- Produce a local report without changing the inspected system.
+**Implemented, initial:**
+- [x] Bounded local text/regex and Python AST source discovery with confidence and triage fields.
+- [x] Offline dependency-manifest inventory for Python, npm, Rust, and Go.
+- [x] Explicit single-endpoint TLS observation and TLS 1.2/1.3 constrained-version probes.
+- [x] SSH KEXINIT advertisement inspection before authentication.
+- [x] PEM/DER X.509 certificate metadata inventory using an optional maintained parser.
+- [x] CycloneDX 1.7 CBOM export for recognized static algorithm, protocol, and certificate references.
+- [x] Local asset, vendor-readiness, remediation-exception, and migration-plan record validators.
+- [x] General NIST and strict CNSA 2.0 profile validation.
+- [x] Firmware-signing and hardware-root evidence-record validation.
 
-**Exit gate:** repeatable scans, no secret collection, transparent coverage and false-negative limitations.
+**Still outstanding:**
+- [ ] Validate every emitted report against its published schema at runtime.
+- [ ] Add CA, operating-system trust-store, certificate-chain, and revocation inventory.
+- [ ] Add platform collectors for Linux, Windows, and macOS.
+- [ ] Validate discovery against representative real-world repositories and applications with documented false-positive/false-negative analysis.
+- [ ] Add authorized network-scope controls and imported external scan-result support.
+- [ ] Determine and report negotiated TLS named groups and hybrid key exchange through vetted providers; the current Python TLS API cannot establish this.
 
-See [detailed implementation plans](docs/IMPLEMENTATION-PLANS.md), [schema catalog](docs/SCHEMA-CATALOG.md), and [global operations rules](docs/GLOBAL-OPERATIONS.md).
+**Exit gate:** reproducible read-only scans, explicit scope, schema-validated outputs, no secret collection, and measured coverage limitations.
 
-## Stage 2: Risk and migration planning
+## Stage 2: Risk assessment and migration planning
 
-- Add explicit data lifetime, criticality, exposure, dependency, and upgradeability fields.
-- Create explainable prioritization rules.
-- Build plan output with prerequisites, dependencies, rollback, recovery, and approvals.
-- Add separate general NIST and CNSA 2.0 profile schemas.
-- Add profile validation and policy tests.
+**Implemented, initial:**
+- [x] Explicit CNSA 1.0 interim and hybrid-transition state values.
+- [x] Migration-plan record validation, approval gates, rollback fields, and independent-verification requirements.
+- [x] Non-upgradable system exception-record validation with ownership, review, controls, and evidence fields.
 
-**Exit gate:** plan generation is deterministic and does not execute changes.
+**Still outstanding:**
+- [ ] Build deterministic risk prioritization using exposure, data lifetime, criticality, dependency reach, and upgradeability.
+- [ ] Generate complete migration plans from validated asset inventories.
+- [ ] Model data-at-rest, data-in-transit, code-signing, firmware-signing, PKI, and identity migration as separate workstreams.
+- [ ] Validate profile applicability and policy exceptions against the actual system scope.
 
-## Stage 3: Verification and evidence
+**Exit gate:** deterministic plans with evidence, dependencies, owners, recovery, rollback, and explicit approval. Planning must not execute changes.
 
-- Define migration manifest and evidence schemas.
-- Verify signatures, certificate chains, configuration, protocol negotiation, and file integrity through established libraries.
-- Bind evidence to tool version, policy version, inputs, and commit/release identity.
-- Add tamper-evidence and export tests.
+## Stage 3: Independent verification and evidence
 
-**Exit gate:** verifier can independently detect intentionally incorrect or incomplete results in test fixtures.
+**Implemented, initial:**
+- [x] Offline bundle SHA-256 manifest generation and verification.
+- [x] Signed Ed25519 policy, agent-request, and human-approval verification.
+- [x] Local SQLite hash-chained authorization audit with transactional nonce uniqueness.
 
-## Stage 4: Controlled migration adapters
+**Still outstanding:**
+- [ ] Build an independent migration verifier for configuration, certificate chains, signatures, protocol negotiation, ciphertext integrity, and provider evidence.
+- [ ] Bind evidence to exact inputs, tool versions, policy versions, source commit, and release identity.
+- [ ] Add externally anchored audit-ledger heads and tamper-evident evidence export.
+- [ ] Validate all report and evidence outputs against published schemas.
 
-- Select maintained cryptographic providers and document version/support status.
-- Define narrow adapter interfaces.
-- Implement test-only key establishment and data re-encryption workflows first.
-- Test interruption, rollback, nonce handling, metadata authentication, and recovery.
-- Require explicit operator authorization before any production operation.
+**Exit gate:** the verifier independently detects intentionally incorrect, incomplete, stale, or tampered migration results.
 
-**Exit gate:** no production use until external review, supported-provider validation, and documented recovery tests are complete.
+## Stage 4: Controlled cryptographic migration
+
+- [ ] Select and pin maintained cryptographic providers and document supported versions.
+- [ ] Define narrow provider adapter contracts for ML-KEM, ML-DSA, SLH-DSA, symmetric AEAD, and key management.
+- [ ] Implement isolated test workflows before production-capable adapters.
+- [ ] Implement key re-wrapping and full data re-encryption as distinct operations.
+- [ ] Test nonce uniqueness, key separation, authenticated metadata, interruption, rollback, backup restoration, and recovery.
+- [ ] Require human authorization and independent verification before old keys or trust anchors can be retired.
+
+**Exit gate:** no production operation until provider validation, independent security review, and recovery testing are complete. HCRK must not implement homegrown cryptographic primitives.
 
 ## Stage 5: PKI, firmware, hardware, and vendor readiness
 
-- Inventory CAs, trust roots, certificate chains, code-signing and firmware-signing paths.
-- Track vendor statements and product-specific PQC support with citations and dates.
-- Assess hardware roots of trust and immutable firmware constraints.
-- Produce non-upgradable system plans, including segmentation and replacement options.
+**Implemented, initial:**
+- [x] X.509 certificate metadata inventory.
+- [x] Vendor readiness evidence-record validator.
+- [x] Firmware signing and hardware-root evidence-record validator, including LMS/XMSS and FIPS reference checks.
+- [x] Non-upgradable system exception records.
+
+**Still outstanding:**
+- [ ] CA and trust-store collectors for supported operating systems.
+- [ ] Certificate-chain validation and revocation evidence through vetted libraries.
+- [ ] TPM, secure-element, HSM, measured-boot, and secure-boot collectors.
+- [ ] Firmware signature verification adapters for supported signing formats, including vetted LMS/XMSS implementations.
+- [ ] Product-specific vendor evidence database with dated, source-linked claims.
+- [ ] Hardware replacement, acquisition, and end-of-support planning.
 
 ## Stage 6: Agent security and integrations
 
-- Define agent identity and capability schemas.
-- Implement deny-by-default tool authorization and auditable approvals.
-- Treat retrieved content as untrusted data and defend against prompt injection.
-- Integrate external Huffman projects only through verified interfaces and explicit repository review.
-- Do not copy or modify other repositories without authorization.
+**Implemented, initial:**
+- [x] Ed25519-signed policy, agent request, and separate human approval documents.
+- [x] Default-deny action/resource/scope checks.
+- [x] Non-overridable denial for key export, audit disablement, policy self-modification, trust-anchor removal, cryptographic downgrade, and security-control disablement.
+- [x] Separate human approval for high-impact operations.
+- [x] Local SQLite hash-chain audit and transactional nonce replay protection.
 
-## Stage 7: Portable release
+**Still outstanding:**
+- [ ] Enforce decisions at actual tool, process, API, and operating-system boundaries.
+- [ ] Add distributed identity and replay coordination for multi-host deployments.
+- [ ] Add independent external anchoring of audit-ledger heads.
+- [ ] Integrate other Huffman projects only through verified interfaces and explicit repository review.
 
-- Produce offline installation bundles.
-- Pin dependencies and generate software bills of materials.
-- Add reproducible build checks where feasible.
-- Sign release artifacts and publish verification instructions.
-- Test clean installation on supported Linux and Windows environments.
+## Stage 7: Portable and verifiable release
+
+**Implemented, initial:**
+- [x] Local wheel/source-distribution bundle builder.
+- [x] SHA-256 artifact manifest and offline bundle verifier.
+- [x] CI build, verification, and fresh-virtual-environment offline installation on Python 3.11, 3.12, and 3.13.
+
+**Still outstanding:**
+- [ ] Reproducible build verification.
+- [ ] Signed release artifacts and independently distributed publisher trust roots.
+- [ ] Complete SBOM generation for HCRK's own release artifacts.
+- [ ] Platform-specific offline bundles and clean-install tests on Windows and macOS.
+- [ ] Publish a versioned release with signatures, checksums, support matrix, and review evidence.
 
 ## Release discipline
 
-A feature is not complete because documentation describes it. Every release must state:
-- implemented components;
+Every release must state:
+- implemented components and exact limitations;
 - tests actually executed and their results;
-- platforms tested;
-- known limitations;
-- cryptographic provider and version information;
+- platforms and providers tested;
+- source commit and dependency versions;
 - independent review status;
-- reproducible artifact hashes and signature-verification instructions, when available.
+- unsigned/signed status and verification procedure;
+- known false-positive and false-negative boundaries.
 
-Never fabricate test results, scan data, vulnerability records, or external validation.
+A schema, design, or policy document does not count as an operational engine. Never claim NSA endorsement, FIPS validation, regulatory compliance, quantum-proof security, or AI-proof security without the relevant independent evidence.

@@ -14,7 +14,6 @@ Last updated: 2026-12-04
 | X.509 certificate metadata inventory | Implemented, initial | Optional cryptography parser; PEM/DER metadata only; no private-key parsing or chain validation |
 | General NIST PQC planning profile | Draft guidance, validator implemented | Family-level checks only; not an approved operational policy |
 | CNSA 2.0 reference profile | Draft reference, strict validator implemented | Enforces declared ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS reference list; not deployment authorization |
-| CycloneDX 1.7 CBOM export | Implemented, initial | Converts heuristic algorithm/protocol references; preserves unmapped references as metadata; no runtime-use proof |
 
 | Asset inventory normalization | Local record validator implemented, initial | Validates normalized records and duplicate IDs; no enterprise-wide connectors or discovery engine |
 | CA, PKI, and trust-store inventory | Design only | No CA inventory or trust-store collector |
