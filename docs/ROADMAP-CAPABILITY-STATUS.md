@@ -12,7 +12,8 @@ Last updated: 2026-12-04
 | General NIST PQC planning profile | Draft schema | Not an approved operational policy |
 | CNSA 2.0 reference profile | Draft schema | Scoped reference only; not deployment authorization |
 | Asset inventory normalization | Schema draft and design | No enterprise-wide connectors or asset discovery engine |
-| Certificate and PKI discovery | Design only | No X.509 parser, CA inventory, or trust-store collector |
+| X.509 certificate metadata inventory | Implemented, initial | Optional parser; PEM/DER metadata only; no chain validation |
+| CA, PKI, and trust-store inventory | Design only | No CA inventory or trust-store collector |
 | Firmware/hardware root-of-trust assessment | Schema/design only | No hardware or firmware collector |
 | Vendor readiness | Schema draft and design | No verified vendor evidence database |
 | Non-upgradable system register | Schema draft and design | No exception workflow or risk acceptance engine |

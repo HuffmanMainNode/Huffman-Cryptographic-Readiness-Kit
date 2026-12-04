@@ -6,7 +6,7 @@ HCRK is intended to help organizations discover where cryptography is used, asse
 
 The project is designed to be downloaded, inspected, forked, built, and operated locally by its users. It is not a hosted security service.
 
-> **Project status: early alpha.** The repository includes initial read-only source-pattern discovery, single-endpoint TLS observation, and offline dependency-manifest inventory. These are early discovery tools, not a production cryptographic migration engine, validated cryptographic module, or certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
+> **Project status: early alpha.** The repository includes initial read-only source-pattern discovery, single-endpoint TLS observation, offline dependency-manifest inventory, and optional X.509 certificate metadata inventory. These are early discovery tools, not a production cryptographic migration engine, validated cryptographic module, or certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
 
 ## Operating principles
 
@@ -48,7 +48,7 @@ ML-KEM establishes shared secrets; it is not a bulk file-encryption algorithm. D
 
 ## Quick start
 
-Requires Python 3.11 or newer. The discovery CLI has no runtime third-party dependencies.
+Requires Python 3.11 or newer. Source scanning, dependency inventory, and the TLS probe have no runtime third-party dependencies. Certificate metadata inventory requires the optional `cryptography` extra (`python -m pip install -e ".[pki]`).
 
 ```sh
 python -m venv .venv
@@ -107,6 +107,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Remaining capability designs and acceptance criteria | Documented; implementation remains staged |
 | CI failure history and corrective actions | Documented; latest corrected matrix passed |
 | Discovery engine | Initial implementation |
+| Certificate metadata inventory | Implemented, initial | Optional parser; no chain validation or trust-store collection |
 | Migration and re-encryption engine | Not implemented |
 | Verification engine | Not implemented |
 | Deployment packages | Not implemented |
