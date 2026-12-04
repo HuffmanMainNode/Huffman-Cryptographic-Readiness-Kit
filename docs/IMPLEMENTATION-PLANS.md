@@ -49,6 +49,7 @@ The first release is a local-first discovery and planning tool. Production migra
 **Goal:** Build a hardware and firmware readiness register that identifies updateability and vendor evidence.
 
 **Design:**
+- [x] Add an initial firmware and hardware-root evidence-record validator, including LMS/XMSS and FIPS standard-reference checks. This does not collect device data or verify signatures.
 - Import SBOMs, device inventories, firmware manifests, secure-boot configuration exports, TPM/secure-element inventories, and vendor product advisories.
 - Record manufacturer, exact model, hardware revision, firmware version, boot chain, signing algorithm, update mechanism, support status, replacement lead time, and evidence.
 - Never claim that a device has a PQC-capable root of trust from its model name alone.

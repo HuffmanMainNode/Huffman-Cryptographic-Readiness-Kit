@@ -81,3 +81,12 @@ def test_exception_cli_accepts_valid_risk_record(tmp_path: Path):
         "owner":"Owner","review_date":"2027-01-01","residual_risk_status":"accepted",
         "risk_acceptance_authority":"Risk Committee","compensating_controls":["Isolation"],"evidence":["ref"]}))
     assert main(["exception","validate",str(path)]) == 0
+
+
+def test_firmware_validate_cli_returns_zero_for_valid_record(tmp_path: Path):
+    path=tmp_path/"firmware.json"
+    path.write_text(json.dumps({"schema_version":"1.0","asset_id":"a","product":"p","firmware_version":"1",
+      "secure_boot_state":"unknown","root_of_trust":{"type":"unknown","pqc_capability":"unknown","attestation_status":"unknown"},
+      "firmware_signing":{"scheme":"unknown","chain_validation_status":"not_checked"},
+      "firmware_updateability":"unknown","pqc_firmware_signing":"unknown","assessment_status":"unverified","evidence":[]}))
+    assert main(["firmware","validate",str(path)]) == 0

@@ -17,7 +17,7 @@ Last updated: 2026-12-04
 
 | Asset inventory normalization | Local record validator implemented, initial | Validates normalized records and duplicate IDs; no enterprise-wide connectors or discovery engine |
 | CA, PKI, and trust-store inventory | Design only | No CA inventory or trust-store collector |
-| Firmware/hardware root-of-trust assessment | Schema/design only | No hardware or firmware collector |
+| Firmware/hardware root-of-trust assessment | Evidence-record validator implemented, initial | Validates declared signing schemes, LMS/XMSS/FIPS references, root type, attestation and verification evidence; no device collector or cryptographic chain verifier |
 | Vendor readiness | Local evidence validator implemented, initial | Validates evidence types, hashed test references, duplicate product identity; no vendor database or external claim verification |
 | Non-upgradable system register | Remediation exception validator implemented, initial | Validates authority, review date, controls and evidence; no risk acceptance engine |
 | Migration planning and approvals | Transition-state and migration-plan validators implemented, initial | Explicit CNSA 1.0 interim states plus approval, rollback and independent-verification gates; no execution engine |

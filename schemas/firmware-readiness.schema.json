@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/firmware-readiness.schema.json",
+  "title": "HCRK Firmware and Hardware Root Readiness Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "asset_id",
+    "product",
+    "firmware_version",
+    "secure_boot_state",
+    "root_of_trust",
+    "firmware_signing",
+    "firmware_updateability",
+    "pqc_firmware_signing",
+    "assessment_status",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manufacturer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hardware_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "firmware_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boot_chain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "secure_boot_state": {
+      "enum": [
+        "enabled",
+        "disabled",
+        "unsupported",
+        "unknown"
+      ]
+    },
+    "root_of_trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "pqc_capability",
+        "attestation_status"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "tpm2",
+            "secure_element",
+            "hsm",
+            "immutable_rom",
+            "vendor_defined",
+            "software",
+            "unknown"
+          ]
+        },
+        "pqc_capability": {
+          "enum": [
+            "supported",
+            "planned",
+            "not_supported",
+            "unknown"
+          ]
+        },
+        "attestation_status": {
+          "enum": [
+            "not_available",
+            "available",
+            "verified",
+            "unknown"
+          ]
+        },
+        "evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "firmware_signing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "chain_validation_status"
+      ],
+      "properties": {
+        "scheme": {
+          "enum": [
+            "RSA-PSS",
+            "ECDSA",
+            "Ed25519",
+            "LMS",
+            "XMSS",
+            "ML-DSA",
+            "SLH-DSA",
+            "unknown"
+          ]
+        },
+        "chain_validation_status": {
+          "enum": [
+            "not_checked",
+            "metadata_only",
+            "verified",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "standard_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parameter_set": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signer_certificate_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "trust_anchor_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "verification_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "independent_verifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implementer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "firmware_updateability": {
+      "enum": [
+        "supported",
+        "limited",
+        "not_supported",
+        "unknown"
+      ]
+    },
+    "pqc_firmware_signing": {
+      "enum": [
+        "supported",
+        "planned",
+        "not_supported",
+        "unknown"
+      ]
+    },
+    "assessment_status": {
+      "enum": [
+        "unverified",
+        "vendor_reported",
+        "operator_asserted",
+        "independently_tested",
+        "verified",
+        "disputed"
+      ]
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "kind"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "vendor_statement",
+              "technical_document",
+              "test_report",
+              "attestation",
+              "command_output",
+              "certificate",
+              "other"
+            ]
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
