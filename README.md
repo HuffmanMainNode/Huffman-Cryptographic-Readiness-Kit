@@ -61,6 +61,8 @@ python -m pip install -e .
 hcrk --version
 hcrk scan ./path/to/source --output hcrk-inventory.json
 hcrk dependencies ./path/to/source --output dependency-inventory.json
+# Optional X.509 metadata inventory (install: python -m pip install -e ".[pki]")
+hcrk certificates ./path/to/certificates --output certificate-inventory.json
 hcrk tls example.org --port 443 --output tls-observation.json
 ```
 

@@ -1,6 +1,6 @@
 # Huffman Cryptographic Readiness Kit (HCRK)
 
-> Local-first, open-source cryptographic readiness toolkit. Early alpha: initial read-only source discovery, single-endpoint TLS observation, and offline dependency manifest inventory are implemented. Production migration, cryptographic execution, PKI, firmware, and independent verification engines are not yet implemented.
+> Local-first, open-source cryptographic readiness toolkit. Early alpha: initial read-only source discovery, single-endpoint TLS observation, and offline dependency manifest inventory, and optional X.509 certificate metadata inventory are implemented. Production migration, cryptographic execution, PKI chain validation, trust-store collection, firmware, and independent verification engines are not yet implemented.
 
 ## Start here
 
@@ -22,6 +22,7 @@
 - `hcrk scan PATH`: local heuristic source/configuration discovery.
 - `hcrk dependencies PATH`: offline dependency-manifest inventory.
 - `hcrk tls HOST`: one explicitly requested TLS endpoint observation.
+- `hcrk certificates PATH`: read-only X.509 metadata inventory (requires `hcrk[pki]`).
 
 All local discovery commands are read-only. The TLS command makes an explicit outbound connection. Review reports before sharing them.
 

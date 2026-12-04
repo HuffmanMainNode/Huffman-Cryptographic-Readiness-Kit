@@ -37,7 +37,8 @@ The first release is a local-first discovery and planning tool. Production migra
 **Design:**
 - Parse certificate metadata only: subject, issuer, serial number, validity, public-key algorithm and parameters, signature algorithm, SANs, key usage, extended key usage, fingerprint, and chain relationship.
 - Never read or export private key files. Treat PKCS#12/JKS containers as sensitive and do not attempt extraction in the initial release.
-- Support PEM/DER certificates through a vetted, maintained X.509 parser dependency in a separately declared optional extra, or through a documented system-tool adapter. No custom X.509 parser.
+- [x] Initial PEM/DER certificate metadata inventory through the separately declared optional `cryptography` extra. No custom X.509 parser.
+- [ ] Extend to validated chain building, trust-store sources, revocation status, and CA inventory through vetted interfaces. No custom X.509 parser.
 - Distinguish a certificate file from an installed trust anchor and from a live service certificate.
 - Record trust-store source, OS, store scope, retrieval method, and timestamp.
 

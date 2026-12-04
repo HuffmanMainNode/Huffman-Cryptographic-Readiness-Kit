@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/certificate-inventory.schema.json",
+  "title": "HCRK X.509 Certificate Inventory Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool",
+    "inventory",
+    "certificates",
+    "errors",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "component"
+      ],
+      "properties": {
+        "name": {
+          "const": "HCRK"
+        },
+        "component": {
+          "const": "x509-certificate-inventory"
+        }
+      },
+      "additionalProperties": true
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "target",
+        "mode",
+        "certificate_files_seen",
+        "certificates_found",
+        "files_skipped_large",
+        "files_skipped_without_certificate",
+        "max_file_bytes",
+        "max_files",
+        "truncated"
+      ],
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "mode": {
+          "const": "read-only"
+        },
+        "certificate_files_seen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "certificates_found": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_skipped_large": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_skipped_without_certificate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_file_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_files": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256_fingerprint",
+          "serial_number_hex",
+          "subject",
+          "issuer",
+          "not_before",
+          "not_after",
+          "public_key_type",
+          "public_key_size_bits",
+          "public_key_curve",
+          "signature_algorithm_oid",
+          "signature_hash_algorithm",
+          "is_ca",
+          "path_length",
+          "dns_subject_alternative_names",
+          "ip_subject_alternative_names",
+          "certificate_version"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256_fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "serial_number_hex": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "not_before": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "not_after": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "public_key_type": {
+            "type": "string"
+          },
+          "public_key_size_bits": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "public_key_curve": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signature_algorithm_oid": {
+            "type": "string"
+          },
+          "signature_hash_algorithm": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_ca": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "path_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "dns_subject_alternative_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ip_subject_alternative_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "certificate_version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "error"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

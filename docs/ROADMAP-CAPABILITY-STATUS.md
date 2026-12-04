@@ -8,6 +8,7 @@ Last updated: 2026-12-04
 | JSON source discovery report | Implemented, initial | Schema 1.0; review excerpts before sharing |
 | Explicit single TLS endpoint observation | Implemented, initial | Platform trust and local Python/OpenSSL; one negotiated connection |
 | Offline dependency manifest inventory | Implemented, initial | Python project/requirements, npm package.json, Rust Cargo.toml, Go go.mod; no registry access or CVE verdicts |
+| X.509 certificate metadata inventory | Implemented, initial | Optional cryptography parser; PEM/DER metadata only; no private-key parsing or chain validation |
 | General NIST PQC planning profile | Draft schema | Not an approved operational policy |
 | CNSA 2.0 reference profile | Draft schema | Scoped reference only; not deployment authorization |
 | Asset inventory normalization | Schema draft and design | No enterprise-wide connectors or asset discovery engine |
