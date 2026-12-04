@@ -53,3 +53,13 @@ def test_invalid_json_fails_closed(tmp_path: Path):
     path.write_text("{broken")
     with pytest.raises(ValueError):
         validate_profile(path)
+
+
+def test_profile_validate_cli_outputs_json(capsys):
+    from hcrk.cli import main
+
+    profile = ROOT / "profiles" / "cnsa-2" / "profile.json"
+    assert main(["profile", "validate", str(profile)]) == 0
+    output = json.loads(capsys.readouterr().out)
+    assert output["validation"]["valid"] is True
+    assert output["validation"]["deployment_authorized"] is False

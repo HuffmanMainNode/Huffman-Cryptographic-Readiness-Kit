@@ -70,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
             result = inventory_dependencies(args.path)
         elif args.command == "certificates":
             result = inventory_certificates(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
+        elif args.command == "profile":
+            result = validate_profile(args.path)
         elif args.command == "tls":
             result = inspect_tls(args.host, args.port, args.timeout)
         else:
