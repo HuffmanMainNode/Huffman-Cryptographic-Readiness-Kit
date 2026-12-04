@@ -4,8 +4,8 @@
   "title": "ERCS validator rejected valid permanent IDs due to regex escaping",
   "category": "validator-defect",
   "severity": "medium",
-  "status": "verification",
-  "resolution": "unresolved",
+  "status": "closed",
+  "resolution": "fixed",
   "opened_at": "2026-12-04",
   "last_reviewed_at": "2026-12-04",
   "next_review_due": "2026-12-11",
@@ -25,8 +25,8 @@
   "expected_behavior": "The validator must accept six-digit permanent IDs and verify their canonical GitHub Issue references and live state.",
   "root_cause": "The ID regular expression was over-escaped in generated Python source and matched a literal backslash sequence instead of six numeric digits. The URL expression also contained unnecessary escaping.",
   "mitigation": "Replace escaped digit matching with [0-9]{6}; simplify canonical URL validation with character classes; compare registry metadata to record files; retain live GitHub Issue state verification.",
-  "mitigation_status": "implemented-awaiting-verification",
-  "verification": "Pending successful Engineering Record Integrity workflow after the validator correction.",
+  "mitigation_status": "verified",
+  "verification": "Corrected validator passed Engineering Record Integrity workflow run 47413831514, including structural validation and live GitHub Issue state checks.",
   "evidence": [
     {
       "kind": "failed-workflow-run",
@@ -37,11 +37,17 @@
       "kind": "failed-workflow-job",
       "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47413334605/job/145322399051",
       "note": "Failure occurred in live Issue validation step"
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47413831514",
+      "note": "Corrected validator accepted all 32 records and verified live GitHub Issue states."
     }
   ],
   "related_record_ids": [],
   "related_workflow_runs": [
-    47413334605
+    47413334605,
+    47413831514
   ],
   "related_commits": [
     "43bb25c8f9f18936bdcf6f42b9d7d9374e9b2dfeeef84ad2ba717da7790d7bb4"
@@ -56,6 +62,11 @@
       "date": "2026-12-04",
       "event": "mitigation-implemented",
       "details": "Simplified the ID and Issue URL validation expressions; awaiting hosted verification."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Corrected validator passed workflow run 47413831514; Issue #34 closed as completed."
     }
   ]
 }

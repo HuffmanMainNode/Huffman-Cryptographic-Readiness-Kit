@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-04
 
-At audit cutoff **47413334605** (2026-12-04), **72 Actions runs** were recorded: **40 successful, 31 failed, and 1 cancelled**. The 31 failures comprise **27 HCRK CI runs**, **2 GitHub-managed dependency-graph updater runs**, and **2 ERCS integrity-workflow failures**. The cancelled run is recorded separately and is not counted as a failed workflow. All 31 failed runs and the cancelled run have individual permanent records. HCRK-ER-000032 documents the latest validator defect and remains open pending verification. Later integrity-only runs are outside this audit cutoff.
+At audit cutoff **47413831514** (2026-12-04), **73 Actions runs** were recorded: **41 successful, 31 failed, and 1 cancelled**. The 31 failures comprise **27 HCRK CI runs**, **2 GitHub-managed dependency-graph updater runs**, and **2 ERCS integrity-workflow failures**. The cancelled run is recorded separately and is not counted as a failed workflow. All 31 failed runs and the cancelled run have individual permanent records. HCRK-ER-000032 was fixed and closed after the corrected validator passed run 47413831514. Later integrity-only runs are outside this audit cutoff.
 
 The latest source-code CI run is **#60** ([run 47397069943](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47397069943)): all **122 tests passed** on Python 3.11, 3.12, and 3.13. The same run built wheel and source distributions, generated and verified the offline bundle manifest, and installed the core wheel with package-index access disabled.
 
@@ -96,4 +96,4 @@ The Dependabot graph updater is GitHub-managed and distinct from `.github/workfl
 
 ## ERCS validator bootstrap failure
 
-The live-Issue validation extension initially rejected valid permanent IDs because the generated ID regular expression was over-escaped. This is recorded as [HCRK-ER-000032 / Issue #34](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/34), with failed run [47413334605](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47413334605). The correction is awaiting a passing hosted verification run. This is a validator defect, not evidence that the 32 record folders are corrupt.
+The live-Issue validation extension initially rejected valid permanent IDs because the generated ID regular expression was over-escaped. This is recorded as [HCRK-ER-000032 / Issue #34](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/34), with failed run [47413334605](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47413334605). The correction passed in run 47413831514 and Issue #34 was closed as completed. This was a validator defect, not evidence that the 32 record folders were corrupt.
