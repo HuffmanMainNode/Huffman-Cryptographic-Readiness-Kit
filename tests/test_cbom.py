@@ -40,7 +40,7 @@ def test_cbom_counts_unmapped_findings():
     scan={"findings":[{"category":"code-signing","evidence":"firmware signing"}],"scan":{}}
     bom=export_cbom(scan)
     assert bom["components"]==[]
-    assert bom["hcrk"]["unmapped_findings"]==1
+    assert any(p["name"]=="hcrk:scan:unmapped-findings" and p["value"]=="1" for p in bom["properties"])
 
 def test_cbom_component_references_are_stable_for_same_finding():
     scan={"findings":[{"path":"a.py","line":1,"category":"SHA-1","evidence":"hashlib.sha1",
@@ -48,3 +48,16 @@ def test_cbom_component_references_are_stable_for_same_finding():
           "scan":{"mode":"read-only","files_scanned":1}}
     a=export_cbom(scan); b=export_cbom(scan)
     assert a["components"][0]["bom-ref"]==b["components"][0]["bom-ref"]
+
+
+def test_cbom_matches_hcrk_cyclonedx_profile_schema(tmp_path):
+    import json
+    from jsonschema import Draft202012Validator
+    from pathlib import Path
+    source=tmp_path/"source.py"; source.write_text("value = 'ML-KEM-768'\n",encoding="utf-8")
+    bom=export_cbom(scan_path(tmp_path))
+    schema_path=Path(__file__).resolve().parents[1]/"schemas"/"hcrk-cbom-export.schema.json"
+    schema=json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(bom)
+    assert "hcrk" not in bom

@@ -185,13 +185,9 @@ def export_cbom(scan_report: dict, *, project_name: str = "source-tree",
         _property("hcrk:scan:files-scanned",scan.get("files_scanned",0)),
         _property("hcrk:scan:truncated",scan.get("truncated",False)),
         _property("hcrk:scan:unmapped-findings",unmapped),
+        _property("hcrk:scan:findings-total",len(findings)),
+        _property("hcrk:scan:cbom-components-emitted",len(components)),
+        _property("hcrk:scan:source-schema",scan_report.get("schema_version","unknown")),
     ]
     return {"bomFormat":"CycloneDX","specVersion":"1.7","serialNumber":"urn:uuid:"+str(uuid.uuid4()),
-            "version":1,"metadata":metadata,"components":components,"properties":root_properties,
-            "hcrk": {"schema_version":"1.0","source_scan_schema":scan_report.get("schema_version","unknown"),
-                     "findings_total":len(findings),"cbom_components_emitted":len(components),
-                     "unmapped_findings":unmapped,
-                     "limitations":["Static regex/AST references do not prove runtime use, configuration, reachability, or successful negotiation.",
-                                    "Unmapped scanner findings are counted but not converted into cryptographic assets.",
-                                    "Source excerpts and private key material are not copied into the CBOM.",
-                                    "The output is a CycloneDX 1.7 CBOM profile, not an independently validated full-schema assertion."]}}
+            "version":1,"metadata":metadata,"components":components,"properties":root_properties}
