@@ -2,15 +2,26 @@
 
 **Snapshot date:** 2026-12-04  
 **Repository:** HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit  
-**Status:** Early-alpha discovery, evidence, and planning toolkit. Not production migration-ready.
+**Project status:** Early-alpha discovery, evidence, and planning toolkit. Not production migration-ready.
 
-## Verified baseline
+## Verified application baseline
 
-- Main branch checkpoint at the prior review: 8d0764a0f17ccee6e93ef662f0842deffa174b032c01587da331c07f98fbbce7.
-- Last code-tested commit: 0477a03b3046bc610a0aace5e924a6d847a377715c1babc09f7a71ce0c81ced0.
-- Successful application CI run: 47397069943.
-- That run executed 122 tests on each of Python 3.11, 3.12, and 3.13 (366 executions), built wheel/sdist artifacts, verified the offline bundle, and installed/executed the core CLI without a package index.
-- Two later commits at the time of the previous review changed documentation only; source and tests were unchanged from the successful code-tested commit.
+- Last source-code CI run: [47397069943](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47397069943).
+- 122 tests passed on each of Python 3.11, 3.12, and 3.13 (366 executions).
+- Wheel and source distributions built; offline bundle manifest generated and verified; core package installed in a fresh environment without package-index access; CLI executed.
+- The ERCS integrity workflow has also passed after its initial checkout defect was corrected: [47409475183](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47409475183).
+
+## Engineering Record and Continuity System
+
+- Permanent record registry: [records/registry.json](../records/registry.json).
+- Human-readable index: [records/INCIDENT-INDEX.md](../records/INCIDENT-INDEX.md).
+- 31 event records exist: one ERCS bootstrap workflow failure and 30 historical CI/Actions occurrences.
+- 29 earlier failed runs were individually reconciled: 27 HCRK CI failures and 2 external GitHub dependency graph updater failures.
+- One cancelled CI run with failed test-job evidence was separately recorded.
+- Historical event Issues #4 through #33 are closed as completed based on linked later passing verification runs or external service recovery.
+- Issue #3 (HCRK-ER-000001) remains open in monitoring pending future scheduled workflow observations.
+- Master reconciliation Issue #1 remains open pending final audit and governance acceptance.
+- ERCS implementation PR #2 remains open for review and merge.
 
 ## Current capability posture
 
@@ -18,28 +29,17 @@ Initial implementations exist for bounded source discovery, dependency manifest 
 
 These are initial capabilities with documented limitations. They do not establish enterprise-wide discovery, negotiated hybrid TLS verification, complete SSH negotiation verification, certificate-chain/revocation validation, firmware-chain verification, cryptographic migration execution, independent migration verification, distributed agent enforcement, or production readiness.
 
-## Current engineering governance status
+## Remaining project risks and next work
 
-- Existing CI failure register documents historical failures and corrective actions.
-- Prior audit baseline: 29 failed workflow runs, comprising 27 HCRK CI failures and 2 GitHub-managed dependency graph updater failures. This count still requires reconciliation against the complete Actions history.
-- ERCS governance baseline is proposed in PR #2.
-- Bootstrap reconciliation is tracked in Issue #1.
-- First individually recorded ERCS event: HCRK-ER-000001, checkout failure in integrity workflow run 47408618684, tracked in Issue #3.
-- Corrected ERCS integrity workflow passed in run 47409270935 after the first failure was recorded.
-- Historical failure migration is not complete. The prior 29-run count must not be represented as 29 individually reconciled records.
-- The registry currently contains one event record; the remaining historical failures and project concerns have not yet been migrated.
-
-## Open project risks and next work
-
-1. Reconcile all historical failed workflow occurrences into individual ERCS records and Issues.
-2. Recount full Actions history and verify every record against run/job evidence.
-3. Maintain an explicit open-issues and mitigation snapshot after reconciliation.
-4. Complete discovery coverage and false-positive/negative measurement.
-5. Build an explainable risk assessment engine.
-6. Build independent migration verification.
+1. Merge and protect the ERCS governance baseline.
+2. Complete a final reconciliation of every Actions run and job, including retries, skipped jobs, and any additional history outside the current 70-run listing.
+3. Add label taxonomy for record category, severity, and resolution if repository label administration becomes available; current event Issues use the existing bug label and explicit closed/completed state.
+4. Extend automated checks to detect deleted Issues, registry-to-Issue state drift, missing evidence, and overdue reviews.
+5. Complete discovery coverage and false-positive/negative measurement.
+6. Build an explainable risk assessment engine and independent migration verification.
 7. Develop vetted cryptographic provider adapters in isolated environments; do not implement new cryptographic primitives.
 8. Harden release provenance, reproducible builds, platform validation, and external review.
 
 ## Update protocol
 
-Update this snapshot whenever the verified CI baseline, readiness state, critical risks, or reconciliation status changes. Include the exact commit and workflow run supporting any new verification claim.
+Update this snapshot whenever the verified CI baseline, readiness state, critical risks, or reconciliation status changes. Include exact commit and workflow evidence for every verification claim.
