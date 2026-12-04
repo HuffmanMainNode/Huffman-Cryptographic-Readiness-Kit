@@ -12,5 +12,9 @@ def test_scan_cli_writes_json_report(tmp_path: Path):
     assert data["findings"][0]["category"] == "AES"
 
 def test_version(capsys):
-    assert main(["--version"]) == 0
+    import pytest
+
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
     assert "0.1.0" in capsys.readouterr().out
