@@ -221,3 +221,48 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# HCRK local secrets and credentials (never commit production material)
+.env
+.env.*
+!.env.example
+secrets/
+private-keys/
+credentials/
+key-staging/
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local runtime state and databases
+local-state/
+runtime-state/
+*.sqlite
+*.sqlite3
+*.db
+*.wal
+*.shm
+*.journal
+
+# Local logs and temporary cryptographic work
+logs/
+*.log
+crypto-temp/
+crypto-work/
+.snapshot-work/
+.manifest-work/
+.repo-index-cache/
+
+# Local AI and agent caches
+.agent-cache/
+.ai-cache/
+agent-runtime/
+model-cache/
+prompt-cache/
+
+# Local test and report output
+test-results/
+reports/local/
+artifacts/local/
