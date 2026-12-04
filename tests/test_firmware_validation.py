@@ -50,3 +50,14 @@ def test_secure_boot_warning_does_not_silently_fail_record(tmp_path: Path):
     report=validate_firmware_records(write(tmp_path/"firmware.json",item))
     assert report["validation"]["valid"] is True
     assert any(x["code"]=="secure_boot_disabled" for x in report["findings"])
+
+
+def test_firmware_validator_rejects_unhashable_nested_values(tmp_path: Path):
+    item=firmware_record()
+    item["root_of_trust"]["type"]={"bad":"type"}
+    item["firmware_signing"]["scheme"]={"bad":"type"}
+    item["secure_boot_state"]={"bad":"type"}
+    item["assessment_status"]={"bad":"type"}
+    item["evidence"][0]["kind"]={"bad":"type"}
+    report=validate_firmware_records(write(tmp_path/"malformed.json",item))
+    assert report["validation"]["valid"] is False

@@ -49,7 +49,7 @@ def validate_firmware_records(path: str | Path) -> dict:
             for field,allowed in (("type",ROOT_TYPES),("pqc_capability",ROOT_PQC),("attestation_status",ATTESTATION)):
                 if field in root: _enum(root,field,allowed,errors,i)
             if "evidence_ref" in root: _string(root,"evidence_ref",errors,i,nullable=True)
-            if root.get("pqc_capability")=="supported" and root.get("type") in {"software","unknown"}:
+            if root.get("pqc_capability")=="supported" and isinstance(root.get("type"),str) and root.get("type") in {"software","unknown"}:
                 _issue(errors,i,"root_of_trust.pqc_capability","hardware_root_not_established",
                        "PQC hardware-root support cannot be claimed for software or unknown root-of-trust types.")
             if root.get("attestation_status")=="verified" and not root.get("evidence_ref"):
@@ -109,19 +109,19 @@ def validate_firmware_records(path: str | Path) -> dict:
                     _issue(errors,i,field+".sha256","invalid_sha256","Expected 64 hexadecimal SHA-256 characters or null.")
                 evidence_items.append(item)
         status=record.get("assessment_status")
-        if status=="vendor_reported" and not any(isinstance(e,dict) and e.get("kind") in {"vendor_statement","technical_document"} for e in evidence_items):
+        if status=="vendor_reported" and not any(isinstance(e,dict) and isinstance(e.get("kind"),str) and e.get("kind") in {"vendor_statement","technical_document"} for e in evidence_items):
             _issue(errors,i,"evidence","vendor_evidence_missing","vendor_reported status requires vendor statement or technical document.")
-        if status in {"independently_tested","verified"} and not any(isinstance(e,dict) and isinstance(e.get("kind"),str) and e.get("kind") in {"test_report","certificate","attestation"} and e.get("sha256") for e in evidence_items):
+        if isinstance(status,str) and status in {"independently_tested","verified"} and not any(isinstance(e,dict) and isinstance(e.get("kind"),str) and e.get("kind") in {"test_report","certificate","attestation"} and e.get("sha256") for e in evidence_items):
             _issue(errors,i,"evidence","independent_evidence_missing","independently_tested/verified requires hashed test, certificate, or attestation evidence.")
         if status=="disputed" and (not isinstance(record.get("limitations"),list) or not record.get("limitations")):
             _issue(errors,i,"limitations","dispute_context_missing","Disputed status requires limitations explaining the dispute.")
         if record.get("pqc_firmware_signing")=="supported":
             scheme=signing.get("scheme") if isinstance(signing,dict) else None
-            if scheme not in {"LMS","XMSS","ML-DSA","SLH-DSA"}:
+            if not isinstance(scheme,str) or scheme not in {"LMS","XMSS","ML-DSA","SLH-DSA"}:
                 _issue(errors,i,"firmware_signing.scheme","pqc_signing_scheme_missing","PQC firmware signing support requires LMS, XMSS, ML-DSA, or SLH-DSA scheme evidence.")
-            if not any(isinstance(e,dict) and e.get("kind") in {"vendor_statement","technical_document","test_report","attestation"} for e in evidence_items):
+            if not any(isinstance(e,dict) and isinstance(e.get("kind"),str) and e.get("kind") in {"vendor_statement","technical_document","test_report","attestation"} for e in evidence_items):
                 _issue(errors,i,"evidence","pqc_signing_evidence_missing","PQC firmware signing support requires supporting evidence.")
-        if record.get("secure_boot_state") in {"disabled","unsupported"} and record.get("pqc_firmware_signing")=="supported":
+        if isinstance(record.get("secure_boot_state"),str) and record.get("secure_boot_state") in {"disabled","unsupported"} and record.get("pqc_firmware_signing")=="supported":
             warnings.append({"record_index":i,"field":"secure_boot_state","code":"secure_boot_disabled","message":"PQC signing is reported but secure boot is disabled or unsupported; assess the trust-chain implications."})
         if record.get("firmware_updateability")=="not_supported" and record.get("pqc_firmware_signing")=="planned":
             warnings.append({"record_index":i,"field":"firmware_updateability","code":"update_path_unclear","message":"PQC firmware signing is planned but firmware updateability is reported as unsupported."})

@@ -67,3 +67,15 @@ def test_general_profile_cannot_claim_cnsa_interim(tmp_path: Path):
     report = validate_transition(path)
     assert report["validation"]["valid"] is False
     assert any(x["code"] == "interim_scope_mismatch" for x in report["findings"])
+
+
+def test_transition_validator_rejects_unhashable_json_fields(tmp_path: Path):
+    record=valid_interim_record()
+    record["target_profile"]={"bad":"type"}
+    record["migration_state"]={"bad":"type"}
+    record["transition_mode"]={"bad":"type"}
+    record["conformance_claim"]={"bad":"type"}
+    record["target_algorithms"]=[{"bad":"type"}]
+    path=tmp_path/"malformed.json"; path.write_text(json.dumps(record))
+    report=validate_transition(path)
+    assert report["validation"]["valid"] is False

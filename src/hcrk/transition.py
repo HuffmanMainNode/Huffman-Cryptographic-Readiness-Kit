@@ -44,19 +44,19 @@ def validate_transition(path: str | Path) -> dict:
         if field in record and (not isinstance(record[field], str) or not record[field].strip()):
             _error(findings, field, "invalid_value", "Expected a non-empty string.")
     target_profile = record.get("target_profile")
-    if target_profile not in {"general-nist-transition", "cnsa-2"}:
+    if not isinstance(target_profile,str) or target_profile not in {"general-nist-transition", "cnsa-2"}:
         _error(findings, "target_profile", "unknown_target_profile", "Target profile must be general-nist-transition or cnsa-2.")
     state = record.get("migration_state")
-    if state not in STATES:
+    if not isinstance(state,str) or state not in STATES:
         _error(findings, "migration_state", "unknown_state", "Unknown migration state; no state was inferred.")
     mode = record.get("transition_mode")
-    if mode not in MODES:
+    if not isinstance(mode,str) or mode not in MODES:
         _error(findings, "transition_mode", "unknown_mode", "Unknown transition mode.")
     for field in ("current_algorithms", "target_algorithms"):
         value = record.get(field)
         if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
             _error(findings, field, "invalid_algorithm_list", "Expected an array of non-empty algorithm identifiers.")
-    if target_profile == "cnsa-2" and isinstance(record.get("target_algorithms"), list):
+    if target_profile == "cnsa-2" and isinstance(record.get("target_algorithms"), list) and all(isinstance(x,str) for x in record["target_algorithms"]):
         missing = sorted(CNSA_TARGET - set(record["target_algorithms"]))
         if missing:
             _error(findings, "target_algorithms", "cnsa_target_incomplete", "CNSA 2.0 target list is missing: " + ", ".join(missing))
@@ -65,7 +65,7 @@ def validate_transition(path: str | Path) -> dict:
     if last_reviewed and next_review and next_review <= last_reviewed:
         _error(findings, "next_review", "review_date_order", "next_review must be later than last_reviewed.")
     claim = record.get("conformance_claim")
-    if claim not in {"none", "planning", "interim-not-cnsa2", "verified-to-policy"}:
+    if not isinstance(claim,str) or claim not in {"none", "planning", "interim-not-cnsa2", "verified-to-policy"}:
         _error(findings, "conformance_claim", "invalid_conformance_claim", "Unsupported conformance claim.")
     if state == "cnsa-1.0-interim":
         if target_profile != "cnsa-2" or mode != "cnsa-1.0-interim":
