@@ -125,7 +125,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | CycloneDX CBOM export | Implemented, initial | CycloneDX 1.7 structure; heuristic source references only; unmapped findings retained as HCRK metadata |
 | Migration and re-encryption engine | Not implemented |
 | Verification engine | Not implemented |
-| Deployment packages | Not implemented |
+| Deployment packages | Offline bundle builder and verifier implemented, initial | CI builds and verifies wheel/sdist and tests offline core installation; no signed release yet |
 | Independent security review | Not performed |
 
 ## Contributions

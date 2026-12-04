@@ -94,7 +94,7 @@ Install the build frontend and setuptools in the build environment (`python -m p
 
 Core installation uses the wheel without network access: `python -m pip install --no-index --no-deps --find-links dist/hcrk-offline hcrk==0.1.0`. For the optional PKI feature, install with the bundled wheelhouse: `python -m pip install --no-index --find-links dist/hcrk-offline/wheelhouse --find-links dist/hcrk-offline 'hcrk[pki]==0.1.0'`.
 
-The CI matrix builds and verifies the core wheel/sdist bundle on Python 3.11, 3.12, and 3.13, then installs the wheel in a fresh virtual environment with `--no-index`. The bundle is currently unsigned. SHA-256 checksums detect file changes but do not authenticate the publisher. The wheelhouse is specific to the build platform and Python compatibility. This initial builder does not claim reproducible builds or cross-platform binary coverage.
+The CI matrix builds and verifies the core wheel/sdist bundle on Python 3.11, 3.12, and 3.13, then installs the wheel in a fresh virtual environment with `--no-index` and confirms the installed CLI entry point. The bundle is currently unsigned. SHA-256 checksums detect file changes but do not authenticate the publisher. The wheelhouse is specific to the build platform and Python compatibility. This initial builder does not claim reproducible builds or cross-platform binary coverage.
 
 ## Run tests
 
