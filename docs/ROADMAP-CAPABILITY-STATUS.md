@@ -23,7 +23,7 @@ Last updated: 2026-12-04
 | Migration planning and approvals | Transition-state and migration-plan validators implemented, initial | Explicit CNSA 1.0 interim states plus approval, rollback and independent-verification gates; no execution engine |
 | Key wrapping and data re-encryption | Not implemented | No cryptographic execution adapter |
 | Independent verification engine | Design only | No independent migration verifier |
-| Agent identity and scoped authorization | Signed decision evaluator implemented, initial | Ed25519 policy/request/approval signatures, default-deny scopes and human approval; no execution boundary or persistent replay protection |
+| Agent identity and scoped authorization | Signed decision evaluator and local ledger implemented, initial | Ed25519 signatures, default-deny scopes, human approval, SQLite nonce replay protection and hash-chained audit; no execution boundary or distributed registry |
 | Offline installation bundle | Builder/verifier implemented, initial | CI builds wheel/sdist, verifies checksums, and installs core wheel offline on Python 3.11-3.13; optional PKI wheelhouse remains platform-specific; unsigned |
 | Signed release provenance | Policy documented | No signed release or attestation exists |
 | Global operations | Guidance documented | Windows/macOS runtime validation remains pending |

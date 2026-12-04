@@ -114,3 +114,14 @@ def test_agent_public_key_cli_outputs_base64_key(tmp_path: Path, capsys):
     assert main(["agent","public-key","--key",str(key_path)]) == 0
     data=json.loads(capsys.readouterr().out)
     assert len(base64.b64decode(data["public_key_ed25519"]))==32
+
+
+def test_agent_ledger_verify_cli(tmp_path: Path):
+    import sqlite3
+    ledger=tmp_path/"ledger.sqlite3"
+    conn=sqlite3.connect(ledger)
+    conn.execute("""CREATE TABLE authorization_events (
+        sequence INTEGER PRIMARY KEY AUTOINCREMENT, request_id TEXT NOT NULL, agent_id TEXT NOT NULL,
+        nonce_hash TEXT, decision TEXT NOT NULL, event_json TEXT NOT NULL, previous_hash TEXT NOT NULL, event_hash TEXT NOT NULL)""")
+    conn.close()
+    assert main(["agent","ledger","verify",str(ledger)]) == 0

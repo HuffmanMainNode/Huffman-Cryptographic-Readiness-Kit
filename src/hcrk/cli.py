@@ -19,7 +19,7 @@ from .transition import validate_transition
 from .record_validation import validate_asset_records, validate_vendor_records
 from .workflow_validation import validate_migration_plans, validate_remediation_exceptions
 from .firmware_validation import validate_firmware_records
-from .agent_policy import authorize_agent_request, sign_agent_document, export_agent_public_key
+from .agent_policy import authorize_agent_request, sign_agent_document, export_agent_public_key, verify_authorization_ledger
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -106,7 +106,14 @@ def build_parser() -> argparse.ArgumentParser:
     agent_authorize.add_argument("--request", required=True)
     agent_authorize.add_argument("--policy-key", required=True, help="trusted Ed25519 policy public key PEM or raw 32 bytes")
     agent_authorize.add_argument("--approval", help="separate signed human approval JSON")
+    agent_authorize.add_argument("--ledger", required=True, help="local SQLite audit and replay-protection ledger")
     agent_authorize.add_argument("--output", "-o", help="write JSON decision report")
+    agent_ledger = agent_sub.add_parser("ledger", help="verify the local authorization audit hash chain")
+    ledger_sub = agent_ledger.add_subparsers(dest="ledger_action", required=True)
+    ledger_verify = ledger_sub.add_parser("verify", help="verify ledger event hashes and sequence")
+    ledger_verify.add_argument("path")
+    ledger_verify.add_argument("--output", "-o", help="write JSON verification report")
+
     for sign_kind in ("policy", "request", "approval"):
         sign_parser = agent_sub.add_parser("sign-" + sign_kind, help="sign a JSON " + sign_kind + " document with an Ed25519 private key")
         sign_parser.add_argument("input")
@@ -180,9 +187,13 @@ def main(argv: list[str] | None = None) -> int:
                 _write_json(export_agent_public_key(args.key, password_env=args.password_env), None)
                 return 0
             if args.agent_action == "authorize":
-                result = authorize_agent_request(args.policy, args.request, args.policy_key, args.approval)
+                result = authorize_agent_request(args.policy, args.request, args.policy_key, args.approval, ledger_path=args.ledger)
                 _write_json(result, args.output)
                 return 0 if result["decision"] == "allow" else 2
+            if args.agent_action == "ledger":
+                result = verify_authorization_ledger(args.path)
+                _write_json(result, args.output)
+                return 0 if result["validation"]["valid"] else 2
             result = sign_agent_document(args.input, args.key, args.output, password_env=args.password_env)
             _write_json(result, None)
             return 0

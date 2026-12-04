@@ -1,8 +1,8 @@
 """Signed, default-deny agent authorization decisions using Ed25519.
 
 This module evaluates signed policy, agent request, and human approval
-documents. It never executes the requested action and does not provide
-persistent replay protection or an OS-level enforcement boundary.
+documents. It records decisions in a local transactional SQLite hash chain,
+but never executes the requested action or enforces an OS-level boundary.
 """
 from __future__ import annotations
 import base64
@@ -295,7 +295,7 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
         report["decision"] = "deny"
         report["ledger"] = {"recorded":False,"reason":"ledger_required"}
     else:
-        _append_authorization_event(ledger_path, report, request)
+        report["ledger"] = _append_authorization_event(ledger_path, report, request)
     return report
 
 

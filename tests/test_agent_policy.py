@@ -66,14 +66,14 @@ def setup(tmp_path,action="artifact.read",approval=False):
 
 def test_signed_agent_read_request_is_allowed(tmp_path: Path):
     policy,request,key,_,_,_,_=setup(tmp_path)
-    report=authorize_agent_request(policy,request,key)
+    report=authorize_agent_request(policy,request,key,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="allow"
     assert report["request_signature_valid"] is True
     assert report["authorization_enforced"] is False
 
 def test_always_deny_action_cannot_be_overridden(tmp_path: Path):
     policy,request,key,approval,_,_,_=setup(tmp_path,action="key.export",approval=True)
-    report=authorize_agent_request(policy,request,key,approval)
+    report=authorize_agent_request(policy,request,key,approval,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="deny"
     assert any(x["code"]=="action_always_denied" for x in report["reasons"])
 
@@ -142,3 +142,51 @@ def test_export_agent_public_key_returns_raw_public_key_base64(tmp_path: Path):
     raw=base64.b64decode(result["public_key_ed25519"])
     expected=key.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
     assert raw==expected
+
+
+def test_replayed_allowed_request_is_denied(tmp_path: Path):
+    policy,request,key,_,_,_,_=setup(tmp_path)
+    ledger=tmp_path/"ledger.sqlite3"
+    first=authorize_agent_request(policy,request,key,ledger_path=ledger)
+    second=authorize_agent_request(policy,request,key,ledger_path=ledger)
+    assert first["decision"]=="allow"
+    assert second["decision"]=="deny"
+    assert any(x["code"]=="nonce_replay_detected" for x in second["reasons"])
+
+def test_authorization_ledger_hash_chain_verifies(tmp_path: Path):
+    from hcrk.agent_policy import verify_authorization_ledger
+    policy,request,key,_,_,_,_=setup(tmp_path)
+    ledger=tmp_path/"ledger.sqlite3"
+    authorize_agent_request(policy,request,key,ledger_path=ledger)
+    report=verify_authorization_ledger(ledger)
+    assert report["validation"]["valid"] is True
+    assert report["validation"]["events"]==1
+
+def test_authorization_ledger_detects_event_tampering(tmp_path: Path):
+    import sqlite3
+    from hcrk.agent_policy import verify_authorization_ledger
+    policy,request,key,_,_,_,_=setup(tmp_path)
+    ledger=tmp_path/"ledger.sqlite3"
+    authorize_agent_request(policy,request,key,ledger_path=ledger)
+    conn=sqlite3.connect(ledger)
+    conn.execute("UPDATE authorization_events SET event_json='{}' WHERE sequence=1")
+    conn.commit(); conn.close()
+    report=verify_authorization_ledger(ledger)
+    assert report["validation"]["valid"] is False
+    assert any(x["code"]=="event_hash_mismatch" for x in report["findings"])
+
+def test_authorization_denied_without_ledger(tmp_path: Path):
+    policy,request,key,_,_,_,_=setup(tmp_path)
+    report=authorize_agent_request(policy,request,key)
+    assert report["decision"]=="deny"
+    assert any(x["code"]=="ledger_required" for x in report["reasons"])
+
+def test_denied_request_is_still_audited(tmp_path: Path):
+    from hcrk.agent_policy import verify_authorization_ledger
+    policy,request,key,approval,_,_,_=setup(tmp_path,action="key.export",approval=True)
+    ledger=tmp_path/"ledger.sqlite3"
+    report=authorize_agent_request(policy,request,key,approval,ledger_path=ledger)
+    assert report["decision"]=="deny"
+    verified=verify_authorization_ledger(ledger)
+    assert verified["validation"]["valid"] is True
+    assert verified["validation"]["events"]==1
