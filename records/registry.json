@@ -1,7 +1,7 @@
 {
   "registry_schema_version": "1.0",
   "record_prefix": "HCRK-ER",
-  "next_sequence": 32,
+  "next_sequence": 33,
   "last_reconciled_at": "2026-12-04",
   "records": [
     {
@@ -437,6 +437,20 @@
       "opened_at": "2026-12-04",
       "last_reviewed_at": "2026-12-04",
       "next_review_due": "2027-01-03"
+    },
+    {
+      "id": "HCRK-ER-000032",
+      "title": "ERCS validator rejected valid permanent IDs due to regex escaping",
+      "category": "validator-defect",
+      "severity": "medium",
+      "status": "verification",
+      "resolution": "unresolved",
+      "folder": "records/HCRK-ER-000032",
+      "issue_number": 34,
+      "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/34",
+      "opened_at": "2026-12-04",
+      "last_reviewed_at": "2026-12-04",
+      "next_review_due": "2026-12-11"
     }
   ]
 }

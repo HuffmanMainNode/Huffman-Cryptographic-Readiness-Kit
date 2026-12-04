@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "records" / "registry.json"
-ID_RE = re.compile(r"^HCRK-ER-(\\d{6})$")
+ID_RE = re.compile(r"^HCRK-ER-[0-9]{6}$")
 STATUSES = {"needs-triage", "investigating", "mitigating", "blocked", "verification", "monitoring", "closed", "reopened"}
 RESOLUTIONS = {"fixed", "superseded", "external", "not-reproducible", "duplicate-linked", "accepted-risk", "wont-fix", "unresolved"}
 REQUIRED = {"id", "title", "category", "severity", "status", "resolution", "opened_at", "last_reviewed_at", "next_review_due", "issue_number", "issue_url", "project_impact", "observed_behavior", "expected_behavior", "root_cause", "mitigation", "mitigation_status", "verification", "evidence", "related_record_ids", "history"}
@@ -36,7 +36,7 @@ def check_live_issue(repository: str, token: str, number: int, expected_state: s
     actual = issue.get("state")
     if actual != expected_state:
         return f"{rid}: record expects Issue #{number} to be {expected_state}, GitHub reports {actual!r}"
-    if rid not in issue.get("title", "") and rid not in issue.get("body", ""):
+    if rid not in issue.get("title", "") and rid not in (issue.get("body") or ""):
         return f"{rid}: GitHub Issue #{number} does not reference its permanent record ID"
     return None
 
@@ -63,6 +63,7 @@ def main() -> int:
     if not isinstance(entries, list):
         errors.append("registry.records must be an array")
         entries = []
+    declared_ids = {entry.get("id") for entry in entries if isinstance(entry, dict)}
     seen = set()
     maximum = 0
     today = date.today()
@@ -76,14 +77,13 @@ def main() -> int:
             errors.append("Registry entry must be an object")
             continue
         rid = entry.get("id")
-        match = ID_RE.fullmatch(rid) if isinstance(rid, str) else None
-        if not match:
+        if not isinstance(rid, str) or not ID_RE.fullmatch(rid):
             errors.append(f"Invalid record ID: {rid!r}")
             continue
         if rid in seen:
             errors.append(f"Duplicate record ID: {rid}")
         seen.add(rid)
-        maximum = max(maximum, int(match.group(1)))
+        maximum = max(maximum, int(rid[-6:]))
         folder = f"records/{rid}"
         if entry.get("folder") != folder:
             errors.append(f"{rid}: folder must be {folder}")
@@ -120,15 +120,23 @@ def main() -> int:
             except (TypeError, ValueError):
                 errors.append(f"{rid}: {field} must be an ISO date")
         url, number = record.get("issue_url"), record.get("issue_number")
-        if not isinstance(url, str) or not re.fullmatch(r"https://github\\.com/[^/]+/[^/]+/issues/\\d+", url):
-            errors.append(f"{rid}: issue_url must be a canonical GitHub issue URL")
+        if not isinstance(url, str) or not re.fullmatch(r"https://github[.]com/[^/]+/[^/]+/issues/[0-9]+", url):
+            errors.append(f"{rid}: issue_url must be a canonical GitHub Issue URL")
         if not isinstance(number, int) or number < 1:
             errors.append(f"{rid}: issue_number must be a positive integer")
-        elif isinstance(url, str) and not url.endswith(f"/{number}"):
-            errors.append(f"{rid}: issue number does not match issue URL")
-        elif args.check_github_issues and repository and token:
-            expected_state = "closed" if record.get("status") == "closed" else "open"
-            live_checks.append((repository, token, number, expected_state, rid))
+        elif isinstance(url, str):
+            if not url.endswith(f"/{number}"):
+                errors.append(f"{rid}: issue number does not match issue URL")
+            if repository and url != f"https://github.com/{repository}/issues/{number}":
+                errors.append(f"{rid}: issue URL does not belong to {repository}")
+            if args.check_github_issues and repository and token:
+                expected_state = "closed" if record.get("status") == "closed" else "open"
+                live_checks.append((repository, token, number, expected_state, rid))
+        related = record.get("related_record_ids")
+        if isinstance(related, list):
+            for related_id in related:
+                if related_id not in declared_ids:
+                    errors.append(f"{rid}: related record {related_id!r} is not in the registry")
         if not isinstance(record.get("evidence"), list) or not record.get("evidence"):
             errors.append(f"{rid}: evidence must be a non-empty array")
         history = record.get("history")
@@ -143,8 +151,8 @@ def main() -> int:
     if not isinstance(next_id, int) or next_id <= maximum:
         errors.append(f"next_sequence must be an integer greater than {maximum}")
     if args.check_github_issues and repository and token:
-        for args_tuple in live_checks:
-            problem = check_live_issue(*args_tuple)
+        for check_args in live_checks:
+            problem = check_live_issue(*check_args)
             if problem:
                 errors.append(problem)
     if errors:

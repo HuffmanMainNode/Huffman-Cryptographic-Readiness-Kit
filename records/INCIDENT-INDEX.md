@@ -6,8 +6,9 @@ Governance: [Engineering Record and Continuity System](../docs/ENGINEERING-RECOR
 
 ## Reconciliation totals
 
-- 31 permanent records currently registered.
+- 32 permanent records currently registered.
 - HCRK-ER-000001: ERCS bootstrap workflow checkout failure, in monitoring.
+- HCRK-ER-000032: live-Issue validator regex defect, awaiting verification.
 - HCRK-ER-000002 through HCRK-ER-000031: 30 historical workflow occurrences individually recorded.
 - 29 historical failed workflow runs: 27 HCRK CI failures and 2 GitHub-managed dependency graph updater failures.
 - 1 historical cancelled CI run with failed test-job evidence, separately preserved.
@@ -17,6 +18,7 @@ Governance: [Engineering Record and Continuity System](../docs/ENGINEERING-RECOR
 ## Permanent event index
 
 | Record | Original run | GitHub Issue | Status | Resolution |
+|---|---:|---:|---|---|
 |---|---:|---:|---|---|
 | [HCRK-ER-000001](records/HCRK-ER-000001/record.md) | 47408618684 | [#3](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/3) | monitoring | fixed |
 | [HCRK-ER-000002](records/HCRK-ER-000002/record.md) | 47375548879 | [#4](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/4) | closed | fixed |
@@ -53,3 +55,5 @@ Governance: [Engineering Record and Continuity System](../docs/ENGINEERING-RECOR
 ## Interpretation
 
 Each failed workflow run is a distinct event. Multiple events may share a root cause and are cross-linked. The cancelled run is not counted as a failed workflow, but its failed test-job evidence is preserved as a separate event. A later passing run verifies corrective state; it does not rewrite the historical run's conclusion.
+
+| [HCRK-ER-000032](records/HCRK-ER-000032/record.md) | 47413334605 | [#34](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/34) | verification | unresolved |
