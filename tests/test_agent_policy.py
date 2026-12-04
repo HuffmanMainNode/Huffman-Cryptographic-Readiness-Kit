@@ -79,13 +79,13 @@ def test_always_deny_action_cannot_be_overridden(tmp_path: Path):
 
 def test_sensitive_action_requires_separate_signed_approval(tmp_path: Path):
     policy,request,key,_,_,_,_=setup(tmp_path,action="production.write",approval=False)
-    report=authorize_agent_request(policy,request,key)
+    report=authorize_agent_request(policy,request,key,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="deny"
     assert any(x["code"]=="human_approval_missing" for x in report["reasons"])
 
 def test_sensitive_action_allowed_with_valid_distinct_approval(tmp_path: Path):
     policy,request,key,approval,_,_,_=setup(tmp_path,action="production.write",approval=True)
-    report=authorize_agent_request(policy,request,key,approval)
+    report=authorize_agent_request(policy,request,key,approval,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="allow"
     assert report["human_approval_valid"] is True
 
@@ -93,7 +93,7 @@ def test_tampered_request_signature_is_denied(tmp_path: Path):
     policy,request,key,_,_,doc,_=setup(tmp_path)
     doc["resource"]="service:production"
     Path(request).write_text(json.dumps(doc))
-    report=authorize_agent_request(policy,request,key)
+    report=authorize_agent_request(policy,request,key,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="deny"
     assert any(x["code"]=="request_signature_invalid" for x in report["reasons"])
 
@@ -101,7 +101,7 @@ def test_tampered_policy_signature_is_denied(tmp_path: Path):
     policy,request,key,_,doc,_,_=setup(tmp_path)
     doc["default_decision"]="allow"
     Path(policy).write_text(json.dumps(doc))
-    report=authorize_agent_request(policy,request,key)
+    report=authorize_agent_request(policy,request,key,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="deny"
     assert any(x["code"]=="policy_signature_invalid" for x in report["reasons"])
 
@@ -110,7 +110,7 @@ def test_scope_escalation_is_denied(tmp_path: Path):
     doc["requested_scopes"]=["admin"]
     doc=sign_obj(doc,agent_key)
     Path(request).write_text(json.dumps(doc))
-    report=authorize_agent_request(policy,request,key)
+    report=authorize_agent_request(policy,request,key,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="deny"
     assert any(x["code"]=="scope_not_allowed" for x in report["reasons"])
 
@@ -119,7 +119,7 @@ def test_policy_without_baseline_denies_is_rejected(tmp_path: Path):
     doc["always_deny_actions"]=[]
     doc=sign_obj(doc,policy_key)
     Path(policy).write_text(json.dumps(doc))
-    report=authorize_agent_request(policy,request,key)
+    report=authorize_agent_request(policy,request,key,ledger_path=tmp_path/"ledger.sqlite3")
     assert report["decision"]=="deny"
     assert any(x["code"]=="baseline_deny_missing" for x in report["reasons"])
 
