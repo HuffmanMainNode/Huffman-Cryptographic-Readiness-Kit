@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import ssl
 from pathlib import Path
 
 from . import __version__
@@ -53,14 +54,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         _write_json(result, args.output)
         return 0
-    except (OSError, ValueError, ssl_error_types()) as exc:  # type: ignore[misc]
+    except (OSError, ValueError, ssl.SSLError, TimeoutError, ConnectionError) as exc:
         print(f"hcrk: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
-
-def ssl_error_types():
-    # Delayed import keeps scanner-only use independent of TLS runtime details.
-    import ssl
-    return (ssl.SSLError, TimeoutError, ConnectionError, OSError)
 
 if __name__ == "__main__":
     raise SystemExit(main())
