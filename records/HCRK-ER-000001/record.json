@@ -1,0 +1,67 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000001",
+  "title": "ERCS integrity workflow checkout failed on SHA-256 repository",
+  "category": "ci-anomaly",
+  "severity": "low",
+  "status": "monitoring",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2026-12-11",
+  "issue_number": 3,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/3",
+  "project_impact": "The first ERCS validation attempt failed before the validator ran. No application source or tests were affected. Corrected workflow now passes.",
+  "affected_components": [
+    ".github/workflows/record-integrity.yml",
+    "GitHub Actions checkout"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Ubuntu 26.04 runner",
+    "SHA-256 Git object-format repository"
+  ],
+  "observed_behavior": "Run 47408618684 failed during actions/checkout@v4. The checkout action attempted to fetch a SHA-256 commit object as a remote ref and returned fatal: couldn't find remote ref.",
+  "expected_behavior": "The integrity workflow must initialize a SHA-256 local Git repository and fetch the pull-request ref using the repository's established checkout procedure.",
+  "root_cause": "The initial workflow used generic actions/checkout@v4, which did not resolve the PR merge commit correctly in this SHA-256 object-format repository.",
+  "mitigation": "Replaced the generic checkout step with the SHA-256-aware manual checkout procedure used by the main HCRK CI workflow, then removed the temporary credential from the local remote configuration.",
+  "mitigation_status": "verified",
+  "verification": "Corrected workflow run 47408884186 completed successfully; validator job passed.",
+  "evidence": [
+    {
+      "kind": "workflow-run-failed",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47408618684",
+      "note": "Initial integrity workflow attempt"
+    },
+    {
+      "kind": "workflow-job-failed",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47408618684/job/145305810187",
+      "note": "Checkout step failed; validator skipped"
+    },
+    {
+      "kind": "workflow-run-passed",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47408884186",
+      "note": "Corrected SHA-256 checkout and record validator passed"
+    }
+  ],
+  "related_record_ids": [],
+  "related_workflow_runs": [
+    47408618684,
+    47408884186
+  ],
+  "related_commits": [
+    "9c8fefb5380325821427d2f9f16705aaac8e2d419000340bb05906cc1593b941"
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Captured initial ERCS workflow checkout failure with run and job evidence."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Replaced generic checkout with SHA-256-aware checkout; run 47408884186 passed."
+    }
+  ]
+}

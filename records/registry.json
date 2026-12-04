@@ -1,7 +1,22 @@
 {
   "registry_schema_version": "1.0",
   "record_prefix": "HCRK-ER",
-  "next_sequence": 1,
-  "last_reconciled_at": null,
-  "records": []
+  "next_sequence": 2,
+  "last_reconciled_at": "2026-12-04",
+  "records": [
+    {
+      "id": "HCRK-ER-000001",
+      "title": "ERCS integrity workflow checkout failed on SHA-256 repository",
+      "category": "ci-anomaly",
+      "severity": "low",
+      "status": "monitoring",
+      "resolution": "fixed",
+      "folder": "records/HCRK-ER-000001",
+      "issue_number": 3,
+      "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/3",
+      "opened_at": "2026-12-04",
+      "last_reviewed_at": "2026-12-04",
+      "next_review_due": "2026-12-11"
+    }
+  ]
 }
