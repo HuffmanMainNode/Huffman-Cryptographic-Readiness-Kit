@@ -69,3 +69,12 @@ def test_bundle_rejects_dot_and_nul_manifest_paths(tmp_path: Path):
     (root/"BUNDLE-MANIFEST.json").write_text(json.dumps(manifest))
     report=verify_bundle(root)
     assert any(x["code"]=="unsafe_manifest_path" for x in report["findings"])
+
+
+def test_bundle_rejects_nul_manifest_path(tmp_path: Path):
+    root=make_bundle(tmp_path/"bundle")
+    manifest=json.loads((root/"BUNDLE-MANIFEST.json").read_text())
+    manifest["files"][0]["path"]="bad\u0000path"
+    (root/"BUNDLE-MANIFEST.json").write_text(json.dumps(manifest))
+    report=verify_bundle(root)
+    assert any(x["code"]=="unsafe_manifest_path" for x in report["findings"])

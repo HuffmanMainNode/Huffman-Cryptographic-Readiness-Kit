@@ -28,7 +28,7 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 def _safe_relative_path(value: str) -> bool:
-    if not isinstance(value, str) or not value or "\\" in value:
+    if not isinstance(value, str) or not value or "\\" in value or "\x00" in value or value == ".":
         return False
     path = PurePosixPath(value)
     return not path.is_absolute() and ".." not in path.parts and "." not in path.parts
