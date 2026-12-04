@@ -20,6 +20,7 @@ from .record_validation import validate_asset_records, validate_vendor_records
 from .workflow_validation import validate_migration_plans, validate_remediation_exceptions
 from .firmware_validation import validate_firmware_records
 from .agent_policy import authorize_agent_request, sign_agent_document, export_agent_public_key, verify_authorization_ledger
+from .cbom import export_cbom
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -35,6 +36,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    cbom = sub.add_parser("cbom", help="scan local source and export a CycloneDX 1.7 cryptography bill of materials")
+    cbom.add_argument("path", help="local file or directory to scan")
+    cbom.add_argument("--output", "-o", help="write CBOM JSON to this path")
+    cbom.add_argument("--project-name", default="source-tree")
+    cbom.add_argument("--project-version", default="unknown")
+    cbom.add_argument("--max-file-bytes", type=int, default=2 * 1024 * 1024)
+    cbom.add_argument("--max-files", type=int, default=100_000)
 
     scan = sub.add_parser("scan", help="heuristically discover cryptographic references in local files")
     scan.add_argument("path", help="file or directory to inspect")

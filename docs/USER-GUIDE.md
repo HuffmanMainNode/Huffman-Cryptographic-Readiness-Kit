@@ -30,6 +30,10 @@ The scanner is read-only and combines heuristic text patterns with non-executing
 
 Review the JSON report before sharing it. Evidence excerpts can contain sensitive configuration values even though common key-file extensions are excluded.
 
+## Export a CycloneDX CBOM
+
+Run `hcrk cbom ./source --project-name 'Application Name' --project-version '1.2.3' --output cbom.json`. HCRK scans local source with its read-only regex and Python AST discovery, then emits a CycloneDX 1.7 CBOM containing recognized algorithm, protocol, and certificate references. Source path, line, file hash, confidence, and triage score are carried as properties. Raw source excerpts and key material are not copied into the CBOM. The exporter counts but does not convert findings it cannot map safely. Static findings do not prove runtime use or negotiated configuration.
+
 ## Inventory X.509 certificate metadata
 
 Install the optional parser and scan a directory containing PEM/DER certificate files:

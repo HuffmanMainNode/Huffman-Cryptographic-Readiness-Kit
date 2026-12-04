@@ -6,6 +6,7 @@ Last updated: 2026-12-04
 |---|---|---|
 | Local source/configuration text scan | Implemented, initial | Regex plus Python AST import/call discovery; deterministic triage bands; bounded files and secret-file exclusions |
 | JSON source discovery report | Implemented, initial | Schema 1.0; review excerpts before sharing |
+| CycloneDX 1.7 CBOM export | Implemented, initial | Recognized static references mapped to algorithm/protocol/certificate assets; unmapped count and provenance properties included |
 | Explicit single TLS endpoint observation | Implemented, initial | Platform trust and local Python/OpenSSL; one negotiated connection |
 | TLS 1.2/1.3 version matrix | Implemented, initial | Independent constrained handshakes; named group and hybrid KEX remain unknown through Python ssl API |
 | SSH KEXINIT advertisement probe | Implemented, initial | Parses pre-auth server algorithm lists; heuristic PQ/hybrid name matches; no key exchange or host-key verification |

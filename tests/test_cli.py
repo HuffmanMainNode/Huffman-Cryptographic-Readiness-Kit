@@ -125,3 +125,11 @@ def test_agent_ledger_verify_cli(tmp_path: Path):
         nonce_hash TEXT, decision TEXT NOT NULL, event_json TEXT NOT NULL, previous_hash TEXT NOT NULL, event_hash TEXT NOT NULL)""")
     conn.close()
     assert main(["agent","ledger","verify",str(ledger)]) == 0
+
+
+def test_cbom_cli_exports_cyclonedx_json(tmp_path: Path):
+    source=tmp_path/"code.py"; source.write_text("name = 'SHA-1'\n")
+    output=tmp_path/"cbom.json"
+    assert main(["cbom",str(source),"--output",str(output),"--project-name","sample"]) == 0
+    bom=json.loads(output.read_text())
+    assert bom["bomFormat"]=="CycloneDX" and bom["specVersion"]=="1.7"
