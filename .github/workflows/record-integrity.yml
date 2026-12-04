@@ -1,0 +1,35 @@
+name: Engineering Record Integrity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "records/**"
+      - "scripts/validate_records.py"
+      - "docs/ENGINEERING-RECORD-CONTINUITY.md"
+      - ".github/workflows/record-integrity.yml"
+  pull_request:
+    paths:
+      - "records/**"
+      - "scripts/validate_records.py"
+      - "docs/ENGINEERING-RECORD-CONTINUITY.md"
+      - ".github/workflows/record-integrity.yml"
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: record-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate engineering record library
+        run: python scripts/validate_records.py
