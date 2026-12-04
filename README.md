@@ -80,7 +80,7 @@ hcrk agent sign-policy policy.json --key policy-signing-key.pem --output signed-
 hcrk agent authorize --policy signed-policy.json --request signed-request.json --policy-key policy-trust.pub
 ```
 
-Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).
+Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [CBOM export mapping](docs/CBOM-EXPORT.md), [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).
 
 ## Repository map
 
