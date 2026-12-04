@@ -3,12 +3,69 @@
   "project": "HCRK",
   "status": "initial mapping; not certification",
   "requirements": [
-    {"id":"NSA-01","source":"NSA Immediate Actions to Push Toward Post-Quantum, workstream 1","need":"Inventory cryptographic use across internal and internet-facing systems","planned_component":"read-only discovery and inventory","status":"partial","evidence":"HCRK 0.1.0 scans selected text files heuristically; it is not a complete enterprise inventory"},
-    {"id":"NSA-02","source":"NSA advisory, workstream 2","need":"Assess TLS versions and approved PQC/hybrid transition options","planned_component":"TLS assessment adapter","status":"partial","evidence":"0.1.0 offers one TLS endpoint observation; no PQC/hybrid negotiation analysis"},
-    {"id":"NSA-03","source":"NSA advisory, workstream 3","need":"Assess certificate authorities and roots of trust","planned_component":"PKI and trust-root inventory","status":"planned","evidence":null},
-    {"id":"NSA-04","source":"NSA advisory, workstream 4","need":"Plan certificate, identity, and code-signing migration","planned_component":"PKI migration planning","status":"planned","evidence":null},
-    {"id":"NSA-05","source":"NSA advisory, workstream 5","need":"Assess software and firmware PQC readiness","planned_component":"software and firmware readiness inventory","status":"planned","evidence":null},
-    {"id":"NSA-06","source":"NSA advisory, workstream 6","need":"Track non-upgradable systems and compensating controls","planned_component":"exception and remediation register","status":"planned","evidence":null},
-    {"id":"HCRK-SEC-01","source":"HCRK threat model","need":"Do not expose production secret key material to scanner or report","planned_component":"scanner exclusions and output policy","status":"partial","evidence":"Common key/certificate extensions and filenames excluded; this is not a complete secret detector"}
+    {
+      "id": "NSA-01",
+      "source": "NSA Immediate Actions to Push Toward Post-Quantum, workstream 1",
+      "need": "Inventory cryptographic use across internal and internet-facing systems",
+      "planned_component": "read-only discovery and inventory",
+      "status": "partial",
+      "evidence": "HCRK 0.1.0 scans selected text files heuristically; it is not a complete enterprise inventory"
+    },
+    {
+      "id": "NSA-02",
+      "source": "NSA advisory, workstream 2",
+      "need": "Assess TLS versions and approved PQC/hybrid transition options",
+      "planned_component": "TLS assessment adapter",
+      "status": "partial",
+      "evidence": "0.1.0 offers one TLS endpoint observation; no PQC/hybrid negotiation analysis"
+    },
+    {
+      "id": "NSA-03",
+      "source": "NSA advisory, workstream 3",
+      "need": "Assess certificate authorities and roots of trust",
+      "planned_component": "PKI and trust-root inventory",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "NSA-04",
+      "source": "NSA advisory, workstream 4",
+      "need": "Plan certificate, identity, and code-signing migration",
+      "planned_component": "PKI migration planning",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "NSA-05",
+      "source": "NSA advisory, workstream 5",
+      "need": "Assess software and firmware PQC readiness",
+      "planned_component": "software and firmware readiness inventory",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "NSA-06",
+      "source": "NSA advisory, workstream 6",
+      "need": "Track non-upgradable systems and compensating controls",
+      "planned_component": "exception and remediation register",
+      "status": "planned",
+      "evidence": null
+    },
+    {
+      "id": "HCRK-SEC-01",
+      "source": "HCRK threat model",
+      "need": "Do not expose production secret key material to scanner or report",
+      "planned_component": "scanner exclusions and output policy",
+      "status": "partial",
+      "evidence": "Common key/certificate extensions and filenames excluded; this is not a complete secret detector"
+    },
+    {
+      "id": "HCRK-DEP-01",
+      "source": "HCRK Stage 1 requirements",
+      "need": "Inventory declared software dependencies from common local manifests without registry access",
+      "planned_component": "offline dependency inventory",
+      "status": "partial",
+      "evidence": "HCRK initial implementation reads pyproject.toml, requirements*.txt, package.json, Cargo.toml, and go.mod; it does not resolve transitive dependencies or assess vulnerabilities"
+    }
   ]
 }
