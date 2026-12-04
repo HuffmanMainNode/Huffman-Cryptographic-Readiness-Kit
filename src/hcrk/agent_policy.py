@@ -9,7 +9,7 @@ import base64
 import hashlib
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -155,6 +155,8 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
     policy_signature_valid = _verify_document(policy, policy_key)
     if not policy_signature_valid:
         _reason(reasons, "policy_signature_invalid", "Policy signature is missing or invalid under the supplied trust key.")
+    if not isinstance(policy.get("policy_id"), str) or not policy.get("policy_id").strip():
+        _reason(reasons, "policy_id_invalid", "Policy must contain a non-empty policy_id.")
     if policy.get("schema_version") != "1.0":
         _reason(reasons, "policy_schema_unsupported", "Unsupported policy schema version.")
     if policy.get("default_decision") != "deny":
@@ -170,7 +172,7 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
         _reason(reasons, "invalid_max_ttl", "max_request_ttl_seconds must be an integer from 1 to 3600.")
         max_ttl = 0
     policy_issued, policy_expires = _parse_time(policy.get("issued_at")), _parse_time(policy.get("expires_at"))
-    if not policy_issued or not policy_expires or policy_expires <= now or policy_issued > now.replace(microsecond=0) + __import__("datetime").timedelta(seconds=60):
+    if not policy_issued or not policy_expires or policy_expires <= now or policy_issued > now.replace(microsecond=0) + timedelta(seconds=60) or policy_expires <= policy_issued:
         _reason(reasons, "policy_time_invalid", "Policy timestamps are invalid, expired, or not yet valid.")
     agents = policy.get("agents")
     approvers = policy.get("approvers")
@@ -189,7 +191,7 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
         _reason(reasons, "request_scopes_invalid", "requested_scopes must be an array of non-empty strings.")
         scopes = []
     request_issued, request_expires = _parse_time(request.get("issued_at")), _parse_time(request.get("expires_at"))
-    if not request_issued or not request_expires or request_expires <= now or request_issued > now.replace(microsecond=0) + __import__("datetime").timedelta(seconds=60) or request_expires <= request_issued:
+    if not request_issued or not request_expires or request_expires <= now or request_issued > now.replace(microsecond=0) + timedelta(seconds=60) or request_expires <= request_issued:
         _reason(reasons, "request_time_invalid", "Request timestamps are invalid, expired, or not yet valid.")
     elif max_ttl and (request_expires - request_issued).total_seconds() > max_ttl:
         _reason(reasons, "request_ttl_exceeded", "Request lifetime exceeds policy maximum.")
@@ -251,7 +253,7 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
             else:
                 approval_valid = True
         approved_at, approval_expires = _parse_time(approval.get("approved_at")), _parse_time(approval.get("expires_at"))
-        if not approved_at or not approval_expires or approval_expires <= now or approved_at > now.replace(microsecond=0) + __import__("datetime").timedelta(seconds=60):
+        if not approved_at or not approval_expires or approval_expires <= now or approved_at > now.replace(microsecond=0) + timedelta(seconds=60) or approval_expires <= approved_at:
             _reason(reasons, "approval_time_invalid", "Approval timestamps are invalid, expired, or not yet valid.")
             approval_valid = False
         if request_issued and approved_at and approved_at < request_issued:

@@ -177,6 +177,8 @@ def main(argv: list[str] | None = None) -> int:
                 _write_json(result, args.output)
                 return 0 if result["decision"] == "allow" else 2
             result = sign_agent_document(args.input, args.key, args.output, password_env=args.password_env)
+            _write_json(result, None)
+            return 0
         elif args.command == "ssh":
             result = probe_ssh(args.host, args.port, args.timeout)
         elif args.command == "tls-matrix":
