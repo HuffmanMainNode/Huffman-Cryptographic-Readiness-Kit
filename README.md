@@ -66,6 +66,7 @@ hcrk dependencies ./path/to/source --output dependency-inventory.json
 hcrk certificates ./path/to/certificates --output certificate-inventory.json
 hcrk profile validate profiles/cnsa-2/profile.json
 hcrk profile validate profiles/general-nist/profile.json
+hcrk transition validate ./transition-record.json
 hcrk tls example.org --port 443 --output tls-observation.json
 ```
 
@@ -112,6 +113,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Discovery engine | Initial implementation |
 | Certificate metadata inventory | Implemented, initial | Optional parser; no chain validation or trust-store collection |
 | Planning-profile validator | Implemented, initial | Exact CNSA 2.0 allowlist enforcement and general NIST family-level checks; never authorizes deployment |
+| Migration transition-state validator | Implemented, initial | Tracks CNSA 1.0 interim separately from CNSA 2.0, requires evidence gates for verified/retired states |
 | CycloneDX CBOM export | Implemented, initial | CycloneDX 1.7 structure; heuristic source references only; unmapped findings retained as HCRK metadata |
 | Migration and re-encryption engine | Not implemented |
 | Verification engine | Not implemented |

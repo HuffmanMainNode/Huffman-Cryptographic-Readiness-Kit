@@ -58,6 +58,10 @@ hcrk profile validate profiles/cnsa-2/profile.json
 
 The validator fails closed on unknown profile identifiers, missing required algorithm identifiers, duplicate values, and algorithms outside the CNSA 2.0 reference allowlist. It rejects lower CNSA parameter sets such as ML-KEM-768 and ML-DSA-65. The general NIST profile deliberately validates algorithm families rather than pretending there is one parameter set for every use case. A valid result is not deployment authorization, FIPS validation, or proof of deployed configuration.
 
+## Validate a cryptographic transition record
+
+Use `hcrk transition validate ./transition-record.json` to check migration state, profile scope, review dates, and evidence gates. A CNSA 1.0 interim record must name a CNSA 2.0 target, include an expiry, risk owner, approval reference, and compensating controls, and explicitly claim `interim-not-cnsa2`. A `pqc-verified` record must identify an independent verifier distinct from the implementer and cite verification evidence. This is a record validator, not an evidence authenticator or migration engine. It never authorizes deployment.
+
 ## Inspect one TLS endpoint
 
 Only inspect systems you own or are authorized to assess.

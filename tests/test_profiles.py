@@ -63,3 +63,11 @@ def test_profile_validate_cli_outputs_json(capsys):
     output = json.loads(capsys.readouterr().out)
     assert output["validation"]["valid"] is True
     assert output["validation"]["deployment_authorized"] is False
+
+
+def test_invalid_profile_cli_returns_nonzero(tmp_path: Path, capsys):
+    from hcrk.cli import main
+    path = tmp_path / "invalid.json"
+    path.write_text(json.dumps({"profile_id": "unknown", "not_a_certification": True}))
+    assert main(["profile", "validate", str(path)]) == 2
+    assert json.loads(capsys.readouterr().out)["validation"]["valid"] is False

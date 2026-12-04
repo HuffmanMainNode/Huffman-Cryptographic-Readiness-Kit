@@ -18,7 +18,7 @@ Last updated: 2026-12-04
 | Firmware/hardware root-of-trust assessment | Schema/design only | No hardware or firmware collector |
 | Vendor readiness | Schema draft and design | No verified vendor evidence database |
 | Non-upgradable system register | Schema draft and design | No exception workflow or risk acceptance engine |
-| Migration planning and approvals | Schema/design only | No executable production migration workflow |
+| Migration planning and approvals | Transition-state validator implemented, initial | Explicit CNSA 1.0 interim, hybrid, deployed-unverified, verified, blocked, retired states; evidence references checked, not independently authenticated |
 | Key wrapping and data re-encryption | Not implemented | No cryptographic execution adapter |
 | Independent verification engine | Design only | No independent migration verifier |
 | Agent identity and scoped authorization | Design only | No enforcement engine |

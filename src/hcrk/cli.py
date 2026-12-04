@@ -14,6 +14,7 @@ from .dependencies import inventory_dependencies
 from .certificates import inventory_certificates
 from .profile_validator import validate_profile
 from .cbom import to_cyclonedx_cbom
+from .transition import validate_transition
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -53,6 +54,12 @@ def build_parser() -> argparse.ArgumentParser:
     profile_validate.add_argument("path", help="path to profile JSON")
     profile_validate.add_argument("--output", "-o", help="write JSON report to this path")
 
+    transition = sub.add_parser("transition", help="validate a cryptographic migration-state record")
+    transition_sub = transition.add_subparsers(dest="transition_action", required=True)
+    transition_validate = transition_sub.add_parser("validate", help="check migration state and evidence gates")
+    transition_validate.add_argument("path", help="path to transition record JSON")
+    transition_validate.add_argument("--output", "-o", help="write JSON report to this path")
+
     tls = sub.add_parser("tls", help="inspect one explicitly supplied TLS endpoint")
     tls.add_argument("host", help="hostname or IP address you are authorized to inspect")
     tls.add_argument("--port", type=int, default=443)
@@ -76,6 +83,12 @@ def main(argv: list[str] | None = None) -> int:
             result = inventory_certificates(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
         elif args.command == "profile":
             result = validate_profile(args.path)
+            _write_json(result, args.output)
+            return 0 if result["validation"]["valid"] else 2
+        elif args.command == "transition":
+            result = validate_transition(args.path)
+            _write_json(result, args.output)
+            return 0 if result["validation"]["valid"] else 2
         elif args.command == "tls":
             result = inspect_tls(args.host, args.port, args.timeout)
         else:
