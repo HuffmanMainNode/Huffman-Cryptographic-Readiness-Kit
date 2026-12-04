@@ -13,6 +13,7 @@ from .tls_probe import inspect_tls
 from .dependencies import inventory_dependencies
 from .certificates import inventory_certificates
 from .profile_validator import validate_profile
+from .cbom import to_cyclonedx_cbom
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -34,6 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--output", "-o", help="write JSON report to this path")
     scan.add_argument("--max-file-bytes", type=int, default=2 * 1024 * 1024)
     scan.add_argument("--max-files", type=int, default=100_000)
+    scan.add_argument("--format", choices=("hcrk-json", "cyclonedx"), default="hcrk-json", help="report format")
 
     deps = sub.add_parser("dependencies", help="inventory local dependency manifests without network access")
     deps.add_argument("path", help="directory or dependency manifest to inspect")
@@ -66,6 +68,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.max_file_bytes < 1 or args.max_files < 1:
                 parser.error("scan limits must be positive")
             result = scan_path(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
+            if args.format == "cyclonedx":
+                result = to_cyclonedx_cbom(result, component_name=Path(args.path).name or "Discovered system")
         elif args.command == "dependencies":
             result = inventory_dependencies(args.path)
         elif args.command == "certificates":

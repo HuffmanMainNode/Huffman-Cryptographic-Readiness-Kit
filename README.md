@@ -60,6 +60,7 @@ python -m venv .venv
 python -m pip install -e .
 hcrk --version
 hcrk scan ./path/to/source --output hcrk-inventory.json
+hcrk scan ./path/to/source --format cyclonedx --output hcrk-crypto.cdx.json
 hcrk dependencies ./path/to/source --output dependency-inventory.json
 # Optional X.509 metadata inventory (install: python -m pip install -e ".[pki]")
 hcrk certificates ./path/to/certificates --output certificate-inventory.json
@@ -111,6 +112,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Discovery engine | Initial implementation |
 | Certificate metadata inventory | Implemented, initial | Optional parser; no chain validation or trust-store collection |
 | Planning-profile validator | Implemented, initial | Exact CNSA 2.0 allowlist enforcement and general NIST family-level checks; never authorizes deployment |
+| CycloneDX CBOM export | Implemented, initial | CycloneDX 1.7 structure; heuristic source references only; unmapped findings retained as HCRK metadata |
 | Migration and re-encryption engine | Not implemented |
 | Verification engine | Not implemented |
 | Deployment packages | Not implemented |

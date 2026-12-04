@@ -41,6 +41,12 @@ hcrk certificates ./path/to/certificates --output certificate-inventory.json
 
 The command records certificate fingerprints, subjects, issuers, validity, public-key and signature algorithm metadata, basic constraints, and selected SAN values. It ignores non-certificate PEM blocks and does not parse private keys. It does not validate certificate chains, determine trust, inspect system trust stores, PKCS#12/JKS files, or prove that a certificate is deployed. Treat reports as sensitive because subject names and SANs can reveal infrastructure details.
 
+## Export a CycloneDX CBOM
+
+Run the source scanner in CycloneDX 1.7 output mode using `hcrk scan ./path/to/source --format cyclonedx --output hcrk-crypto.cdx.json`.
+
+The exporter represents classified algorithm and protocol references as cryptographic assets. X.509, PKCS#11, and code-signing references that cannot safely be classified as concrete assets are preserved as HCRK metadata properties instead of being guessed into components. Each component retains source path, line, excerpt, and explicit heuristic classification. The report does not prove runtime use, implementation parameters, vulnerability, or PQC readiness. Review evidence before sharing because excerpts and paths can reveal sensitive details.
+
 ## Validate a planning profile
 
 Validate the repository's general NIST planning profile or scope-restricted CNSA 2.0 reference profile:

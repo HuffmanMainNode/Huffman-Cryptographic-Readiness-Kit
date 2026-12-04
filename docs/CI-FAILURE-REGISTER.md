@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-04
 
-Repository audit at review time: 34 Actions runs were returned by GitHub's first 100-run page: 20 concluded failure and 14 concluded success. This includes 18 HCRK CI failures and 2 GitHub-managed dependency-graph updater failures. The failures are historical immutable run records, not 20 failures in the current commit. The latest source-code CI run was #31 (run 47389264082), successful on all three Python versions. It introduced the first deterministic scope-aware profile validator; 6 new profile tests passed within the 21-test matrix. Later commits before this profile-validator checkpoint were documentation-only and correctly did not trigger the source/test workflow.
+Repository audit at review time: 34 Actions runs were returned by GitHub's first 100-run page: 20 concluded failure and 14 concluded success. This includes 18 HCRK CI failures and 2 GitHub-managed dependency-graph updater failures. The failures are historical immutable run records, not 20 failures in the current commit. The latest source-code CI run was #32 (run 47389406326), successful on all three Python versions. It added a CLI regression test for profile validation; the complete 22-test suite passed in each Python version. Later commits before this profile-validator checkpoint were documentation-only and correctly did not trigger the source/test workflow.
 
 This register preserves failed-run history. Failed runs are not deleted, rewritten, or described as successful. A later green run validates only the commit and workflow that actually ran.
 
@@ -29,6 +29,7 @@ There was also a separate GitHub-managed Dependabot dependency-graph update work
 | CI run 29 (commit 3fce81f, Dec 4) | No failure | Final checkout method uses the previously verified temporary token URL, then removes it from local Git config | Confirmed SHA-256 checkout, package installation, compilation, tests, and CLI entry point across Python 3.11, 3.12, and 3.13 | Passed (run 47386501967) |
 | CI run 30 (commit fd9d45e, Dec 4) | No failure | Added the initial X.509 certificate metadata inventory and regression tests | All 15 tests passed on Python 3.11, 3.12, and 3.13; compile and CLI checks also passed | Passed (run 47387864169) |
 | CI run 31 (commit 3f27b2e, Dec 4) | No failure | Added scope-aware profile validation and regression tests | All 21 tests passed on Python 3.11, 3.12, and 3.13; SHA-256 checkout, package install, compilation, and CLI version check passed | Passed (run 47389264082) |
+| CI run 32 (commit c8a3f9c, Dec 4) | No failure | Exposed profile validation through the CLI and added a CLI regression test | All 22 tests passed on Python 3.11, 3.12, and 3.13; package install, compilation, and CLI checks passed | Passed (run 47389406326) |
 
 Run IDs and evidence are preserved in GitHub Actions history. Representative CI failures include 47375973828 (checkout mismatch), 47383448610 (test defects), 47385392290 (license metadata rejection), 47386182052 (unsupported Bearer header), and 47386351455 (malformed Basic header). The corrected workflow passed all three Python versions in run 47386501967. Dependabot graph-update run 47384587787 contains the HTTP 500 snapshot error; a later graph-update run 47385485743 succeeded.
 
