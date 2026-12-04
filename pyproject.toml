@@ -25,6 +25,7 @@ dependencies = []
 
 [project.optional-dependencies]
 pki = ["cryptography>=42.0"]
+agent = ["cryptography>=42.0"]
 dev = ["pytest>=8.0", "cryptography>=42.0"]
 
 [project.scripts]

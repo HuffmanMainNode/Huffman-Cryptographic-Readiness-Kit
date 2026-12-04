@@ -62,6 +62,14 @@ The validator fails closed on unknown profile identifiers, missing required algo
 
 Use `hcrk transition validate ./transition-record.json` to check migration state, profile scope, review dates, and evidence gates. A CNSA 1.0 interim record must name a CNSA 2.0 target, include an expiry, risk owner, approval reference, and compensating controls, and explicitly claim `interim-not-cnsa2`. A `pqc-verified` record must identify an independent verifier distinct from the implementer and cite verification evidence. This is a record validator, not an evidence authenticator or migration engine. It never authorizes deployment.
 
+## Sign and evaluate agent action requests
+
+Install the optional Ed25519 support with `python -m pip install -e '.[agent]'`. The `hcrk agent sign-policy`, `sign-request`, and `sign-approval` commands sign JSON documents with an organization-managed Ed25519 PEM private key; the key is never generated or stored by HCRK. Supply `--password-env ENV_NAME` for an encrypted PEM key whose password is held in that environment variable.
+
+Evaluate a signed request with `hcrk agent authorize --policy policy.json --request request.json --policy-key policy-trust.pub --approval approval.json`. The policy trust key must be distributed independently. The evaluator verifies policy, agent request, and optional human-approval signatures; applies exact action/resource/scope allowlists; defaults to deny; blocks non-overridable key export, audit disablement, policy self-modification, trust-anchor removal, cryptographic downgrade, and security-control disablement; and requires a separate signed human approval for high-impact operations.
+
+This is a decision engine, not an execution boundary. It does not perform the requested action, enforce the decision at an operating-system or API boundary, or maintain a persistent nonce/replay registry. The calling system must enforce the decision and implement replay protection. A valid signature authenticates the signed document under the configured key, not the wisdom of the policy.
+
 ## Validate firmware and hardware-root evidence
 
 Use `hcrk firmware validate ./firmware-readiness.json` to validate operator/vendor-supplied firmware-signing and hardware-root-of-trust metadata. The validator recognizes LMS/XMSS only with the declared NIST SP 800-208 reference, and ML-DSA/SLH-DSA with their corresponding FIPS references. It checks evidence state, signer/trust-anchor fingerprints, root type, and independent-verification fields. It does not inspect firmware binaries, interrogate TPMs/HSMs, build or verify signing chains, or cryptographically verify LMS/XMSS signatures. This is an evidence-record validator, not a hardware collector.

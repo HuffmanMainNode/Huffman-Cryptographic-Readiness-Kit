@@ -90,3 +90,15 @@ def test_firmware_validate_cli_returns_zero_for_valid_record(tmp_path: Path):
       "firmware_signing":{"scheme":"unknown","chain_validation_status":"not_checked"},
       "firmware_updateability":"unknown","pqc_firmware_signing":"unknown","assessment_status":"unverified","evidence":[]}))
     assert main(["firmware","validate",str(path)]) == 0
+
+
+def test_agent_sign_request_cli(tmp_path: Path):
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    key=Ed25519PrivateKey.generate()
+    key_path=tmp_path/"agent.pem"
+    key_path.write_bytes(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
+    source=tmp_path/"request.json"; source.write_text(json.dumps({"schema_version":"1.0","request_id":"cli"}))
+    output=tmp_path/"signed.json"
+    assert main(["agent","sign-request",str(source),"--key",str(key_path),"--output",str(output)]) == 0
+    assert json.loads(output.read_text())["signature"]["algorithm"]=="Ed25519"

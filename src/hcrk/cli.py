@@ -19,6 +19,7 @@ from .transition import validate_transition
 from .record_validation import validate_asset_records, validate_vendor_records
 from .workflow_validation import validate_migration_plans, validate_remediation_exceptions
 from .firmware_validation import validate_firmware_records
+from .agent_policy import authorize_agent_request, sign_agent_document
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -30,7 +31,7 @@ def _write_json(data: dict, output: str | None) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="hcrk",
-        description="Local-first cryptographic readiness discovery. All commands are read-only.",
+        description="Local-first cryptographic readiness discovery, evidence validation, and signed policy evaluation.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -94,6 +95,21 @@ def build_parser() -> argparse.ArgumentParser:
     vendor_validate.add_argument("path", help="path to a vendor JSON object or array")
     vendor_validate.add_argument("--output", "-o", help="write JSON report to this path")
 
+    agent = sub.add_parser("agent", help="sign and evaluate Ed25519 agent authorization documents")
+    agent_sub = agent.add_subparsers(dest="agent_action", required=True)
+    agent_authorize = agent_sub.add_parser("authorize", help="evaluate a signed agent request against a signed default-deny policy")
+    agent_authorize.add_argument("--policy", required=True)
+    agent_authorize.add_argument("--request", required=True)
+    agent_authorize.add_argument("--policy-key", required=True, help="trusted Ed25519 policy public key PEM or raw 32 bytes")
+    agent_authorize.add_argument("--approval", help="separate signed human approval JSON")
+    agent_authorize.add_argument("--output", "-o", help="write JSON decision report")
+    for sign_kind in ("policy", "request", "approval"):
+        sign_parser = agent_sub.add_parser("sign-" + sign_kind, help="sign a JSON " + sign_kind + " document with an Ed25519 private key")
+        sign_parser.add_argument("input")
+        sign_parser.add_argument("--key", required=True, help="Ed25519 PEM private key file")
+        sign_parser.add_argument("--output", "-o", required=True, help="output signed JSON path")
+        sign_parser.add_argument("--password-env", help="environment variable containing the PEM key password")
+
     ssh = sub.add_parser("ssh", help="inspect server-advertised SSH key-exchange algorithms without authentication")
     ssh.add_argument("host", help="hostname or IP address you are authorized to inspect")
     ssh.add_argument("--port", type=int, default=22)
@@ -155,6 +171,12 @@ def main(argv: list[str] | None = None) -> int:
             result = validate_vendor_records(args.path)
             _write_json(result, args.output)
             return 0 if result["validation"]["valid"] else 2
+        elif args.command == "agent":
+            if args.agent_action == "authorize":
+                result = authorize_agent_request(args.policy, args.request, args.policy_key, args.approval)
+                _write_json(result, args.output)
+                return 0 if result["decision"] == "allow" else 2
+            result = sign_agent_document(args.input, args.key, args.output, password_env=args.password_env)
         elif args.command == "ssh":
             result = probe_ssh(args.host, args.port, args.timeout)
         elif args.command == "tls-matrix":

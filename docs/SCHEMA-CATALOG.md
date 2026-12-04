@@ -11,6 +11,9 @@ All schemas are draft operational contracts until validated by code and compatib
 | [Cryptographic transition state](../schemas/crypto-transition.schema.json) | Migration state, CNSA 1.0 interim controls, independent verification and retirement evidence | Draft 1.0 |
 | [Offline bundle manifest](../schemas/offline-bundle-manifest.schema.json) | Local distribution artifact inventory and SHA-256 hashes | Draft 1.0 |
 | [Firmware readiness](../schemas/firmware-readiness.schema.json) | Firmware signing, secure-boot and hardware-root evidence record | Draft 1.0 |
+| [Agent policy](../schemas/agent-policy.schema.json) | Signed default-deny agent action policy | Draft 1.0 |
+| [Agent request](../schemas/agent-request.schema.json) | Signed, scoped agent action request | Draft 1.0 |
+| [Agent approval](../schemas/agent-approval.schema.json) | Separate signed human approval for high-impact actions | Draft 1.0 |
 | [Asset inventory](../schemas/asset-inventory.schema.json) | Asset identity, ownership, criticality, upgradeability, evidence | Draft 1.0 |
 | [Vendor readiness](../schemas/vendor-readiness.schema.json) | Vendor PQC and firmware support claims with evidence state | Draft 1.0 |
 | [Remediation exception](../schemas/remediation-exception.schema.json) | Non-upgradable systems, compensating controls, risk owner, review date | Draft 1.0 |

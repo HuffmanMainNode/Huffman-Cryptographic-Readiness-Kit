@@ -75,6 +75,7 @@ hcrk vendor validate ./vendor-evidence.json
 hcrk migration-plan validate ./migration-plan.json
 hcrk exception validate ./remediation-exceptions.json
 hcrk firmware validate ./firmware-readiness.json
+hcrk agent authorize --policy policy.json --request request.json --policy-key policy-trust.pub
 ```
 
 Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).
@@ -123,6 +124,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Migration transition-state validator | Implemented, initial | Tracks CNSA 1.0 interim separately from CNSA 2.0, requires evidence gates for verified/retired states |
 | Asset and vendor record validators | Implemented, initial | Local JSON record validation, duplicate checks, evidence-state gates; no enterprise discovery or vendor authentication |
 | Migration-plan and exception validators | Implemented, initial | Approval/verification gates and non-upgradable asset risk acceptance record checks; no execution or risk acceptance |
+| Signed agent authorization evaluator | Implemented, initial | Ed25519-signed policy/request/approval, default deny, scoped allowlists, non-overridable deny actions; decision-only, no replay store or execution enforcement |
 | Firmware and hardware-root evidence validator | Implemented, initial | Validates firmware signing metadata, LMS/XMSS/FIPS references, root-of-trust claims and evidence gates; no hardware collector or signature verification |
 | CycloneDX CBOM export | Implemented, initial | CycloneDX 1.7 structure; heuristic source references only; unmapped findings retained as HCRK metadata |
 | Migration and re-encryption engine | Not implemented |
