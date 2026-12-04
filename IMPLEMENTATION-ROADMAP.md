@@ -8,7 +8,7 @@ This roadmap is staged to avoid building a large, untestable monolith. Each stag
 - [x] Record initial architecture and threat model.
 - [x] Map public NSA transition workstreams to proposed capabilities.
 - [ ] Verify and pin primary-source references and revisions.
-- [ ] Select project license.
+- [x] Select Apache License 2.0 (approved 2026-12-04).
 - [ ] Define supported operating systems and minimum runtime versions.
 - [ ] Define contribution, release, and security-review processes.
 
@@ -16,7 +16,10 @@ This roadmap is staged to avoid building a large, untestable monolith. Each stag
 
 ## Stage 1: Read-only cryptographic inventory
 
-- Define a versioned inventory schema.
+- [ ] Define and publish a versioned inventory schema.
+- [x] Add initial local text-pattern discovery.
+- [x] Add offline dependency manifest inventory for Python, npm, Rust, and Go.
+- [x] Add explicit single-endpoint TLS observation.
 - Implement local file/configuration and certificate discovery.
 - Add TLS endpoint inspection as an optional, explicitly invoked adapter.
 - Record algorithm, protocol, product/version, owner, source, timestamp, confidence, and limitations.
