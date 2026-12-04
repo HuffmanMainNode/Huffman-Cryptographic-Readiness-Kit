@@ -34,6 +34,10 @@ Review the JSON report before sharing it. Evidence excerpts can contain sensitiv
 
 Run `hcrk cbom ./source --project-name 'Application Name' --project-version '1.2.3' --output cbom.json`. HCRK scans local source with its read-only regex and Python AST discovery, then emits a CycloneDX 1.7 CBOM containing recognized algorithm, protocol, and certificate references. Source path, line, file hash, confidence, and triage score are carried as properties. Raw source excerpts and key material are not copied into the CBOM. The exporter counts but does not convert findings it cannot map safely. Static findings do not prove runtime use or negotiated configuration.
 
+## Inventory the system trust store
+
+Run `hcrk trust-store system --output system-trust-store.json`. This reads the current Python/OpenSSL default verification context on Linux/macOS and the Windows ROOT/CA certificate stores exposed by Python's SSL module. Install the optional parser with `python -m pip install -e '.[pki]'`. It records public certificate metadata only. It does not build chains, evaluate trust policies, check revocation, or prove application usage. macOS Keychain overrides and application-specific stores may not be represented.
+
 ## Inventory X.509 certificate metadata
 
 Install the optional parser and scan a directory containing PEM/DER certificate files:

@@ -64,6 +64,7 @@ hcrk cbom ./path/to/source --project-name 'Application Name' --project-version '
 hcrk dependencies ./path/to/source --output dependency-inventory.json
 # Optional X.509 metadata inventory (install: python -m pip install -e ".[pki]")
 hcrk certificates ./path/to/certificates --output certificate-inventory.json
+hcrk trust-store system --output system-trust-store.json
 hcrk profile validate profiles/cnsa-2/profile.json
 hcrk profile validate profiles/general-nist/profile.json
 hcrk transition validate ./transition-record.json

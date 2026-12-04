@@ -133,3 +133,10 @@ def test_cbom_cli_exports_cyclonedx_json(tmp_path: Path):
     assert main(["cbom",str(source),"--output",str(output),"--project-name","sample"]) == 0
     bom=json.loads(output.read_text())
     assert bom["bomFormat"]=="CycloneDX" and bom["specVersion"]=="1.7"
+
+
+def test_trust_store_cli_dispatches_to_inventory(monkeypatch, capsys):
+    from hcrk import cli
+    monkeypatch.setattr(cli,"inventory_system_trust_store",lambda:{"schema_version":"1.0","inventory":{"mode":"read-only"}})
+    assert main(["trust-store","system"]) == 0
+    assert json.loads(capsys.readouterr().out)["inventory"]["mode"]=="read-only"

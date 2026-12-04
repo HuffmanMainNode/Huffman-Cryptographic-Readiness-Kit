@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/trust-store-inventory.schema.json",
+  "title": "HCRK System Trust Store Inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool",
+    "inventory",
+    "python_ssl_default_paths",
+    "certificates",
+    "errors",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "component"
+      ],
+      "properties": {
+        "name": {
+          "const": "HCRK"
+        },
+        "component": {
+          "const": "system-trust-store-inventory"
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "mode",
+        "platform",
+        "store_source",
+        "entries_seen",
+        "certificates_found",
+        "duplicates_collapsed",
+        "unsupported_encodings",
+        "errors"
+      ],
+      "properties": {
+        "mode": {
+          "const": "read-only"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "store_source": {
+          "type": "string"
+        },
+        "entries_seen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "certificates_found": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicates_collapsed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported_encodings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "python_ssl_default_paths": {
+      "type": "object"
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sha256_fingerprint",
+          "serial_number_hex",
+          "subject",
+          "issuer",
+          "not_before",
+          "not_after",
+          "public_key_type",
+          "signature_algorithm_oid",
+          "signature_hash_algorithm",
+          "is_ca",
+          "stores"
+        ],
+        "properties": {
+          "sha256_fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "serial_number_hex": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "not_before": {
+            "type": "string"
+          },
+          "not_after": {
+            "type": "string"
+          },
+          "public_key_type": {
+            "type": "string"
+          },
+          "public_key_size_bits": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "public_key_curve": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signature_algorithm_oid": {
+            "type": "string"
+          },
+          "signature_hash_algorithm": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_ca": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "path_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "dns_subject_alternative_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stores": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "windows_trust_usage": {}
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "store",
+          "error"
+        ],
+        "properties": {
+          "store": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

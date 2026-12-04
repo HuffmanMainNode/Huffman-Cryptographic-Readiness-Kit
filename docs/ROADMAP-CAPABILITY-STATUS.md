@@ -16,7 +16,7 @@ Last updated: 2026-12-04
 | CNSA 2.0 reference profile | Draft reference, strict validator implemented | Enforces declared ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS reference list; not deployment authorization |
 
 | Asset inventory normalization | Local record validator implemented, initial | Validates normalized records and duplicate IDs; no enterprise-wide connectors or discovery engine |
-| CA, PKI, and trust-store inventory | Design only | No CA inventory or trust-store collector |
+| CA, PKI, and trust-store inventory | Initial system trust-store inventory implemented | Reads Python/OpenSSL default trust context and Windows ROOT/CA stores; no chain building, revocation, or full macOS Keychain/app-store coverage |
 | Firmware/hardware root-of-trust assessment | Evidence-record validator implemented, initial | Validates declared signing schemes, LMS/XMSS/FIPS references, root type, attestation and verification evidence; no device collector or cryptographic chain verifier |
 | Vendor readiness | Local evidence validator implemented, initial | Validates evidence types, hashed test references, duplicate product identity; no vendor database or external claim verification |
 | Non-upgradable system register | Remediation exception validator implemented, initial | Validates authority, review date, controls and evidence; no risk acceptance engine |

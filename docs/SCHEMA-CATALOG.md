@@ -7,6 +7,7 @@ All schemas are draft operational contracts until validated by code and compatib
 | [Source discovery report](../schemas/source-discovery-report.schema.json) | Structure of heuristic source scan reports | Draft 1.0 |
 | [Dependency inventory](../schemas/dependency-inventory.schema.json) | Offline dependency manifest inventory | Draft 1.0 |
 | [Certificate inventory](../schemas/certificate-inventory.schema.json) | X.509 certificate metadata report | Draft 1.0 |
+| [System trust-store inventory](../schemas/trust-store-inventory.schema.json) | Read-only OS trust-store certificate metadata | Draft 1.0 |
 | [Profile validation report](../schemas/profile-validation.schema.json) | Deterministic HCRK profile validation result | Draft 1.0 |
 | [Cryptographic transition state](../schemas/crypto-transition.schema.json) | Migration state, CNSA 1.0 interim controls, independent verification and retirement evidence | Draft 1.0 |
 | [Offline bundle manifest](../schemas/offline-bundle-manifest.schema.json) | Local distribution artifact inventory and SHA-256 hashes | Draft 1.0 |

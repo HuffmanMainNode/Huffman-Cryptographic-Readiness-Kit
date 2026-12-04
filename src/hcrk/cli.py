@@ -20,6 +20,7 @@ from .workflow_validation import validate_migration_plans, validate_remediation_
 from .firmware_validation import validate_firmware_records
 from .agent_policy import authorize_agent_request, sign_agent_document, export_agent_public_key, verify_authorization_ledger
 from .cbom import export_cbom
+from .trust_store import inventory_system_trust_store
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -54,6 +55,11 @@ def build_parser() -> argparse.ArgumentParser:
     deps = sub.add_parser("dependencies", help="inventory local dependency manifests without network access")
     deps.add_argument("path", help="directory or dependency manifest to inspect")
     deps.add_argument("--output", "-o", help="write JSON report to this path")
+
+    trust = sub.add_parser("trust-store", help="inventory the current operating-system trust store without network access")
+    trust_sub = trust.add_subparsers(dest="trust_action", required=True)
+    trust_system = trust_sub.add_parser("system", help="inventory Python-visible system trust roots and intermediates")
+    trust_system.add_argument("--output", "-o", help="write JSON inventory report")
 
     certs = sub.add_parser("certificates", help="inventory local X.509 certificate metadata")
     certs.add_argument("path", help="PEM/DER certificate file or directory")
@@ -165,6 +171,8 @@ def main(argv: list[str] | None = None) -> int:
                 result = export_cbom(result, project_name=Path(args.path).name or "Discovered system", project_version="unknown")
         elif args.command == "dependencies":
             result = inventory_dependencies(args.path)
+        elif args.command == "trust-store":
+            result = inventory_system_trust_store()
         elif args.command == "certificates":
             result = inventory_certificates(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
         elif args.command == "profile":
