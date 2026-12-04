@@ -1,0 +1,16 @@
+{
+  "profile_id": "general-nist-transition",
+  "version": "0.1.0-draft",
+  "status": "draft-guidance-only",
+  "scope": "General organizational planning aligned to applicable NIST PQC standards",
+  "not_a_certification": true,
+  "policy": {
+    "pqc_key_establishment": ["ML-KEM"],
+    "pqc_signatures": ["ML-DSA", "SLH-DSA"],
+    "selection_rule": "Select parameter sets and protocol integrations from current applicable standards and vetted implementations; do not infer a complete deployment profile from algorithm family names.",
+    "bulk_encryption": "Use an approved authenticated-encryption implementation and organization policy; ML-KEM is not bulk data encryption.",
+    "transition": "Assess hybrid deployment and interoperability against current protocol standards and provider support."
+  },
+  "required_operator_inputs": ["data_sensitivity", "data_lifetime", "system_criticality", "vendor_support", "interoperability_constraints"],
+  "prohibited_assumptions": ["CNSA 2.0 applies universally", "algorithm name alone proves FIPS validation", "PQC migration makes a system AI-proof or quantum-proof"]
+}
