@@ -53,7 +53,7 @@ def to_cyclonedx_cbom(discovery_report: dict[str, Any], *, component_name: str =
             })
         elif category in PROTOCOL_MAP:
             protocol_properties = {"type": PROTOCOL_MAP[category]}
-            match = re.search(r"\\b(?:TLS|SSL)\\s*v?([0-9]+\\.[0-9]+)\\b", evidence, re.IGNORECASE)
+            match = re.search(r"\b(?:TLS|SSL)\s*v?([0-9]+\.[0-9]+)\b", evidence, re.IGNORECASE)
             if match:
                 protocol_properties["version"] = match.group(1)
             components.append({
