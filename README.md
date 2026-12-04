@@ -46,6 +46,25 @@ HCRK will map requirements to the applicable source and deployment profile. Init
 
 ML-KEM establishes shared secrets; it is not a bulk file-encryption algorithm. Data encryption remains a separate operation using an approved authenticated-encryption scheme and sound key-management design.
 
+## Quick start
+
+Requires Python 3.11 or newer. The discovery CLI has no runtime third-party dependencies.
+
+```sh
+python -m venv .venv
+# Linux/macOS
+. .venv/bin/activate
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+
+python -m pip install -e .
+hcrk --version
+hcrk scan ./path/to/source --output hcrk-inventory.json
+hcrk tls example.org --port 443 --output tls-observation.json
+```
+
+Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See [the full user guide](docs/USER-GUIDE.md) and [security operations guidance](docs/SECURITY-OPERATIONS.md).
+
 ## Repository map
 
 - `requirements/`: source-backed requirements and traceability.
