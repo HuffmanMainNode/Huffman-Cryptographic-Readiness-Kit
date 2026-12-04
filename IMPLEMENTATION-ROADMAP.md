@@ -16,17 +16,25 @@ This roadmap is staged to avoid building a large, untestable monolith. Each stag
 
 ## Stage 1: Read-only cryptographic inventory
 
-- [ ] Define and publish a versioned inventory schema.
+- [x] Publish initial inventory field documentation and report contracts.
+- [ ] Enforce formal JSON Schema validation for every emitted report.
 - [x] Add initial local text-pattern discovery.
 - [x] Add offline dependency manifest inventory for Python, npm, Rust, and Go.
 - [x] Add explicit single-endpoint TLS observation.
-- Implement local file/configuration and certificate discovery.
-- Add TLS endpoint inspection as an optional, explicitly invoked adapter.
+- [x] Add initial local text-pattern discovery.
+- [x] Add offline dependency manifest inventory for Python, npm, Rust, and Go.
+- [x] Add TLS endpoint inspection as an optional, explicitly invoked adapter.
+- [ ] Implement certificate discovery with a vetted X.509 parser.
 - Record algorithm, protocol, product/version, owner, source, timestamp, confidence, and limitations.
+- [x] Publish initial asset, vendor, remediation-exception, and migration-plan schema drafts.
+- [x] Document global locale, timestamp, encoding, and data-minimization rules.
+- [x] Document designs and acceptance criteria for all remaining major capability areas.
 - Add deterministic fixtures and tests.
 - Produce a local report without changing the inspected system.
 
 **Exit gate:** repeatable scans, no secret collection, transparent coverage and false-negative limitations.
+
+See [detailed implementation plans](docs/IMPLEMENTATION-PLANS.md), [schema catalog](docs/SCHEMA-CATALOG.md), and [global operations rules](docs/GLOBAL-OPERATIONS.md).
 
 ## Stage 2: Risk and migration planning
 

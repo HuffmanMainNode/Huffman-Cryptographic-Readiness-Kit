@@ -10,15 +10,18 @@ Last updated: 2026-12-04
 | Offline dependency manifest inventory | Implemented, initial | Python project/requirements, npm package.json, Rust Cargo.toml, Go go.mod; no registry access or CVE verdicts |
 | General NIST PQC planning profile | Draft schema | Not an approved operational policy |
 | CNSA 2.0 reference profile | Draft schema | Scoped reference only; not deployment authorization |
-| Asset inventory normalization | Planned | No enterprise-wide connectors |
-| Certificate and PKI discovery | Planned | Not implemented |
-| Firmware/hardware root-of-trust assessment | Planned | Not implemented |
-| Vendor readiness database | Planned | No vendor claims inferred |
-| Migration planning and approvals | Planned | No production change execution |
-| Key wrapping and data re-encryption | Not implemented | Requires provider selection, external review, recovery design, and tests |
-| Independent verification engine | Planned | No independent migration verifier |
-| Agent identity and scoped authorization | Specified conceptually | No enforcement engine |
-| Offline installation bundle | Planned | Source installation supported |
-| Signed release provenance | Planned | No signed release exists |
+| Asset inventory normalization | Schema draft and design | No enterprise-wide connectors or asset discovery engine |
+| Certificate and PKI discovery | Design only | No X.509 parser, CA inventory, or trust-store collector |
+| Firmware/hardware root-of-trust assessment | Schema/design only | No hardware or firmware collector |
+| Vendor readiness | Schema draft and design | No verified vendor evidence database |
+| Non-upgradable system register | Schema draft and design | No exception workflow or risk acceptance engine |
+| Migration planning and approvals | Schema/design only | No executable production migration workflow |
+| Key wrapping and data re-encryption | Not implemented | No cryptographic execution adapter |
+| Independent verification engine | Design only | No independent migration verifier |
+| Agent identity and scoped authorization | Design only | No enforcement engine |
+| Offline installation bundle | Not implemented | Source installation supported; no release bundle |
+| Signed release provenance | Policy documented | No signed release or attestation exists |
+| Global operations | Guidance documented | Windows/macOS runtime validation remains pending |
+| CI reliability controls | Implemented | SHA-256 checkout, path filters, concurrency cancellation, Python matrix |
 
-"Implemented, initial" does not mean production-ready. Production use requires supported-platform testing, security review, documented limitations, and release evidence.
+"Implemented, initial" does not mean production-ready. Schema and design artifacts do not count as implementation. Production use requires supported-platform testing, security review, documented limitations, and release evidence.

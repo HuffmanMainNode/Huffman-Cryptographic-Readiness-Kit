@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/dependency-inventory.schema.json",
+  "title": "HCRK Offline Dependency Inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool",
+    "inventory",
+    "manifests",
+    "dependencies",
+    "errors",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "component"
+      ],
+      "properties": {
+        "name": {
+          "const": "HCRK"
+        },
+        "component": {
+          "const": "offline-dependency-inventory"
+        }
+      },
+      "additionalProperties": true
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "target",
+        "mode",
+        "manifests_found"
+      ],
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "mode": {
+          "const": "read-only"
+        },
+        "manifests_found": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "manifests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "dependencies_found"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "dependencies_found": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "manifest",
+          "manager",
+          "package",
+          "constraint",
+          "section"
+        ],
+        "properties": {
+          "manifest": {
+            "type": "string"
+          },
+          "manager": {
+            "enum": [
+              "python-project",
+              "poetry",
+              "pip-requirements",
+              "npm",
+              "cargo",
+              "go-mod"
+            ]
+          },
+          "package": {
+            "type": "string"
+          },
+          "constraint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "error"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

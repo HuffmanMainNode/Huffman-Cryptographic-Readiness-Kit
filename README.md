@@ -55,7 +55,7 @@ python -m venv .venv
 # Linux/macOS
 . .venv/bin/activate
 # Windows PowerShell
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 
 python -m pip install -e .
 hcrk --version
@@ -64,7 +64,7 @@ hcrk dependencies ./path/to/source --output dependency-inventory.json
 hcrk tls example.org --port 443 --output tls-observation.json
 ```
 
-Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See [the full user guide](docs/USER-GUIDE.md) and [security operations guidance](docs/SECURITY-OPERATIONS.md).
+Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).
 
 ## Repository map
 
@@ -76,7 +76,8 @@ Only probe TLS endpoints you own or are authorized to assess. The source scanner
 - `deployment/`: portable, offline, Linux, and Windows deployment material.
 - `evidence/`: schemas and examples for migration evidence; never production secrets.
 - `tests/`: deterministic tests and safe test fixtures.
-- `docs/`: operator, installation, recovery, and procurement guidance.
+- `docs/`: operator guidance, global operations, CI failure register, implementation plans, and release verification.
+- `schemas/`: draft machine-readable asset, vendor, remediation-exception, and migration-plan contracts.
 
 Directories will be added as working modules are implemented; empty scaffolding is intentionally avoided.
 
@@ -99,6 +100,10 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Project scope and principles | Documented |
 | Initial source and requirement mapping | In progress |
 | Architecture and threat model | Initial specification |
+| Global operations and internationalization rules | Documented; platform validation pending |
+| Vendor, asset, exception, and migration data contracts | Draft JSON Schemas published |
+| Remaining capability designs and acceptance criteria | Documented; implementation remains staged |
+| CI failure history and corrective actions | Documented; latest corrected matrix passed |
 | Discovery engine | Initial implementation |
 | Migration and re-encryption engine | Not implemented |
 | Verification engine | Not implemented |
@@ -109,7 +114,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 
 Contributions should include tests, source references, limitations, and a clear statement of what is implemented. Cryptographic changes require particular care: no new primitive proposals should be presented as production-ready cryptography.
 
-See [SECURITY.md](SECURITY.md), [AGENTS.md](AGENTS.md), and [IMPLEMENTATION-ROADMAP.md](IMPLEMENTATION-ROADMAP.md).
+See [SECURITY.md](SECURITY.md), [AGENTS.md](AGENTS.md), [IMPLEMENTATION-ROADMAP.md](IMPLEMENTATION-ROADMAP.md), [detailed implementation plans](docs/IMPLEMENTATION-PLANS.md), and the [CI failure register](docs/CI-FAILURE-REGISTER.md).
 
 ## Project ownership
 

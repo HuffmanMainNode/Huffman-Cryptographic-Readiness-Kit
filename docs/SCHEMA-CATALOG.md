@@ -4,6 +4,8 @@ All schemas are draft operational contracts until validated by code and compatib
 
 | Schema | Purpose | Status |
 |---|---|---|
+| [Source discovery report](../schemas/source-discovery-report.schema.json) | Structure of heuristic source scan reports | Draft 1.0 |
+| [Dependency inventory](../schemas/dependency-inventory.schema.json) | Offline dependency manifest inventory | Draft 1.0 |
 | [Asset inventory](../schemas/asset-inventory.schema.json) | Asset identity, ownership, criticality, upgradeability, evidence | Draft 1.0 |
 | [Vendor readiness](../schemas/vendor-readiness.schema.json) | Vendor PQC and firmware support claims with evidence state | Draft 1.0 |
 | [Remediation exception](../schemas/remediation-exception.schema.json) | Non-upgradable systems, compensating controls, risk owner, review date | Draft 1.0 |
