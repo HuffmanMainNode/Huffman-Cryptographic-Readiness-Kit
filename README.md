@@ -75,7 +75,9 @@ hcrk vendor validate ./vendor-evidence.json
 hcrk migration-plan validate ./migration-plan.json
 hcrk exception validate ./remediation-exceptions.json
 hcrk firmware validate ./firmware-readiness.json
-hcrk agent authorize --policy policy.json --request request.json --policy-key policy-trust.pub
+hcrk agent public-key --key agent-signing-key.pem
+hcrk agent sign-policy policy.json --key policy-signing-key.pem --output signed-policy.json
+hcrk agent authorize --policy signed-policy.json --request signed-request.json --policy-key policy-trust.pub
 ```
 
 Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).

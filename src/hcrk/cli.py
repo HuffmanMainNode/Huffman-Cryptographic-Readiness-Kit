@@ -19,7 +19,7 @@ from .transition import validate_transition
 from .record_validation import validate_asset_records, validate_vendor_records
 from .workflow_validation import validate_migration_plans, validate_remediation_exceptions
 from .firmware_validation import validate_firmware_records
-from .agent_policy import authorize_agent_request, sign_agent_document
+from .agent_policy import authorize_agent_request, sign_agent_document, export_agent_public_key
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -97,6 +97,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     agent = sub.add_parser("agent", help="sign and evaluate Ed25519 agent authorization documents")
     agent_sub = agent.add_subparsers(dest="agent_action", required=True)
+    agent_public = agent_sub.add_parser("public-key", help="export the base64 raw Ed25519 public key from a PEM private key")
+    agent_public.add_argument("--key", required=True)
+    agent_public.add_argument("--password-env", help="environment variable containing the PEM key password")
+
     agent_authorize = agent_sub.add_parser("authorize", help="evaluate a signed agent request against a signed default-deny policy")
     agent_authorize.add_argument("--policy", required=True)
     agent_authorize.add_argument("--request", required=True)
@@ -172,6 +176,9 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(result, args.output)
             return 0 if result["validation"]["valid"] else 2
         elif args.command == "agent":
+            if args.agent_action == "public-key":
+                _write_json(export_agent_public_key(args.key, password_env=args.password_env), None)
+                return 0
             if args.agent_action == "authorize":
                 result = authorize_agent_request(args.policy, args.request, args.policy_key, args.approval)
                 _write_json(result, args.output)

@@ -133,3 +133,12 @@ def test_sign_agent_document_writes_ed25519_signature(tmp_path: Path):
     assert result["signed"] is True
     assert signed["signature"]["algorithm"]=="Ed25519"
     key.public_key().verify(base64.b64decode(signed["signature"]["value"]),canonical(signed))
+
+
+def test_export_agent_public_key_returns_raw_public_key_base64(tmp_path: Path):
+    key=Ed25519PrivateKey.generate()
+    key_path=save_key(tmp_path/"agent.pem",key)
+    result=__import__("hcrk.agent_policy",fromlist=["export_agent_public_key"]).export_agent_public_key(key_path)
+    raw=base64.b64decode(result["public_key_ed25519"])
+    expected=key.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
+    assert raw==expected

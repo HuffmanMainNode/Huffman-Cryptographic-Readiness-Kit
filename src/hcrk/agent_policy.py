@@ -287,3 +287,24 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
             "Ed25519 signatures authenticate document bytes under configured keys; they do not prove that policy contents are appropriate."
         ]
     }
+
+
+def export_agent_public_key(private_key_path: str | Path, *, password_env: str | None = None) -> dict:
+    serialization, Ed25519PrivateKey, _, _ = _crypto()
+    source = Path(private_key_path).expanduser()
+    if source.is_symlink() or not source.is_file():
+        raise ValueError("Private key must be a regular, non-symlink file")
+    password = None
+    if password_env:
+        value = os.environ.get(password_env)
+        if value is None:
+            raise ValueError(f"Signing-key password environment variable is not set: {password_env}")
+        password = value.encode("utf-8")
+    try:
+        private_key = serialization.load_pem_private_key(source.read_bytes(), password=password)
+    except (ValueError, TypeError) as exc:
+        raise ValueError("Unable to load Ed25519 private key; check key format and password environment variable") from exc
+    if not isinstance(private_key, Ed25519PrivateKey):
+        raise ValueError("Key must be Ed25519")
+    raw = private_key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    return {"algorithm":"Ed25519","public_key_ed25519":base64.b64encode(raw).decode("ascii")}

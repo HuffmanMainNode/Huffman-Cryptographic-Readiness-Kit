@@ -102,3 +102,15 @@ def test_agent_sign_request_cli(tmp_path: Path):
     output=tmp_path/"signed.json"
     assert main(["agent","sign-request",str(source),"--key",str(key_path),"--output",str(output)]) == 0
     assert json.loads(output.read_text())["signature"]["algorithm"]=="Ed25519"
+
+
+def test_agent_public_key_cli_outputs_base64_key(tmp_path: Path, capsys):
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    import base64
+    key=Ed25519PrivateKey.generate()
+    key_path=tmp_path/"agent.pem"
+    key_path.write_bytes(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
+    assert main(["agent","public-key","--key",str(key_path)]) == 0
+    data=json.loads(capsys.readouterr().out)
+    assert len(base64.b64decode(data["public_key_ed25519"]))==32
