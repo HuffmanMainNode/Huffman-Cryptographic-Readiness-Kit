@@ -1,0 +1,96 @@
+# Huffman Cryptographic Readiness Kit (HCRK)
+
+**Open-source, local-first cryptographic readiness and migration toolkit.**
+
+HCRK is intended to help organizations discover where cryptography is used, assess exposure, plan and execute controlled migration to approved post-quantum cryptography (PQC), verify the resulting state, and manage systems that cannot be upgraded.
+
+The project is designed to be downloaded, inspected, forked, built, and operated locally by its users. It is not a hosted security service.
+
+> **Project status: specification and documentation foundation.** This repository does not yet contain a production cryptographic migration engine, a validated cryptographic module, or a certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
+
+## Operating principles
+
+- **Local-first and offline-capable:** no mandatory account, hosted control plane, cloud dependency, subscription, or token-based execution.
+- **Use established cryptography:** integrate maintained, independently reviewed implementations of published standards. Do not invent cryptographic primitives.
+- **Separate profiles:** distinguish general NIST-aligned PQC migration from CNSA 2.0 requirements for applicable National Security Systems (NSS). CNSA 2.0 is not a universal profile for every organization.
+- **Inventory before change:** identify algorithms, protocols, keys, certificates, trust anchors, firmware signatures, dependencies, owners, and upgrade constraints before migration.
+- **Verify before retirement:** do not remove legacy recovery paths or retire old keys until the replacement is independently verified and recovery requirements are met.
+- **Human authorization for high-impact actions:** automation may discover, analyze, and propose. It must not silently rotate production keys, disable audit, downgrade policy, or certify its own work.
+- **Evidence over claims:** every status must distinguish implemented, tested, independently verified, planned, blocked, and unknown.
+- **No false assurances:** HCRK does not claim to be quantum-proof, AI-proof, NSA-endorsed, FIPS-validated, or compliant with a regulation absent the evidence and validation required for that claim.
+
+## Intended capabilities
+
+1. Cryptographic asset and dependency discovery.
+2. Risk prioritization, including long-lived sensitive data and harvest-now/decrypt-later exposure.
+3. TLS, SSH, IPsec, PKI, certificate, identity, and code-signing readiness assessment.
+4. PQC profile selection and crypto-agility assessment.
+5. Controlled key establishment, key wrapping, and data re-encryption workflows through vetted providers.
+6. Certificate authority, trust-root, firmware, hardware-root-of-trust, and vendor-readiness assessment.
+7. Segmentation and compensating-control planning for systems that cannot be upgraded.
+8. Deterministic verification, audit records, migration manifests, and recovery procedures.
+9. AI-agent identity, authorization boundaries, prompt-injection resistance, and independent review controls.
+10. Offline packaging, reproducible build practices, and verifiable release provenance.
+
+These are target capabilities, not a statement that they are already implemented.
+
+## Standards and profiles
+
+HCRK will map requirements to the applicable source and deployment profile. Initial standards references include:
+
+- NIST FIPS 203: ML-KEM, for post-quantum key establishment.
+- NIST FIPS 204: ML-DSA, for digital signatures.
+- NIST FIPS 205: SLH-DSA, for digital signatures.
+- CNSA 2.0: applicable National Security Systems profile and algorithm requirements.
+- Relevant IETF protocol specifications and implementation guidance.
+
+ML-KEM establishes shared secrets; it is not a bulk file-encryption algorithm. Data encryption remains a separate operation using an approved authenticated-encryption scheme and sound key-management design.
+
+## Repository map
+
+- `requirements/`: source-backed requirements and traceability.
+- `architecture/`: system boundaries, threat model, and design decisions.
+- `profiles/`: separately scoped cryptographic policy profiles.
+- `engines/`: planned independently testable modules.
+- `integrations/`: adapter contracts for external tools and existing projects.
+- `deployment/`: portable, offline, Linux, and Windows deployment material.
+- `evidence/`: schemas and examples for migration evidence; never production secrets.
+- `tests/`: deterministic tests and safe test fixtures.
+- `docs/`: operator, installation, recovery, and procurement guidance.
+
+Directories will be added as working modules are implemented; empty scaffolding is intentionally avoided.
+
+## Initial operating model
+
+1. Discover and inventory. Do not modify systems.
+2. Generate a reviewable assessment and source-linked findings.
+3. Select the applicable policy profile with an authorized operator.
+4. Produce a migration plan, including dependencies, downtime, rollback, and recovery.
+5. Test in a non-production environment.
+6. Require explicit authorization for production changes.
+7. Execute bounded changes through approved cryptographic providers.
+8. Verify outcomes independently and preserve evidence.
+9. Retire superseded material only after verification and recovery sign-off.
+
+## Build status
+
+| Area | Status |
+|---|---|
+| Project scope and principles | Documented |
+| Initial source and requirement mapping | In progress |
+| Architecture and threat model | Initial specification |
+| Discovery engine | Not implemented |
+| Migration and re-encryption engine | Not implemented |
+| Verification engine | Not implemented |
+| Deployment packages | Not implemented |
+| Independent security review | Not performed |
+
+## Contributions
+
+Contributions should include tests, source references, limitations, and a clear statement of what is implemented. Cryptographic changes require particular care: no new primitive proposals should be presented as production-ready cryptography.
+
+See [SECURITY.md](SECURITY.md), [AGENTS.md](AGENTS.md), and [IMPLEMENTATION-ROADMAP.md](IMPLEMENTATION-ROADMAP.md).
+
+## Project ownership
+
+Developed by **Borrell & Huffman LLC**. The project is intended for public inspection and independent contribution. No government endorsement or certification is implied.
