@@ -61,3 +61,12 @@ def test_cbom_matches_hcrk_cyclonedx_profile_schema(tmp_path):
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(bom)
     assert "hcrk" not in bom
+
+
+def test_cbom_exports_explicit_aes_gcm_mode(tmp_path):
+    source=tmp_path/"cipher.py"; source.write_text("cipher = 'AES-256-GCM'\n",encoding="utf-8")
+    bom=export_cbom(scan_path(tmp_path))
+    aes=next(x for x in bom["components"] if x["name"]=="AES-256-GCM")
+    props=aes["cryptoProperties"]["algorithmProperties"]
+    assert props["primitive"]=="ae"
+    assert props["mode"]=="gcm"

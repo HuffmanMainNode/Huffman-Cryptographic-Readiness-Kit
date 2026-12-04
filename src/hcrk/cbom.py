@@ -80,7 +80,9 @@ def _algorithm(category: str, evidence: str) -> tuple[str, dict] | None:
         bits=re.search(r"AES[-_ ]?(128|192|256)",text,re.I)
         mode=re.search(r"\b(GCM|CBC|CTR|XTS)\b",text,re.I)
         if bits: name=f"AES-{bits.group(1)}"; props["parameterSetIdentifier"]=bits.group(1)
-        if mode: name += f"-{mode.group(1).upper()}"
+        if mode:
+            name += f"-{mode.group(1).upper()}"
+            props["mode"] = mode.group(1).lower()
         props.update({"algorithmFamily":"AES","primitive":"ae" if mode and mode.group(1).upper()=="GCM" else "block-cipher"})
         return name,props
     if category in {"3DES","DES"}:
