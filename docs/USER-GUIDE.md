@@ -88,6 +88,14 @@ hcrk tls example.org --port 443 --output tls-observation.json
 
 This makes one TLS connection using the local Python/OpenSSL defaults and normal certificate verification. It is not a full TLS audit and does not establish whether post-quantum or hybrid key exchange is supported.
 
+## Build and verify an offline installation bundle
+
+Install the build frontend and setuptools in the build environment, then run `python tools/offline_bundle.py build --outdir dist/hcrk-offline`. This creates a wheel, source distribution, SHA-256 manifest, and checksum list. Add `--include-pki` while connected to download the optional cryptography wheels for the current platform/Python environment. Copy the bundle to the offline target and verify it with `python tools/offline_bundle.py verify dist/hcrk-offline` before installation.
+
+Core installation uses the wheel without network access: `python -m pip install --no-index --no-deps --find-links dist/hcrk-offline hcrk==0.1.0`. For the optional PKI feature, install with the bundled wheelhouse: `python -m pip install --no-index --find-links dist/hcrk-offline/wheelhouse --find-links dist/hcrk-offline 'hcrk[pki]==0.1.0'`.
+
+The bundle is currently unsigned. SHA-256 checksums detect file changes but do not authenticate the publisher. The wheelhouse is specific to the build platform and Python compatibility. This initial builder does not claim reproducible builds or cross-platform binary coverage.
+
 ## Run tests
 
 ```sh

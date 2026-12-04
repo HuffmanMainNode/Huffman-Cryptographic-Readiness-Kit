@@ -9,6 +9,7 @@ All schemas are draft operational contracts until validated by code and compatib
 | [Certificate inventory](../schemas/certificate-inventory.schema.json) | X.509 certificate metadata report | Draft 1.0 |
 | [Profile validation report](../schemas/profile-validation.schema.json) | Deterministic HCRK profile validation result | Draft 1.0 |
 | [Cryptographic transition state](../schemas/crypto-transition.schema.json) | Migration state, CNSA 1.0 interim controls, independent verification and retirement evidence | Draft 1.0 |
+| [Offline bundle manifest](../schemas/offline-bundle-manifest.schema.json) | Local distribution artifact inventory and SHA-256 hashes | Draft 1.0 |
 | [Asset inventory](../schemas/asset-inventory.schema.json) | Asset identity, ownership, criticality, upgradeability, evidence | Draft 1.0 |
 | [Vendor readiness](../schemas/vendor-readiness.schema.json) | Vendor PQC and firmware support claims with evidence state | Draft 1.0 |
 | [Remediation exception](../schemas/remediation-exception.schema.json) | Non-upgradable systems, compensating controls, risk owner, review date | Draft 1.0 |
