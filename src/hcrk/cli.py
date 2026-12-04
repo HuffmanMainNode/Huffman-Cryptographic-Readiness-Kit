@@ -10,6 +10,7 @@ from pathlib import Path
 from . import __version__
 from .scanner import scan_path
 from .tls_probe import inspect_tls, inspect_tls_matrix
+from .ssh_probe import probe_ssh
 from .dependencies import inventory_dependencies
 from .certificates import inventory_certificates
 from .profile_validator import validate_profile
@@ -60,6 +61,12 @@ def build_parser() -> argparse.ArgumentParser:
     transition_validate.add_argument("path", help="path to transition record JSON")
     transition_validate.add_argument("--output", "-o", help="write JSON report to this path")
 
+    ssh = sub.add_parser("ssh", help="inspect server-advertised SSH key-exchange algorithms without authentication")
+    ssh.add_argument("host", help="hostname or IP address you are authorized to inspect")
+    ssh.add_argument("--port", type=int, default=22)
+    ssh.add_argument("--timeout", type=float, default=5.0)
+    ssh.add_argument("--output", "-o", help="write JSON report to this path")
+
     tls_matrix = sub.add_parser("tls-matrix", help="probe TLS 1.2 and TLS 1.3 independently")
     tls_matrix.add_argument("host", help="hostname or IP address you are authorized to inspect")
     tls_matrix.add_argument("--port", type=int, default=443)
@@ -95,6 +102,8 @@ def main(argv: list[str] | None = None) -> int:
             result = validate_transition(args.path)
             _write_json(result, args.output)
             return 0 if result["validation"]["valid"] else 2
+        elif args.command == "ssh":
+            result = probe_ssh(args.host, args.port, args.timeout)
         elif args.command == "tls-matrix":
             result = inspect_tls_matrix(args.host, args.port, args.timeout)
         elif args.command == "tls":

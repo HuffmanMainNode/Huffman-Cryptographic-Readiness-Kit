@@ -40,3 +40,14 @@ def test_tls_matrix_cli_writes_report(tmp_path: Path, monkeypatch):
     assert cli.main(["tls-matrix", "example.invalid", "--output", str(output)]) == 0
     data = json.loads(output.read_text(encoding="utf-8"))
     assert data["target"]["host"] == "example.invalid"
+
+
+def test_ssh_cli_writes_report(tmp_path: Path, monkeypatch):
+    import hcrk.cli as cli
+    output = tmp_path / "ssh.json"
+    monkeypatch.setattr(cli, "probe_ssh", lambda host, port, timeout: {
+        "target": {"host": host, "port": port}, "hybrid_kex_advertisement": "no-candidate-name-detected"
+    })
+    assert cli.main(["ssh", "example.invalid", "--output", str(output)]) == 0
+    data = json.loads(output.read_text(encoding="utf-8"))
+    assert data["target"]["port"] == 22
