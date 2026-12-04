@@ -15,10 +15,10 @@ Last updated: 2026-12-04
 | CNSA 2.0 reference profile | Draft reference, strict validator implemented | Enforces declared ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS reference list; not deployment authorization |
 | CycloneDX 1.7 CBOM export | Implemented, initial | Converts heuristic algorithm/protocol references; preserves unmapped references as metadata; no runtime-use proof |
 
-| Asset inventory normalization | Schema draft and design | No enterprise-wide connectors or asset discovery engine |
+| Asset inventory normalization | Local record validator implemented, initial | Validates normalized records and duplicate IDs; no enterprise-wide connectors or discovery engine |
 | CA, PKI, and trust-store inventory | Design only | No CA inventory or trust-store collector |
 | Firmware/hardware root-of-trust assessment | Schema/design only | No hardware or firmware collector |
-| Vendor readiness | Schema draft and design | No verified vendor evidence database |
+| Vendor readiness | Local evidence validator implemented, initial | Validates evidence types, hashed test references, duplicate product identity; no vendor database or external claim verification |
 | Non-upgradable system register | Schema draft and design | No exception workflow or risk acceptance engine |
 | Migration planning and approvals | Transition-state validator implemented, initial | Explicit CNSA 1.0 interim, hybrid, deployed-unverified, verified, blocked, retired states; evidence references checked, not independently authenticated |
 | Key wrapping and data re-encryption | Not implemented | No cryptographic execution adapter |

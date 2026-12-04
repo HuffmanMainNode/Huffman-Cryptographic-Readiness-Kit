@@ -51,3 +51,17 @@ def test_ssh_cli_writes_report(tmp_path: Path, monkeypatch):
     assert cli.main(["ssh", "example.invalid", "--output", str(output)]) == 0
     data = json.loads(output.read_text(encoding="utf-8"))
     assert data["target"]["port"] == 22
+
+
+def test_asset_validate_cli_returns_zero_for_valid_record(tmp_path: Path, monkeypatch):
+    import hcrk.cli as cli
+    record = {"schema_version":"1.0","asset_id":"asset-x","asset_type":"server","name":"host",
+              "status":"observed","evidence":[]}
+    path=tmp_path/"asset.json"; path.write_text(json.dumps(record))
+    output=tmp_path/"asset-report.json"
+    assert cli.main(["asset","validate",str(path),"--output",str(output)]) == 0
+    assert json.loads(output.read_text())["validation"]["valid"] is True
+
+def test_vendor_validate_cli_returns_nonzero_for_invalid_record(tmp_path: Path):
+    path=tmp_path/"vendor.json"; path.write_text(json.dumps({"vendor":"no product"}))
+    assert main(["vendor","validate",str(path)]) == 2

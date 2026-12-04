@@ -16,6 +16,7 @@ from .certificates import inventory_certificates
 from .profile_validator import validate_profile
 from .cbom import to_cyclonedx_cbom
 from .transition import validate_transition
+from .record_validation import validate_asset_records, validate_vendor_records
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -61,6 +62,18 @@ def build_parser() -> argparse.ArgumentParser:
     transition_validate.add_argument("path", help="path to transition record JSON")
     transition_validate.add_argument("--output", "-o", help="write JSON report to this path")
 
+    asset = sub.add_parser("asset", help="validate local asset inventory records")
+    asset_sub = asset.add_subparsers(dest="asset_action", required=True)
+    asset_validate = asset_sub.add_parser("validate", help="validate one or more asset records")
+    asset_validate.add_argument("path", help="path to an asset JSON object or array")
+    asset_validate.add_argument("--output", "-o", help="write JSON report to this path")
+
+    vendor = sub.add_parser("vendor", help="validate local vendor PQC evidence records")
+    vendor_sub = vendor.add_subparsers(dest="vendor_action", required=True)
+    vendor_validate = vendor_sub.add_parser("validate", help="validate one or more vendor evidence records")
+    vendor_validate.add_argument("path", help="path to a vendor JSON object or array")
+    vendor_validate.add_argument("--output", "-o", help="write JSON report to this path")
+
     ssh = sub.add_parser("ssh", help="inspect server-advertised SSH key-exchange algorithms without authentication")
     ssh.add_argument("host", help="hostname or IP address you are authorized to inspect")
     ssh.add_argument("--port", type=int, default=22)
@@ -100,6 +113,14 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if result["validation"]["valid"] else 2
         elif args.command == "transition":
             result = validate_transition(args.path)
+            _write_json(result, args.output)
+            return 0 if result["validation"]["valid"] else 2
+        elif args.command == "asset":
+            result = validate_asset_records(args.path)
+            _write_json(result, args.output)
+            return 0 if result["validation"]["valid"] else 2
+        elif args.command == "vendor":
+            result = validate_vendor_records(args.path)
             _write_json(result, args.output)
             return 0 if result["validation"]["valid"] else 2
         elif args.command == "ssh":
