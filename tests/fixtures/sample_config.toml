@@ -1,0 +1,6 @@
+# Synthetic fixture only. No real keys, credentials, or endpoints.
+tls_minimum = "TLSv1.2"
+cipher_suite = "AES-256-GCM"
+legacy_hash = "SHA1"
+key_exchange = "ECDH"
+signature = "RSA-2048"
