@@ -17,12 +17,18 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-        with:
-          # SHA-256 object-format preview: fetch the branch ref rather than
-          # asking the checkout action to fetch the 64-character event SHA.
-          ref: main
+      # GitHub SHA-256-format repositories require the local Git repository
+      # to be initialized with the same object format before fetching.
+      - name: Initialize SHA-256 Git checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          git checkout -B main FETCH_HEAD
+          git status --short --branch
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
