@@ -24,7 +24,7 @@ Last updated: 2026-12-04
 | Key wrapping and data re-encryption | Not implemented | No cryptographic execution adapter |
 | Independent verification engine | Design only | No independent migration verifier |
 | Agent identity and scoped authorization | Design only | No enforcement engine |
-| Offline installation bundle | Builder/verifier implemented, initial | Local wheel/sdist and optional current-platform PKI wheelhouse; CI build smoke test added; unsigned, no published release bundle |
+| Offline installation bundle | Builder/verifier implemented, initial | CI builds wheel/sdist and verifies checksums plus offline core installation on Python 3.11-3.13; optional PKI wheelhouse remains platform-specific; unsigned |
 | Signed release provenance | Policy documented | No signed release or attestation exists |
 | Global operations | Guidance documented | Windows/macOS runtime validation remains pending |
 | CI reliability controls | Implemented | SHA-256 checkout, path filters, concurrency cancellation, Python matrix |

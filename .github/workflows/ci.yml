@@ -16,6 +16,8 @@ on:
       - "src/**"
       - "tests/**"
       - ".github/workflows/ci.yml"
+      - "schemas/**"
+      - "tools/**"
   workflow_dispatch:
 
 permissions:
@@ -68,3 +70,6 @@ jobs:
         run: |
           python tools/offline_bundle.py build --outdir "$RUNNER_TEMP/hcrk-offline"
           python tools/offline_bundle.py verify "$RUNNER_TEMP/hcrk-offline"
+          python -m venv "$RUNNER_TEMP/hcrk-venv"
+          "$RUNNER_TEMP/hcrk-venv/bin/python" -m pip install --no-index --no-deps --find-links "$RUNNER_TEMP/hcrk-offline" hcrk==0.1.0
+          "$RUNNER_TEMP/hcrk-venv/bin/hcrk" --version

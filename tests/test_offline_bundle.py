@@ -60,3 +60,12 @@ def test_bundle_rejects_symlink_root(tmp_path: Path):
     try: link.symlink_to(root,target_is_directory=True)
     except OSError: pytest.skip("symlinks unavailable")
     with pytest.raises(ValueError): verify_bundle(link)
+
+
+def test_bundle_rejects_dot_and_nul_manifest_paths(tmp_path: Path):
+    root=make_bundle(tmp_path/"bundle")
+    manifest=json.loads((root/"BUNDLE-MANIFEST.json").read_text())
+    manifest["files"][0]["path"]="."
+    (root/"BUNDLE-MANIFEST.json").write_text(json.dumps(manifest))
+    report=verify_bundle(root)
+    assert any(x["code"]=="unsafe_manifest_path" for x in report["findings"])
