@@ -21,7 +21,7 @@ def der_certificate():
 def test_windows_trust_store_adapter_deduplicates_certificates(monkeypatch):
     der=der_certificate()
     monkeypatch.setattr("hcrk.trust_store.platform.system",lambda:"Windows")
-    monkeypatch.setattr(ssl,"enum_certificates",lambda store:[(der,"x509_asn",True),(der,"x509_asn",True), (b"other","pkcs7",True)])
+    monkeypatch.setattr(ssl,"enum_certificates",lambda store: ([(der,"x509_asn",True),(b"other","pkcs7",True)] if store=="ROOT" else [(der,"x509_asn",True)]),raising=False)
     report=inventory_system_trust_store()
     assert report["inventory"]["certificates_found"]==1
     assert report["inventory"]["entries_seen"]==3
