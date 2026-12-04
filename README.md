@@ -6,7 +6,7 @@ HCRK is intended to help organizations discover where cryptography is used, asse
 
 The project is designed to be downloaded, inspected, forked, built, and operated locally by its users. It is not a hosted security service.
 
-> **Project status: early alpha.** The repository includes initial read-only regex and Python-AST source discovery with deterministic triage hints, single-endpoint TLS observation, offline dependency-manifest inventory, and optional X.509 certificate metadata inventory. These are early discovery tools, not a production cryptographic migration engine, validated cryptographic module, or certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
+> **Project status: early alpha.** The current branch includes bounded regex/Python-AST discovery, triage hints, CycloneDX 1.7 CBOM export, offline dependency inventory, TLS/SSH probes, optional X.509 metadata inventory, profile and evidence-record validators, signed agent authorization with a local SQLite audit/replay ledger, and an offline bundle builder/verifier. These are initial capabilities, not a production cryptographic migration engine, independent migration verifier, validated cryptographic module, or certified compliance implementation.
 
 ## Operating principles
 
@@ -60,7 +60,7 @@ python -m venv .venv
 python -m pip install -e .
 hcrk --version
 hcrk scan ./path/to/source --output hcrk-inventory.json
-hcrk scan ./path/to/source --format cyclonedx --output hcrk-crypto.cdx.json
+hcrk cbom ./path/to/source --project-name 'Application Name' --project-version '1.2.3' --output hcrk-crypto.cdx.json
 hcrk dependencies ./path/to/source --output dependency-inventory.json
 # Optional X.509 metadata inventory (install: python -m pip install -e ".[pki]")
 hcrk certificates ./path/to/certificates --output certificate-inventory.json
@@ -77,10 +77,12 @@ hcrk exception validate ./remediation-exceptions.json
 hcrk firmware validate ./firmware-readiness.json
 hcrk agent public-key --key agent-signing-key.pem
 hcrk agent sign-policy policy.json --key policy-signing-key.pem --output signed-policy.json
-hcrk agent authorize --policy signed-policy.json --request signed-request.json --policy-key policy-trust.pub
+hcrk agent sign-request request.json --key agent-signing-key.pem --output signed-request.json
+hcrk agent authorize --policy signed-policy.json --request signed-request.json --policy-key policy-trust.pub --ledger .hcrk-state/agent-ledger.sqlite3
+hcrk agent ledger verify .hcrk-state/agent-ledger.sqlite3
 ```
 
-Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [CBOM export mapping](docs/CBOM-EXPORT.md), [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).
+Only probe TLS/SSH endpoints you own or are authorized to assess. Source scanning is heuristic and read-only; review reports before sharing them. Signing commands write signed JSON files, and agent authorization writes a local SQLite ledger. Protect signing keys and ledger files. See the [CBOM export mapping](docs/CBOM-EXPORT.md), [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).
 
 ## Repository map
 
@@ -126,11 +128,11 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Migration transition-state validator | Implemented, initial | Tracks CNSA 1.0 interim separately from CNSA 2.0, requires evidence gates for verified/retired states |
 | Asset and vendor record validators | Implemented, initial | Local JSON record validation, duplicate checks, evidence-state gates; no enterprise discovery or vendor authentication |
 | Migration-plan and exception validators | Implemented, initial | Approval/verification gates and non-upgradable asset risk acceptance record checks; no execution or risk acceptance |
-| Signed agent authorization evaluator | Implemented, initial | Ed25519-signed policy/request/approval, default deny, scoped allowlists, non-overridable deny actions; decision-only, no replay store or execution enforcement |
+| Signed agent authorization evaluator | Implemented, initial | Ed25519-signed policy/request/approval, default deny, scoped allowlists, non-overridable deny actions, local SQLite hash-chain audit and nonce replay protection; no execution enforcement or distributed registry |
 | Firmware and hardware-root evidence validator | Implemented, initial | Validates firmware signing metadata, LMS/XMSS/FIPS references, root-of-trust claims and evidence gates; no hardware collector or signature verification |
 | CycloneDX CBOM export | Implemented, initial | CycloneDX 1.7 structure; heuristic source references only; unmapped findings retained as HCRK metadata |
 | Migration and re-encryption engine | Not implemented |
-| Verification engine | Not implemented |
+| Independent migration verification engine | Not implemented | Local bundle and agent-ledger integrity verifiers exist; no independent migration-outcome verifier |
 | Deployment packages | Offline bundle builder and verifier implemented, initial | CI builds and verifies wheel/sdist and tests offline core installation; no signed release yet |
 | Independent security review | Not performed |
 

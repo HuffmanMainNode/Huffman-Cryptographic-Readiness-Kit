@@ -1,11 +1,13 @@
 # Huffman Cryptographic Readiness Kit (HCRK)
 
-> Local-first, open-source cryptographic readiness toolkit. Early alpha: initial read-only source discovery, single-endpoint TLS observation, and offline dependency manifest inventory, and optional X.509 certificate metadata inventory are implemented. Production migration, cryptographic execution, PKI chain validation, trust-store collection, firmware, and independent verification engines are not yet implemented.
+> Local-first, open-source cryptographic readiness toolkit. Early alpha. Current branch includes regex/Python-AST discovery, triage, CycloneDX 1.7 CBOM export, offline dependency inventory, TLS/SSH probes, optional X.509 metadata inventory, profile/asset/vendor/exception/migration/firmware evidence validators, signed Ed25519 agent authorization with a local SQLite hash-chain ledger, and offline wheel/sdist bundle build and verification. Production key/data migration, independent migration-outcome verification, CA/trust-store collection, device collectors, firmware signature verification, execution-boundary enforcement, signed releases, and reproducible builds are not implemented.
 
 ## Start here
 
 - [README.md](README.md): scope, operating principles, quick start, current status.
 - [docs/USER-GUIDE.md](docs/USER-GUIDE.md): installation and CLI use.
+- [docs/CBOM-EXPORT.md](docs/CBOM-EXPORT.md): CycloneDX 1.7 CBOM mapping and limits.
+- [docs/ROADMAP-CAPABILITY-STATUS.md](docs/ROADMAP-CAPABILITY-STATUS.md): implementation status by capability.
 - [docs/GLOBAL-OPERATIONS.md](docs/GLOBAL-OPERATIONS.md): locale-neutral and international operating rules.
 - [ARCHITECTURE.md](ARCHITECTURE.md): component boundaries and data flow.
 - [THREAT-MODEL.md](THREAT-MODEL.md): assets, adversaries, threats, and controls.
@@ -19,12 +21,20 @@
 
 ## Current commands
 
-- `hcrk scan PATH`: local heuristic source/configuration discovery.
+- `hcrk scan PATH`: local regex/Python-AST source discovery.
+- `hcrk cbom PATH`: CycloneDX 1.7 CBOM export from static scan findings.
 - `hcrk dependencies PATH`: offline dependency-manifest inventory.
-- `hcrk tls HOST`: one explicitly requested TLS endpoint observation.
-- `hcrk certificates PATH`: read-only X.509 metadata inventory (requires `hcrk[pki]`).
+- `hcrk tls HOST` and `hcrk tls-matrix HOST`: explicitly requested TLS observations.
+- `hcrk ssh HOST`: pre-auth SSH KEXINIT advertisement probe.
+- `hcrk certificates PATH`: X.509 metadata inventory (requires `hcrk[pki]`).
+- `hcrk profile validate PATH`: general NIST or CNSA 2.0 profile validation.
+- `hcrk asset|vendor|migration-plan|exception|firmware validate PATH`: local evidence-record validation.
+- `hcrk agent sign-policy|sign-request|sign-approval`: Ed25519 document signing.
+- `hcrk agent authorize ... --ledger PATH`: signed default-deny agent authorization with local audit/replay ledger.
+- `hcrk agent ledger verify PATH`: verify local authorization hash chain.
+- `python tools/offline_bundle.py build|verify`: local offline package builder and verifier.
 
-All local discovery commands are read-only. The TLS command makes an explicit outbound connection. Review reports before sharing them.
+Source and dependency discovery are read-only. TLS and SSH probes make explicit outbound connections. Signing and authorization commands write files or a local ledger. Review reports before sharing them.
 
 ## Current maturity
 
