@@ -19,6 +19,10 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          # SHA-256 object-format preview: fetch the branch ref rather than
+          # asking the checkout action to fetch the 64-character event SHA.
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
