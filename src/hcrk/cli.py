@@ -14,7 +14,6 @@ from .ssh_probe import probe_ssh
 from .dependencies import inventory_dependencies
 from .certificates import inventory_certificates
 from .profile_validator import validate_profile
-from .cbom import to_cyclonedx_cbom
 from .transition import validate_transition
 from .record_validation import validate_asset_records, validate_vendor_records
 from .workflow_validation import validate_migration_plans, validate_remediation_exceptions
@@ -153,12 +152,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        if args.command == "scan":
+        if args.command == "cbom":
+            if args.max_file_bytes < 1 or args.max_files < 1:
+                parser.error("CBOM scan limits must be positive")
+            report = scan_path(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
+            result = export_cbom(report, project_name=args.project_name, project_version=args.project_version)
+        elif args.command == "scan":
             if args.max_file_bytes < 1 or args.max_files < 1:
                 parser.error("scan limits must be positive")
             result = scan_path(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
             if args.format == "cyclonedx":
-                result = to_cyclonedx_cbom(result, component_name=Path(args.path).name or "Discovered system")
+                result = export_cbom(result, project_name=Path(args.path).name or "Discovered system", project_version="unknown")
         elif args.command == "dependencies":
             result = inventory_dependencies(args.path)
         elif args.command == "certificates":
