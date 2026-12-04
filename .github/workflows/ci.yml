@@ -19,8 +19,6 @@ on:
 permissions:
   contents: read
 
-# Collapse rapid pushes into the newest validation run for the same ref.
-# A canceled superseded run is intentional, not a failed test result.
 concurrency:
   group: hcrk-ci-${{ github.ref }}
   cancel-in-progress: true
@@ -34,8 +32,7 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      # GitHub SHA-256-format repositories need a matching local object format.
-      # Use an authenticated fetch header rather than storing a token in .git/config.
+      # GitHub SHA-256-format repositories require a matching local object format.
       - name: Initialize SHA-256 Git checkout
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,10 +40,11 @@ jobs:
           GH_REF: ${{ github.ref }}
         run: |
           git init --object-format=sha256 --initial-branch=main
-          git remote add origin "https://github.com/${GH_REPOSITORY}.git"
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\\n')"
-          git -c http.extraheader="$AUTH_HEADER" fetch --no-tags --depth=1 origin "${GH_REF}"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GH_REF}"
           git checkout --detach FETCH_HEAD
+          # Remove the temporary credential from local Git configuration immediately.
+          git remote set-url origin "https://github.com/${GH_REPOSITORY}.git"
           git status --short --branch
       - name: Set up Python
         uses: actions/setup-python@v6
