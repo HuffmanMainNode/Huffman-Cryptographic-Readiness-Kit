@@ -5,8 +5,9 @@ Last updated: 2026-12-04
 | Capability | Status | Notes |
 |---|---|---|
 | Local source/configuration text scan | Implemented, initial | Heuristic patterns; file size/count bounds; common secret-file exclusions |
-| JSON discovery report | Implemented, initial | Schema 1.0; review excerpts before sharing |
+| JSON source discovery report | Implemented, initial | Schema 1.0; review excerpts before sharing |
 | Explicit single TLS endpoint observation | Implemented, initial | Platform trust and local Python/OpenSSL; one negotiated connection |
+| Offline dependency manifest inventory | Implemented, initial | Python project/requirements, npm package.json, Rust Cargo.toml, Go go.mod; no registry access or CVE verdicts |
 | General NIST PQC planning profile | Draft schema | Not an approved operational policy |
 | CNSA 2.0 reference profile | Draft schema | Scoped reference only; not deployment authorization |
 | Asset inventory normalization | Planned | No enterprise-wide connectors |
