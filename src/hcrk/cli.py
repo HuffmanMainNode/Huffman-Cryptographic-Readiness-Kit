@@ -17,6 +17,7 @@ from .profile_validator import validate_profile
 from .cbom import to_cyclonedx_cbom
 from .transition import validate_transition
 from .record_validation import validate_asset_records, validate_vendor_records
+from .workflow_validation import validate_migration_plans, validate_remediation_exceptions
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -61,6 +62,18 @@ def build_parser() -> argparse.ArgumentParser:
     transition_validate = transition_sub.add_parser("validate", help="check migration state and evidence gates")
     transition_validate.add_argument("path", help="path to transition record JSON")
     transition_validate.add_argument("--output", "-o", help="write JSON report to this path")
+
+    plan = sub.add_parser("migration-plan", help="validate migration plan approval and verification gates")
+    plan_sub = plan.add_subparsers(dest="plan_action", required=True)
+    plan_validate = plan_sub.add_parser("validate", help="validate one or more migration plans")
+    plan_validate.add_argument("path", help="path to migration plan JSON")
+    plan_validate.add_argument("--output", "-o", help="write JSON report to this path")
+
+    exception = sub.add_parser("exception", help="validate non-upgradable-system risk exceptions")
+    exception_sub = exception.add_subparsers(dest="exception_action", required=True)
+    exception_validate = exception_sub.add_parser("validate", help="validate one or more exception records")
+    exception_validate.add_argument("path", help="path to remediation exception JSON")
+    exception_validate.add_argument("--output", "-o", help="write JSON report to this path")
 
     asset = sub.add_parser("asset", help="validate local asset inventory records")
     asset_sub = asset.add_subparsers(dest="asset_action", required=True)
@@ -113,6 +126,14 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if result["validation"]["valid"] else 2
         elif args.command == "transition":
             result = validate_transition(args.path)
+            _write_json(result, args.output)
+            return 0 if result["validation"]["valid"] else 2
+        elif args.command == "migration-plan":
+            result = validate_migration_plans(args.path)
+            _write_json(result, args.output)
+            return 0 if result["validation"]["valid"] else 2
+        elif args.command == "exception":
+            result = validate_remediation_exceptions(args.path)
             _write_json(result, args.output)
             return 0 if result["validation"]["valid"] else 2
         elif args.command == "asset":

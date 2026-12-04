@@ -65,3 +65,19 @@ def test_asset_validate_cli_returns_zero_for_valid_record(tmp_path: Path, monkey
 def test_vendor_validate_cli_returns_nonzero_for_invalid_record(tmp_path: Path):
     path=tmp_path/"vendor.json"; path.write_text(json.dumps({"vendor":"no product"}))
     assert main(["vendor","validate",str(path)]) == 2
+
+
+def test_migration_plan_cli_returns_nonzero_when_approval_missing(tmp_path: Path):
+    path=tmp_path/"plan.json"
+    path.write_text(json.dumps({"schema_version":"1.0","plan_id":"p","asset_ids":["a"],"profile_id":"cnsa-2",
+        "migration_mode":"protocol_transition","status":"executing",
+        "approval":{"required":True,"approver":None,"status":"pending"},
+        "verification":{"independent_verifier_required":True,"status":"pending"}}))
+    assert main(["migration-plan","validate",str(path)]) == 2
+
+def test_exception_cli_accepts_valid_risk_record(tmp_path: Path):
+    path=tmp_path/"exception.json"
+    path.write_text(json.dumps({"schema_version":"1.0","exception_id":"e","asset_id":"a","reason":"No upgrade",
+        "owner":"Owner","review_date":"2027-01-01","residual_risk_status":"accepted",
+        "risk_acceptance_authority":"Risk Committee","compensating_controls":["Isolation"],"evidence":["ref"]}))
+    assert main(["exception","validate",str(path)]) == 0

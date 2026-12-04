@@ -19,8 +19,8 @@ Last updated: 2026-12-04
 | CA, PKI, and trust-store inventory | Design only | No CA inventory or trust-store collector |
 | Firmware/hardware root-of-trust assessment | Schema/design only | No hardware or firmware collector |
 | Vendor readiness | Local evidence validator implemented, initial | Validates evidence types, hashed test references, duplicate product identity; no vendor database or external claim verification |
-| Non-upgradable system register | Schema draft and design | No exception workflow or risk acceptance engine |
-| Migration planning and approvals | Transition-state validator implemented, initial | Explicit CNSA 1.0 interim, hybrid, deployed-unverified, verified, blocked, retired states; evidence references checked, not independently authenticated |
+| Non-upgradable system register | Remediation exception validator implemented, initial | Validates authority, review date, controls and evidence; no risk acceptance engine |
+| Migration planning and approvals | Transition-state and migration-plan validators implemented, initial | Explicit CNSA 1.0 interim states plus approval, rollback and independent-verification gates; no execution engine |
 | Key wrapping and data re-encryption | Not implemented | No cryptographic execution adapter |
 | Independent verification engine | Design only | No independent migration verifier |
 | Agent identity and scoped authorization | Design only | No enforcement engine |

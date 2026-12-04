@@ -74,3 +74,15 @@ def test_vendor_duplicate_identity_rejected(tmp_path: Path):
 def test_record_loader_rejects_non_object_root(tmp_path: Path):
     path=tmp_path/"bad.json"; path.write_text("42")
     with pytest.raises(ValueError): validate_asset_records(path)
+
+
+def test_asset_validator_handles_unhashable_status_and_evidence_kind(tmp_path: Path):
+    item=asset_record(); item["status"]={"unexpected":"object"}; item["evidence"][0]["kind"]={"unexpected":"object"}
+    report=validate_asset_records(write(tmp_path/"bad-asset.json",item))
+    assert report["validation"]["valid"] is False
+
+def test_vendor_validator_handles_unhashable_standard_and_evidence_kind(tmp_path: Path):
+    item=vendor_record(); item["pqc_standards"]=[{"unexpected":"object"}]
+    item["evidence"][0]["kind"]={"unexpected":"object"}
+    report=validate_vendor_records(write(tmp_path/"bad-vendor.json",item))
+    assert report["validation"]["valid"] is False

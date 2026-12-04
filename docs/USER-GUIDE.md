@@ -62,6 +62,10 @@ The validator fails closed on unknown profile identifiers, missing required algo
 
 Use `hcrk transition validate ./transition-record.json` to check migration state, profile scope, review dates, and evidence gates. A CNSA 1.0 interim record must name a CNSA 2.0 target, include an expiry, risk owner, approval reference, and compensating controls, and explicitly claim `interim-not-cnsa2`. A `pqc-verified` record must identify an independent verifier distinct from the implementer and cite verification evidence. This is a record validator, not an evidence authenticator or migration engine. It never authorizes deployment.
 
+## Validate migration plans and remediation exceptions
+
+Use `hcrk migration-plan validate ./migration-plan.json` to check plan structure, approval state, independent-verification requirements, and rollback evidence. An executing plan with required approval pending is rejected; a verified plan requires passed independent verification and evidence references. Use `hcrk exception validate ./remediation-exceptions.json` to check non-upgradable-system exceptions. Accepted residual risk requires a named authority, compensating controls, and evidence references. These validators do not execute plans, accept organizational risk, or prove that controls work.
+
 ## Validate asset and vendor evidence records
 
 Validate one asset record or a JSON array of asset records with `hcrk asset validate ./assets.json`. Validate vendor PQC evidence with `hcrk vendor validate ./vendor-evidence.json`. These commands check the published record fields, enums, dates, duplicate identities, and selected evidence gates. A vendor claim marked independently tested or verified requires a hashed test report or certificate reference. FIPS references are recorded but not automatically checked against the CMVP database. The validators do not discover assets, authenticate vendors, download evidence, or verify that a product supports a claimed algorithm.

@@ -140,7 +140,7 @@ def validate_asset_records(path: str | Path) -> dict:
                 allowed = {"kind","source","collected_at","sha256"}
                 _unknown(item, allowed, errors, i)
                 _required(item, ("kind","source","collected_at"), errors, i)
-                if item.get("kind") not in ASSET_EVIDENCE:
+                if not isinstance(item.get("kind"), str) or item.get("kind") not in ASSET_EVIDENCE:
                     _issue(errors, i, field+".kind", "invalid_enum", "Unsupported asset evidence kind.")
                 if not isinstance(item.get("source"), str) or not item.get("source","").strip():
                     _issue(errors, i, field+".source", "invalid_value", "Evidence source must be non-empty.")
@@ -150,7 +150,7 @@ def validate_asset_records(path: str | Path) -> dict:
                     _issue(errors, i, field+".sha256", "invalid_sha256", "Expected 64 hexadecimal SHA-256 characters or null.")
                 valid_evidence.append(item)
         status = record.get("status")
-        expected_kind = {"vendor_reported":"vendor_document","operator_asserted":"operator_input"}.get(status)
+        expected_kind = {"vendor_reported":"vendor_document","operator_asserted":"operator_input"}.get(status) if isinstance(status, str) else None
         if expected_kind and not any(isinstance(e,dict) and e.get("kind")==expected_kind for e in valid_evidence):
             _issue(errors, i, "evidence", "status_evidence_mismatch", f"{status} requires evidence kind {expected_kind}.")
         if status == "verified" and not any(isinstance(e,dict) and e.get("kind") in {"attestation","command_output","network_observation","configuration"} and e.get("sha256") for e in valid_evidence):
@@ -189,7 +189,7 @@ def validate_vendor_records(path: str | Path) -> dict:
         standards = _array(record, "pqc_standards", errors, i, strings=True)
         if standards is not None:
             for item in standards:
-                if item not in VENDOR_STANDARDS: _issue(errors, i, "pqc_standards", "invalid_standard", f"Unsupported standard identifier: {item}")
+                if not isinstance(item, str) or item not in VENDOR_STANDARDS: _issue(errors, i, "pqc_standards", "invalid_standard", f"Unsupported standard identifier: {item}")
         for field, allowed in (
             ("hybrid_support",{"supported","planned","not_supported","unknown"}),
             ("crypto_agility",{"supported","limited","not_supported","unknown"}),
@@ -215,7 +215,7 @@ def validate_vendor_records(path: str | Path) -> dict:
                 _required(item,("source","kind"),errors,i)
                 if not isinstance(item.get("source"),str) or not item.get("source","").strip():
                     _issue(errors,i,field+".source","invalid_value","Evidence source must be non-empty.")
-                if item.get("kind") not in VENDOR_EVIDENCE:
+                if not isinstance(item.get("kind"), str) or item.get("kind") not in VENDOR_EVIDENCE:
                     _issue(errors,i,field+".kind","invalid_enum","Unsupported vendor evidence kind.")
                 digest=item.get("sha256")
                 if digest is not None and (not isinstance(digest,str) or not re.fullmatch(r"[a-fA-F0-9]{64}",digest)):
@@ -224,9 +224,9 @@ def validate_vendor_records(path: str | Path) -> dict:
         status=record.get("assessment_status")
         if status=="vendor_reported" and not any(isinstance(e,dict) and e.get("kind") in {"vendor_statement","technical_document"} for e in evidence_items):
             _issue(errors,i,"evidence","vendor_evidence_missing","vendor_reported status requires a vendor statement or technical document.")
-        if status in {"independently_tested","verified"} and not any(isinstance(e,dict) and e.get("kind") in {"test_report","certificate"} and e.get("sha256") for e in evidence_items):
+        if isinstance(status, str) and status in {"independently_tested","verified"} and not any(isinstance(e,dict) and e.get("kind") in {"test_report","certificate"} and e.get("sha256") for e in evidence_items):
             _issue(errors,i,"evidence","independent_evidence_missing","independently_tested/verified status requires a hashed test report or certificate.")
-        if status=="disputed" and not record.get("limitations"):
+        if status=="disputed" and (not isinstance(record.get("limitations"), list) or not record.get("limitations")):
             _issue(errors,i,"limitations","dispute_context_missing","Disputed status requires limitations explaining the dispute.")
         if record.get("hybrid_support")=="supported" and not record.get("protocols"):
             warnings.append({"record_index":i,"field":"protocols","code":"protocol_scope_unspecified","message":"Hybrid support is claimed without naming supported protocols."})

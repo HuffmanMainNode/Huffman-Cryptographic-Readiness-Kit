@@ -72,6 +72,8 @@ hcrk tls-matrix example.org --port 443 --output tls-matrix.json
 hcrk ssh example.org --port 22 --output ssh-kex.json
 hcrk asset validate ./assets.json
 hcrk vendor validate ./vendor-evidence.json
+hcrk migration-plan validate ./migration-plan.json
+hcrk exception validate ./remediation-exceptions.json
 ```
 
 Only probe TLS endpoints you own or are authorized to assess. The source scanner is heuristic and read-only; review reports before sharing them. See the [full user guide](docs/USER-GUIDE.md), [global operations guide](docs/GLOBAL-OPERATIONS.md), and [security operations guidance](docs/SECURITY-OPERATIONS.md).
@@ -119,6 +121,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Planning-profile validator | Implemented, initial | Exact CNSA 2.0 allowlist enforcement and general NIST family-level checks; never authorizes deployment |
 | Migration transition-state validator | Implemented, initial | Tracks CNSA 1.0 interim separately from CNSA 2.0, requires evidence gates for verified/retired states |
 | Asset and vendor record validators | Implemented, initial | Local JSON record validation, duplicate checks, evidence-state gates; no enterprise discovery or vendor authentication |
+| Migration-plan and exception validators | Implemented, initial | Approval/verification gates and non-upgradable asset risk acceptance record checks; no execution or risk acceptance |
 | CycloneDX CBOM export | Implemented, initial | CycloneDX 1.7 structure; heuristic source references only; unmapped findings retained as HCRK metadata |
 | Migration and re-encryption engine | Not implemented |
 | Verification engine | Not implemented |
