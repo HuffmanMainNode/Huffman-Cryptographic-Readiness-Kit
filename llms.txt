@@ -1,6 +1,6 @@
 # Huffman Cryptographic Readiness Kit (HCRK)
 
-> Local-first, open-source cryptographic readiness toolkit. Early alpha. Current branch includes regex/Python-AST discovery, triage, CycloneDX 1.7 CBOM export, offline dependency inventory, TLS/SSH probes, optional X.509 metadata inventory, profile/asset/vendor/exception/migration/firmware evidence validators, signed Ed25519 agent authorization with a local SQLite hash-chain ledger, and offline wheel/sdist bundle build and verification. Production key/data migration, independent migration-outcome verification, CA/trust-store collection, device collectors, firmware signature verification, execution-boundary enforcement, signed releases, and reproducible builds are not implemented.
+> Local-first, open-source cryptographic readiness toolkit. Early alpha. Current branch includes regex/Python-AST discovery, triage, CycloneDX 1.7 CBOM export, offline dependency inventory, TLS/SSH probes, optional X.509 metadata and initial system trust-store inventory, profile/asset/vendor/exception/migration/firmware evidence validators, signed Ed25519 agent authorization with a local SQLite hash-chain ledger, and offline wheel/sdist bundle build and verification. Production key/data migration, independent migration-outcome verification, full CA/chain/revocation and application-specific trust-store collection, device collectors, firmware signature verification, execution-boundary enforcement, signed releases, and reproducible builds are not implemented.
 
 ## Start here
 
@@ -27,6 +27,7 @@
 - `hcrk tls HOST` and `hcrk tls-matrix HOST`: explicitly requested TLS observations.
 - `hcrk ssh HOST`: pre-auth SSH KEXINIT advertisement probe.
 - `hcrk certificates PATH`: X.509 metadata inventory (requires `hcrk[pki]`).
+- `hcrk trust-store system`: Python/OpenSSL default trust context and Windows ROOT/CA store inventory (requires `hcrk[pki]`).
 - `hcrk profile validate PATH`: general NIST or CNSA 2.0 profile validation.
 - `hcrk asset|vendor|migration-plan|exception|firmware validate PATH`: local evidence-record validation.
 - `hcrk agent sign-policy|sign-request|sign-approval`: Ed25519 document signing.
