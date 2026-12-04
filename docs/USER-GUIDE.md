@@ -41,6 +41,17 @@ hcrk certificates ./path/to/certificates --output certificate-inventory.json
 
 The command records certificate fingerprints, subjects, issuers, validity, public-key and signature algorithm metadata, basic constraints, and selected SAN values. It ignores non-certificate PEM blocks and does not parse private keys. It does not validate certificate chains, determine trust, inspect system trust stores, PKCS#12/JKS files, or prove that a certificate is deployed. Treat reports as sensitive because subject names and SANs can reveal infrastructure details.
 
+## Validate a planning profile
+
+Validate the repository's general NIST planning profile or scope-restricted CNSA 2.0 reference profile:
+
+```sh
+hcrk profile validate profiles/general-nist/profile.json
+hcrk profile validate profiles/cnsa-2/profile.json
+```
+
+The validator fails closed on unknown profile identifiers, missing required algorithm identifiers, duplicate values, and algorithms outside the CNSA 2.0 reference allowlist. It rejects lower CNSA parameter sets such as ML-KEM-768 and ML-DSA-65. The general NIST profile deliberately validates algorithm families rather than pretending there is one parameter set for every use case. A valid result is not deployment authorization, FIPS validation, or proof of deployed configuration.
+
 ## Inspect one TLS endpoint
 
 Only inspect systems you own or are authorized to assess.

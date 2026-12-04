@@ -2,6 +2,8 @@
 
 Last reviewed: 2026-12-04
 
+Repository audit at review time: 34 Actions runs were returned by GitHub's first 100-run page: 20 concluded failure and 14 concluded success. This includes 18 HCRK CI failures and 2 GitHub-managed dependency-graph updater failures. The failures are historical immutable run records, not 20 failures in the current commit. The latest source-code CI run was #30 (run 47387864169), successful on all three Python versions. Later commits before this profile-validator checkpoint were documentation-only and correctly did not trigger the source/test workflow.
+
 This register preserves failed-run history. Failed runs are not deleted, rewritten, or described as successful. A later green run validates only the commit and workflow that actually ran.
 
 ## Executive finding

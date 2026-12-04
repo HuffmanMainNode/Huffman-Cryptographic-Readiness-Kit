@@ -12,6 +12,7 @@ from .scanner import scan_path
 from .tls_probe import inspect_tls
 from .dependencies import inventory_dependencies
 from .certificates import inventory_certificates
+from .profile_validator import validate_profile
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -43,6 +44,12 @@ def build_parser() -> argparse.ArgumentParser:
     certs.add_argument("--output", "-o", help="write JSON report to this path")
     certs.add_argument("--max-file-bytes", type=int, default=2 * 1024 * 1024)
     certs.add_argument("--max-files", type=int, default=100_000)
+
+    profile = sub.add_parser("profile", help="validate a local HCRK planning profile")
+    profile_sub = profile.add_subparsers(dest="profile_action", required=True)
+    profile_validate = profile_sub.add_parser("validate", help="check profile structure and algorithm allowlists")
+    profile_validate.add_argument("path", help="path to profile JSON")
+    profile_validate.add_argument("--output", "-o", help="write JSON report to this path")
 
     tls = sub.add_parser("tls", help="inspect one explicitly supplied TLS endpoint")
     tls.add_argument("host", help="hostname or IP address you are authorized to inspect")
