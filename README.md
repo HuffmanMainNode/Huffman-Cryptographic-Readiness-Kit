@@ -6,7 +6,7 @@ HCRK is intended to help organizations discover where cryptography is used, asse
 
 The project is designed to be downloaded, inspected, forked, built, and operated locally by its users. It is not a hosted security service.
 
-> **Project status: specification and documentation foundation.** This repository does not yet contain a production cryptographic migration engine, a validated cryptographic module, or a certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
+> **Project status: early alpha.** The repository includes initial read-only source-pattern discovery, single-endpoint TLS observation, and offline dependency-manifest inventory. These are early discovery tools, not a production cryptographic migration engine, validated cryptographic module, or certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
 
 ## Operating principles
 
@@ -21,7 +21,7 @@ The project is designed to be downloaded, inspected, forked, built, and operated
 
 ## Intended capabilities
 
-1. Cryptographic asset and dependency discovery.
+1. Cryptographic asset and dependency discovery. (Initial source-pattern and manifest inventory commands are implemented.)
 2. Risk prioritization, including long-lived sensitive data and harvest-now/decrypt-later exposure.
 3. TLS, SSH, IPsec, PKI, certificate, identity, and code-signing readiness assessment.
 4. PQC profile selection and crypto-agility assessment.
@@ -60,6 +60,7 @@ python -m venv .venv
 python -m pip install -e .
 hcrk --version
 hcrk scan ./path/to/source --output hcrk-inventory.json
+hcrk dependencies ./path/to/source --output dependency-inventory.json
 hcrk tls example.org --port 443 --output tls-observation.json
 ```
 
@@ -98,7 +99,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Project scope and principles | Documented |
 | Initial source and requirement mapping | In progress |
 | Architecture and threat model | Initial specification |
-| Discovery engine | Not implemented |
+| Discovery engine | Initial implementation |
 | Migration and re-encryption engine | Not implemented |
 | Verification engine | Not implemented |
 | Deployment packages | Not implemented |
