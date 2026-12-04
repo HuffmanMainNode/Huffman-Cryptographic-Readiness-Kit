@@ -1,0 +1,16 @@
+{
+  "profile_id": "cnsa-2",
+  "version": "0.1.0-draft",
+  "status": "scope-restricted-reference",
+  "scope": "National Security Systems and other environments explicitly required to follow CNSA 2.0",
+  "not_a_certification": true,
+  "reference_algorithms": {
+    "symmetric": ["AES-256"],
+    "key_establishment": ["ML-KEM-1024"],
+    "digital_signatures": ["ML-DSA-87"],
+    "hashes": ["SHA-384", "SHA-512"],
+    "specialized_software_firmware_signing": ["LMS", "XMSS"]
+  },
+  "implementation_rule": "Confirm current NSA CNSA 2.0 guidance, applicable use case, approved implementation, transition deadlines, and procurement requirements before deployment.",
+  "warning": "This is a planning reference, not an authorization to deploy and not a universal profile for general enterprise systems."
+}
