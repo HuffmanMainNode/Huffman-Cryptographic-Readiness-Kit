@@ -24,7 +24,7 @@ def validate_migration_plans(path: str | Path) -> dict:
         _required(record,("schema_version","plan_id","asset_ids","profile_id","migration_mode","status","approval","verification"),errors,i)
         if record.get("schema_version")!="1.0": _issue(errors,i,"schema_version","unsupported_schema_version","Expected schema_version 1.0.")
         _string(record,"plan_id",errors,i,required=True)
-        if record.get("profile_id") not in {"general-nist-transition","cnsa-2"}:
+        if not isinstance(record.get("profile_id"),str) or record.get("profile_id") not in {"general-nist-transition","cnsa-2"}:
             _issue(errors,i,"profile_id","unknown_profile","Profile must be general-nist-transition or cnsa-2.")
         if "migration_mode" in record: _enum(record,"migration_mode",PLAN_MODES,errors,i)
         if "status" in record: _enum(record,"status",PLAN_STATUSES,errors,i)
@@ -47,11 +47,11 @@ def validate_migration_plans(path: str | Path) -> dict:
             if not isinstance(approval.get("required"),bool): _issue(errors,i,"approval.required","invalid_boolean","Expected boolean.")
             if approval.get("approver") is not None and not isinstance(approval.get("approver"),str):
                 _issue(errors,i,"approval.approver","invalid_type","Expected string or null.")
-            if approval.get("status") not in {"not_requested","pending","approved","rejected"}:
+            if not isinstance(approval.get("status"),str) or approval.get("status") not in {"not_requested","pending","approved","rejected"}:
                 _issue(errors,i,"approval.status","invalid_enum","Unsupported approval status.")
             if approval.get("status")=="approved" and (not isinstance(approval.get("approver"),str) or not approval["approver"].strip()):
                 _issue(errors,i,"approval.approver","approver_required","Approved plans require a named approver.")
-            if record.get("status") in {"approved","executing","verified"} and approval.get("required") is True and approval.get("status")!="approved":
+            if isinstance(record.get("status"),str) and record.get("status") in {"approved","executing","verified"} and approval.get("required") is True and approval.get("status")!="approved":
                 _issue(errors,i,"approval.status","approval_gate_not_met","Approved/executing/verified plan status requires required approval to be approved.")
         verification=record.get("verification")
         if not isinstance(verification,dict):
@@ -61,7 +61,7 @@ def validate_migration_plans(path: str | Path) -> dict:
             _required(verification,("independent_verifier_required","status"),errors,i)
             if verification.get("independent_verifier_required") is not True:
                 _issue(errors,i,"verification.independent_verifier_required","independent_verifier_required","Independent verification must remain required.")
-            if verification.get("status") not in {"not_started","pending","passed","failed","incomplete"}:
+            if not isinstance(verification.get("status"),str) or verification.get("status") not in {"not_started","pending","passed","failed","incomplete"}:
                 _issue(errors,i,"verification.status","invalid_enum","Unsupported verification status.")
             refs=_array(verification,"evidence_refs",errors,i,strings=True)
             if record.get("status")=="verified" and (verification.get("status")!="passed" or not refs):

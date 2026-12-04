@@ -86,3 +86,20 @@ def test_vendor_validator_handles_unhashable_standard_and_evidence_kind(tmp_path
     item["evidence"][0]["kind"]={"unexpected":"object"}
     report=validate_vendor_records(write(tmp_path/"bad-vendor.json",item))
     assert report["validation"]["valid"] is False
+
+
+def test_vendor_validator_handles_unhashable_vendor_reported_evidence_kind(tmp_path: Path):
+    item=vendor_record(); item["evidence"][0]["kind"]={"unexpected":"object"}
+    report=validate_vendor_records(write(tmp_path/"bad-kind.json",item))
+    assert report["validation"]["valid"] is False
+    assert any(x["code"]=="vendor_evidence_missing" for x in report["findings"])
+
+def test_optional_array_null_is_rejected(tmp_path: Path):
+    item=vendor_record(); item["protocols"]=None
+    report=validate_vendor_records(write(tmp_path/"null-array.json",item))
+    assert any(x["code"]=="invalid_array" for x in report["findings"])
+
+def test_asset_notes_must_be_string_when_present(tmp_path: Path):
+    item=asset_record(); item["notes"]=None
+    report=validate_asset_records(write(tmp_path/"bad-notes.json",item))
+    assert any(x["field"]=="notes" and x["code"]=="invalid_type_or_value" for x in report["findings"])

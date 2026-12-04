@@ -45,3 +45,11 @@ def test_accepted_exception_requires_controls_authority_and_evidence(tmp_path: P
 def test_valid_accepted_exception_passes(tmp_path: Path):
     report=validate_remediation_exceptions(write(tmp_path/"exception.json",exception_record()))
     assert report["validation"]["valid"] is True
+
+
+def test_migration_plan_rejects_unhashable_profile_and_status_values(tmp_path: Path):
+    item=plan_record(); item["profile_id"]={"bad":"type"}; item["approval"]["status"]={"bad":"type"}
+    report=validate_migration_plans(write(tmp_path/"bad-types.json",item))
+    assert report["validation"]["valid"] is False
+    assert any(x["field"]=="profile_id" for x in report["findings"])
+    assert any(x["field"]=="approval.status" for x in report["findings"])

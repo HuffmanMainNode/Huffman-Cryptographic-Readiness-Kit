@@ -48,9 +48,9 @@ def _enum(record: dict, field: str, allowed: set[str], errors: list[dict], index
         _issue(errors, index, field, "invalid_enum", "Value is not in the allowed set: " + ", ".join(sorted(allowed)))
 
 def _array(record: dict, field: str, errors: list[dict], index: int, *, required: bool = False, strings: bool = False) -> list | None:
-    value = record.get(field)
-    if value is None and not required:
+    if field not in record:
         return None
+    value = record[field]
     if not isinstance(value, list) or (strings and any(not isinstance(x, str) or not x.strip() for x in value)):
         _issue(errors, index, field, "invalid_array", "Expected an array" + (" of non-empty strings." if strings else "."))
         return None
@@ -113,8 +113,9 @@ def validate_asset_records(path: str | Path) -> dict:
             _issue(errors, i, "schema_version", "unsupported_schema_version", "Expected schema_version 1.0.")
         for field in ("asset_id","name"):
             _string(record, field, errors, i, required=True)
-        for field in ("manufacturer","product","model","hardware_revision","software_version","firmware_version","environment","owner","notes"):
+        for field in ("manufacturer","product","model","hardware_revision","software_version","firmware_version","environment","owner"):
             if field in record: _string(record, field, errors, i, nullable=True)
+        if "notes" in record: _string(record, "notes", errors, i)
         if "asset_type" in record: _enum(record, "asset_type", ASSET_TYPES, errors, i)
         if "criticality" in record: _enum(record, "criticality", CRITICALITY, errors, i)
         if "data_sensitivity" in record: _enum(record, "data_sensitivity", SENSITIVITY, errors, i)
@@ -203,6 +204,7 @@ def validate_vendor_records(path: str | Path) -> dict:
         if availability and eos and eos < availability:
             _issue(errors,i,"end_of_support_date","date_order","End-of-support date cannot precede availability date.")
         if "assessed_at" in record: _datetime_value(record["assessed_at"],"assessed_at",errors,i)
+        if "limitations" in record: _array(record,"limitations",errors,i,strings=True)
         evidence = _array(record,"evidence",errors,i,required=True)
         evidence_items = []
         if evidence is not None:
@@ -222,9 +224,9 @@ def validate_vendor_records(path: str | Path) -> dict:
                     _issue(errors,i,field+".sha256","invalid_sha256","Expected 64 hexadecimal SHA-256 characters or null.")
                 evidence_items.append(item)
         status=record.get("assessment_status")
-        if status=="vendor_reported" and not any(isinstance(e,dict) and e.get("kind") in {"vendor_statement","technical_document"} for e in evidence_items):
+        if status=="vendor_reported" and not any(isinstance(e,dict) and isinstance(e.get("kind"),str) and e.get("kind") in {"vendor_statement","technical_document"} for e in evidence_items):
             _issue(errors,i,"evidence","vendor_evidence_missing","vendor_reported status requires a vendor statement or technical document.")
-        if isinstance(status, str) and status in {"independently_tested","verified"} and not any(isinstance(e,dict) and e.get("kind") in {"test_report","certificate"} and e.get("sha256") for e in evidence_items):
+        if isinstance(status, str) and status in {"independently_tested","verified"} and not any(isinstance(e,dict) and isinstance(e.get("kind"),str) and e.get("kind") in {"test_report","certificate"} and e.get("sha256") for e in evidence_items):
             _issue(errors,i,"evidence","independent_evidence_missing","independently_tested/verified status requires a hashed test report or certificate.")
         if status=="disputed" and (not isinstance(record.get("limitations"), list) or not record.get("limitations")):
             _issue(errors,i,"limitations","dispute_context_missing","Disputed status requires limitations explaining the dispute.")
