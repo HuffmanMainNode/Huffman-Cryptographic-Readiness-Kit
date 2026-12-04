@@ -1,0 +1,12 @@
+# Schema Catalog
+
+All schemas are draft operational contracts until validated by code and compatibility tests. Dates use ISO 8601 / RFC 3339. Identifiers are local to the reporting organization unless explicitly namespaced.
+
+| Schema | Purpose | Status |
+|---|---|---|
+| [Asset inventory](../schemas/asset-inventory.schema.json) | Asset identity, ownership, criticality, upgradeability, evidence | Draft 1.0 |
+| [Vendor readiness](../schemas/vendor-readiness.schema.json) | Vendor PQC and firmware support claims with evidence state | Draft 1.0 |
+| [Remediation exception](../schemas/remediation-exception.schema.json) | Non-upgradable systems, compensating controls, risk owner, review date | Draft 1.0 |
+| [Migration plan](../schemas/migration-plan.schema.json) | Controlled migration mode, approvals, rollback, independent verification | Draft 1.0 |
+
+Schema files define structure, not truth. A JSON document passing schema validation does not establish that vendor claims, asset properties, or cryptographic configuration are accurate.

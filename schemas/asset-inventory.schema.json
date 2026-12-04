@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/asset-inventory.schema.json",
+  "title": "HCRK Asset Inventory Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "asset_id", "asset_type", "name", "status", "evidence"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "asset_id": {"type": "string", "minLength": 1},
+    "asset_type": {"enum": ["server", "endpoint", "network_device", "application", "service", "firmware", "hardware", "certificate_authority", "other"]},
+    "name": {"type": "string", "minLength": 1},
+    "manufacturer": {"type": ["string", "null"]},
+    "product": {"type": ["string", "null"]},
+    "model": {"type": ["string", "null"]},
+    "hardware_revision": {"type": ["string", "null"]},
+    "software_version": {"type": ["string", "null"]},
+    "firmware_version": {"type": ["string", "null"]},
+    "environment": {"type": ["string", "null"]},
+    "owner": {"type": ["string", "null"]},
+    "country_code": {"type": ["string", "null"], "pattern": "^[A-Z]{2}$"},
+    "criticality": {"enum": ["critical", "high", "medium", "low", "unknown"]},
+    "internet_exposed": {"type": ["boolean", "null"]},
+    "data_sensitivity": {"enum": ["regulated", "confidential", "internal", "public", "unknown"]},
+    "data_retention_years": {"type": ["number", "null"], "minimum": 0},
+    "upgradeability": {"enum": ["upgradeable", "limited", "not_upgradeable", "unknown"]},
+    "status": {"enum": ["observed", "vendor_reported", "operator_asserted", "verified", "unknown"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "source", "collected_at"],
+      "properties": {
+        "kind": {"enum": ["configuration", "command_output", "vendor_document", "operator_input", "network_observation", "attestation", "other"]},
+        "source": {"type": "string", "minLength": 1},
+        "collected_at": {"type": "string", "format": "date-time"},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"}
+      }
+    }
+  }
+}

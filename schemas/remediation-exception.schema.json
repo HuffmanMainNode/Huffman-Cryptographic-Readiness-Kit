@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/remediation-exception.schema.json",
+  "title": "HCRK Non-upgradable Asset Exception",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "exception_id", "asset_id", "reason", "owner", "review_date", "residual_risk_status"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "exception_id": {"type": "string", "minLength": 1},
+    "asset_id": {"type": "string", "minLength": 1},
+    "affected_crypto_use": {"type": "string"},
+    "affected_algorithm": {"type": "string"},
+    "reason": {"type": "string", "minLength": 1},
+    "vendor_response": {"type": ["string", "null"]},
+    "compensating_controls": {"type": "array", "items": {"type": "string"}},
+    "owner": {"type": "string", "minLength": 1},
+    "review_date": {"type": "string", "format": "date"},
+    "target_retirement_date": {"type": ["string", "null"], "format": "date"},
+    "residual_risk_status": {"enum": ["proposed", "under_review", "accepted", "rejected", "expired"]},
+    "risk_acceptance_authority": {"type": ["string", "null"]},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/migration-plan.schema.json",
+  "title": "HCRK Cryptographic Migration Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "asset_ids", "profile_id", "migration_mode", "status", "approval", "verification"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "plan_id": {"type": "string", "minLength": 1},
+    "asset_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "profile_id": {"type": "string", "minLength": 1},
+    "migration_mode": {"enum": ["protocol_transition", "certificate_replacement", "signing_key_transition", "key_rewrapping", "data_reencryption", "hardware_replacement"]},
+    "status": {"enum": ["draft", "assessment", "test", "approved", "executing", "verified", "rolled_back", "blocked", "closed"]},
+    "data_sensitivity": {"enum": ["regulated", "confidential", "internal", "public", "unknown"]},
+    "data_lifetime_years": {"type": ["number", "null"], "minimum": 0},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "rollback_conditions": {"type": "array", "items": {"type": "string"}},
+    "recovery_test_reference": {"type": ["string", "null"]},
+    "approval": {
+      "type": "object",
+      "required": ["required", "approver", "status"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "approver": {"type": ["string", "null"]},
+        "status": {"enum": ["not_requested", "pending", "approved", "rejected"]}
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": ["independent_verifier_required", "status"],
+      "properties": {
+        "independent_verifier_required": {"const": true},
+        "status": {"enum": ["not_started", "pending", "passed", "failed", "incomplete"]},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

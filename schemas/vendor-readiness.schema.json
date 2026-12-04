@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huffmanmainnode.github.io/Huffman-Cryptographic-Readiness-Kit/schemas/vendor-readiness.schema.json",
+  "title": "HCRK Vendor PQC Readiness Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "vendor", "product", "assessment_status", "evidence"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "vendor": {"type": "string", "minLength": 1},
+    "product": {"type": "string", "minLength": 1},
+    "model_or_sku": {"type": ["string", "null"]},
+    "software_versions": {"type": "array", "items": {"type": "string"}},
+    "pqc_standards": {"type": "array", "items": {"enum": ["FIPS-203-ML-KEM", "FIPS-204-ML-DSA", "FIPS-205-SLH-DSA", "LMS", "XMSS", "other"]}},
+    "parameter_sets": {"type": "array", "items": {"type": "string"}},
+    "protocols": {"type": "array", "items": {"type": "string"}},
+    "hybrid_support": {"enum": ["supported", "planned", "not_supported", "unknown"]},
+    "crypto_agility": {"enum": ["supported", "limited", "not_supported", "unknown"]},
+    "firmware_updateability": {"enum": ["supported", "limited", "not_supported", "unknown"]},
+    "hardware_root_of_trust_pqc": {"enum": ["supported", "planned", "not_supported", "unknown"]},
+    "fips_validation_reference": {"type": ["string", "null"]},
+    "availability_date": {"type": ["string", "null"], "format": "date"},
+    "end_of_support_date": {"type": ["string", "null"], "format": "date"},
+    "assessment_status": {"enum": ["unverified", "vendor_reported", "independently_tested", "verified", "disputed"]},
+    "assessed_at": {"type": "string", "format": "date-time"},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["source", "kind"], "properties": {"source": {"type": "string"}, "kind": {"enum": ["vendor_statement", "technical_document", "test_report", "certificate", "other"]}, "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"}}, "additionalProperties": false}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}
