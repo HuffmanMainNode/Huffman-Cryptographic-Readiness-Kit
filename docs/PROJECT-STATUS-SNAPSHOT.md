@@ -8,7 +8,7 @@
 
 - Main branch checkpoint at the prior review: 8d0764a0f17ccee6e93ef662f0842deffa174b032c01587da331c07f98fbbce7.
 - Last code-tested commit: 0477a03b3046bc610a0aace5e924a6d847a377715c1babc09f7a71ce0c81ced0.
-- Successful CI run: 47397069943.
+- Successful application CI run: 47397069943.
 - That run executed 122 tests on each of Python 3.11, 3.12, and 3.13 (366 executions), built wheel/sdist artifacts, verified the offline bundle, and installed/executed the core CLI without a package index.
 - Two later commits at the time of the previous review changed documentation only; source and tests were unchanged from the successful code-tested commit.
 
@@ -21,11 +21,13 @@ These are initial capabilities with documented limitations. They do not establis
 ## Current engineering governance status
 
 - Existing CI failure register documents historical failures and corrective actions.
-- Prior audit baseline: 29 failed workflow runs, comprising 27 HCRK CI failures and 2 GitHub-managed dependency graph updater failures.
-- ERCS governance baseline has been proposed in PR #2.
+- Prior audit baseline: 29 failed workflow runs, comprising 27 HCRK CI failures and 2 GitHub-managed dependency graph updater failures. This count still requires reconciliation against the complete Actions history.
+- ERCS governance baseline is proposed in PR #2.
 - Bootstrap reconciliation is tracked in Issue #1.
-- The registry is intentionally empty until each historical occurrence is individually reconciled and assigned a permanent ID.
-- No claim is made that historical failure migration or ERCS operational acceptance is complete.
+- First individually recorded ERCS event: HCRK-ER-000001, checkout failure in integrity workflow run 47408618684, tracked in Issue #3.
+- Corrected ERCS integrity workflow passed in run 47409270935 after the first failure was recorded.
+- Historical failure migration is not complete. The prior 29-run count must not be represented as 29 individually reconciled records.
+- The registry currently contains one event record; the remaining historical failures and project concerns have not yet been migrated.
 
 ## Open project risks and next work
 

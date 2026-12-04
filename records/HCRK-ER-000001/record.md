@@ -32,11 +32,11 @@ Replaced the generic checkout step with the SHA-256-aware manual checkout proced
 
 ## Verification
 
-<badge>Verified by passing workflow</badge>
+**Verified by passing workflow.**
 
 - Corrected run: [47408884186](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47408884186)
-- The validator job completed successfully.
-- The issue remains in monitoring until the workflow has continued to pass in subsequent scheduled and pull-request executions.
+- Follow-up run after this event was recorded: [47409270935](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47409270935)
+- Both corrected workflow runs completed successfully.
 
 ## Project impact
 
@@ -50,7 +50,8 @@ All new workflows that check out HCRK must use the SHA-256-aware checkout proced
 
 - 2026-12-04: Record created from failed run 47408618684.
 - 2026-12-04: Checkout method corrected; run 47408884186 passed.
+- 2026-12-04: The record was added to the registry and case-file library; integrity run 47409270935 passed.
 
 ## Closure review
 
-Not closed. Resolution is recorded as fixed, but the record remains in monitoring pending subsequent workflow runs.
+Not closed. Resolution is recorded as fixed, but the record remains in monitoring pending subsequent scheduled and pull-request workflow runs.
