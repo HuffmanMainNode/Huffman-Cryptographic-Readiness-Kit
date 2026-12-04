@@ -40,6 +40,10 @@ def to_cyclonedx_cbom(discovery_report: dict[str, Any], *, component_name: str =
             props.append({"name": "hcrk:source:line", "value": str(line)})
         if evidence:
             props.append({"name": "hcrk:source:evidence", "value": evidence})
+        if isinstance(finding.get("triage_score"), int):
+            props.append({"name": "hcrk:discovery:triage-score", "value": str(finding["triage_score"])})
+        if finding.get("triage_band"):
+            props.append({"name": "hcrk:discovery:triage-band", "value": str(finding["triage_band"])})
         ref = _ref(finding)
         if category in ALGORITHM_MAP:
             family, primitive = ALGORITHM_MAP[category]
@@ -69,6 +73,8 @@ def to_cyclonedx_cbom(discovery_report: dict[str, Any], *, component_name: str =
                     "category": category, "path": finding.get("path"), "line": line,
                     "evidence": evidence, "confidence": finding.get("confidence", "heuristic"),
                     "classification": "heuristic-reference-not-runtime-proof",
+                    "triage_score": finding.get("triage_score"), "triage_band": finding.get("triage_band"),
+                    "triage_basis": finding.get("triage_basis"), "api_symbol": finding.get("api_symbol"),
                 }, sort_keys=True, ensure_ascii=False),
             })
     metadata = {

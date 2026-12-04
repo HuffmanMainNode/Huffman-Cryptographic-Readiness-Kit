@@ -47,7 +47,9 @@
         "files_skipped_secret_extensions",
         "max_file_bytes",
         "max_files",
-        "truncated"
+        "truncated",
+        "files_considered",
+        "python_ast_parse_errors"
       ],
       "properties": {
         "target": {
@@ -82,6 +84,14 @@
         },
         "truncated": {
           "type": "boolean"
+        },
+        "files_considered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "python_ast_parse_errors": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": true
@@ -97,7 +107,10 @@
           "description",
           "evidence",
           "file_sha256",
-          "confidence"
+          "confidence",
+          "triage_score",
+          "triage_band",
+          "triage_basis"
         ],
         "properties": {
           "path": {
@@ -122,7 +135,28 @@
             "pattern": "^[a-f0-9]{64}$"
           },
           "confidence": {
-            "const": "heuristic"
+            "enum": [
+              "heuristic",
+              "static-ast-reference"
+            ]
+          },
+          "triage_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "triage_band": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "triage_basis": {
+            "type": "string"
+          },
+          "api_symbol": {
+            "type": "string"
           }
         },
         "additionalProperties": false

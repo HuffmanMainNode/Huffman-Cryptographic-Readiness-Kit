@@ -26,7 +26,7 @@ python -m pip install -e .
 hcrk scan ./path/to/source --output hcrk-inventory.json
 ```
 
-The scanner is read-only and uses heuristic text patterns. It skips common key/certificate file extensions, common build/cache directories, symbolic links, binary files, and files above its size limit. It does not parse every language or configuration format and does not prove runtime use.
+The scanner is read-only and combines heuristic text patterns with non-executing Python AST inspection of recognized cryptographic-library imports and calls. It emits deterministic triage scores and bands: AST API references rank higher than assignment-context matches, while comment/documentation matches rank lower. These scores are prioritization hints, not probabilities or severity ratings. It skips common key/certificate file extensions, common build/cache directories, symbolic links, binary files, and files above its size limit. The file-count limit includes skipped secret files, large files, and binary files. Non-Python languages receive heuristic text scanning only; the scanner does not prove runtime use.
 
 Review the JSON report before sharing it. Evidence excerpts can contain sensitive configuration values even though common key-file extensions are excluded.
 

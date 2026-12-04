@@ -6,7 +6,7 @@ HCRK is intended to help organizations discover where cryptography is used, asse
 
 The project is designed to be downloaded, inspected, forked, built, and operated locally by its users. It is not a hosted security service.
 
-> **Project status: early alpha.** The repository includes initial read-only source-pattern discovery, single-endpoint TLS observation, offline dependency-manifest inventory, and optional X.509 certificate metadata inventory. These are early discovery tools, not a production cryptographic migration engine, validated cryptographic module, or certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
+> **Project status: early alpha.** The repository includes initial read-only regex and Python-AST source discovery with deterministic triage hints, single-endpoint TLS observation, offline dependency-manifest inventory, and optional X.509 certificate metadata inventory. These are early discovery tools, not a production cryptographic migration engine, validated cryptographic module, or certified compliance implementation. Features described as planned are not implemented merely because they appear in this documentation.
 
 ## Operating principles
 
@@ -110,7 +110,7 @@ Directories will be added as working modules are implemented; empty scaffolding 
 | Vendor, asset, exception, and migration data contracts | Draft JSON Schemas published |
 | Remaining capability designs and acceptance criteria | Documented; implementation remains staged |
 | CI failure history and corrective actions | Documented; latest corrected matrix passed |
-| Discovery engine | Initial implementation |
+| Discovery engine | Initial implementation | Regex and Python-AST references, triage bands, offline dependency inventory; no runtime proof |
 | Certificate metadata inventory | Implemented, initial | Optional parser; no chain validation or trust-store collection |
 | Planning-profile validator | Implemented, initial | Exact CNSA 2.0 allowlist enforcement and general NIST family-level checks; never authorizes deployment |
 | Migration transition-state validator | Implemented, initial | Tracks CNSA 1.0 interim separately from CNSA 2.0, requires evidence gates for verified/retired states |

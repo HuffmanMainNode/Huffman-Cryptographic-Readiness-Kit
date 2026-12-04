@@ -4,7 +4,7 @@ Last updated: 2026-12-04
 
 | Capability | Status | Notes |
 |---|---|---|
-| Local source/configuration text scan | Implemented, initial | Heuristic patterns; file size/count bounds; common secret-file exclusions |
+| Local source/configuration text scan | Implemented, initial | Regex plus Python AST import/call discovery; deterministic triage bands; bounded files and secret-file exclusions |
 | JSON source discovery report | Implemented, initial | Schema 1.0; review excerpts before sharing |
 | Explicit single TLS endpoint observation | Implemented, initial | Platform trust and local Python/OpenSSL; one negotiated connection |
 | Offline dependency manifest inventory | Implemented, initial | Python project/requirements, npm package.json, Rust Cargo.toml, Go go.mod; no registry access or CVE verdicts |
