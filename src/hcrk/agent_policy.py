@@ -9,6 +9,7 @@ import base64
 import hashlib
 import json
 import os
+import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -144,7 +145,8 @@ def sign_agent_document(input_path: str | Path, private_key_path: str | Path,
     return {"signed": True, "algorithm": "Ed25519", "output": str(output.resolve())}
 
 def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
-                            policy_key_path: str | Path, approval_path: str | Path | None = None) -> dict:
+                            policy_key_path: str | Path, approval_path: str | Path | None = None,
+                            ledger_path: str | Path | None = None) -> dict:
     policy = _load_json(policy_path)
     request = _load_json(request_path)
     approval = _load_json(approval_path) if approval_path else None
@@ -264,7 +266,7 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
 
     policy_bytes = _canonical(policy)
     request_bytes = _canonical(request)
-    return {
+    report = {
         "schema_version": "1.0",
         "tool": {"name": "HCRK", "component": "signed-agent-authorization-evaluator"},
         "decision": "allow" if not reasons else "deny",
@@ -278,15 +280,141 @@ def authorize_agent_request(policy_path: str | Path, request_path: str | Path,
         "human_approval_required": approval_required,
         "human_approval_valid": approval_valid,
         "authorization_enforced": False,
-        "replay_protection": "not_implemented",
+        "replay_protection": "required-local-sqlite-ledger",
         "limitations": [
             "This command returns an authorization decision; it does not execute or block the requested operation.",
             "The caller must enforce the decision at the actual tool, process, API, or operating-system boundary.",
-            "Persistent nonce/replay detection is not implemented; the caller must provide replay protection.",
+            "A local SQLite ledger provides transactional nonce replay protection; separate installations do not share state unless they share a ledger with reliable transactional semantics.",
             "The policy trust key must be distributed through an independent trusted channel.",
             "Ed25519 signatures authenticate document bytes under configured keys; they do not prove that policy contents are appropriate."
         ]
     }
+
+    if ledger_path is None:
+        _reason(report["reasons"], "ledger_required", "A local authorization ledger is required; decisions are denied without durable audit and replay protection.")
+        report["decision"] = "deny"
+        report["ledger"] = {"recorded":False,"reason":"ledger_required"}
+    else:
+        _append_authorization_event(ledger_path, report, request)
+    return report
+
+
+def _ledger_integrity(conn: sqlite3.Connection) -> tuple[list[dict], int, str]:
+    findings = []
+    previous = "0" * 64
+    try:
+        rows = conn.execute("SELECT sequence, previous_hash, event_json, event_hash FROM authorization_events ORDER BY sequence").fetchall()
+    except sqlite3.Error as exc:
+        return [{"code":"ledger_schema_invalid","message":type(exc).__name__}], 0, previous
+    for sequence, stored_previous, event_json, stored_hash in rows:
+        if stored_previous != previous:
+            findings.append({"sequence":sequence,"code":"previous_hash_mismatch"})
+        try:
+            event = json.loads(event_json)
+        except (TypeError, json.JSONDecodeError):
+            findings.append({"sequence":sequence,"code":"event_json_invalid"})
+            previous = stored_hash
+            continue
+        if not isinstance(event,dict) or event.get("previous_hash") != stored_previous:
+            findings.append({"sequence":sequence,"code":"event_previous_hash_mismatch"})
+        expected = hashlib.sha256((stored_previous + event_json).encode("utf-8")).hexdigest()
+        if expected != stored_hash:
+            findings.append({"sequence":sequence,"code":"event_hash_mismatch"})
+        previous = stored_hash
+    return findings, len(rows), previous
+
+def verify_authorization_ledger(path: str | Path) -> dict:
+    source = Path(path).expanduser()
+    if source.is_symlink() or not source.is_file():
+        raise ValueError("Authorization ledger must be a regular, non-symlink file")
+    try:
+        conn = sqlite3.connect(f"file:{source.resolve()}?mode=ro", uri=True, timeout=10)
+        try:
+            findings, count, head_hash = _ledger_integrity(conn)
+        finally:
+            conn.close()
+    except sqlite3.Error as exc:
+        return {"schema_version":"1.0","tool":{"name":"HCRK","component":"authorization-ledger-verifier"},
+                "validation":{"valid":False,"events":0},"findings":[{"code":"ledger_unreadable","message":type(exc).__name__}]}
+    return {"schema_version":"1.0","tool":{"name":"HCRK","component":"authorization-ledger-verifier"},
+            "validation":{"valid":not findings,"events":count},"head_hash":head_hash,"findings":findings,
+            "limitations":["The local SQLite ledger uses a transactional hash chain and unique nonce index.",
+                           "A privileged attacker able to rewrite the entire database can recompute the chain; periodically anchor the head hash in an independently controlled system.",
+                           "The ledger is local to the supplied file and is not a distributed real-time agent registry."]}
+
+def _append_authorization_event(path: str | Path, report: dict, request: dict) -> dict:
+    requested = Path(path).expanduser()
+    if requested.is_symlink():
+        raise ValueError("Authorization ledger path must not be a symbolic link")
+    parent = requested.parent
+    if parent.is_symlink():
+        raise ValueError("Authorization ledger parent must not be a symbolic link")
+    parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if requested.exists() and not requested.is_file():
+        raise ValueError("Authorization ledger path must be a regular file")
+    conn = sqlite3.connect(requested, timeout=10)
+    try:
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA synchronous=FULL")
+        conn.execute("""CREATE TABLE IF NOT EXISTS authorization_events (
+            sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+            request_id TEXT NOT NULL,
+            agent_id TEXT NOT NULL,
+            nonce_hash TEXT,
+            decision TEXT NOT NULL,
+            event_json TEXT NOT NULL,
+            previous_hash TEXT NOT NULL,
+            event_hash TEXT NOT NULL
+        )""")
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_authorization_nonce ON authorization_events(nonce_hash) WHERE nonce_hash IS NOT NULL")
+        conn.execute("BEGIN IMMEDIATE")
+        integrity, count, previous = _ledger_integrity(conn)
+        if integrity:
+            conn.rollback()
+            _reason(report["reasons"], "ledger_integrity_failure", "Existing authorization ledger failed hash-chain verification; no decision was recorded.")
+            report["decision"] = "deny"
+            return {"recorded":False,"integrity_valid":False,"path":str(requested.resolve())}
+        agent_id = request.get("agent_id") if isinstance(request.get("agent_id"),str) else "unknown"
+        nonce = request.get("nonce") if isinstance(request.get("nonce"),str) else ""
+        nonce_hash = hashlib.sha256((agent_id + chr(0) + nonce).encode("utf-8")).hexdigest() if nonce else None
+        if report["decision"] == "allow":
+            if nonce_hash and conn.execute("SELECT 1 FROM authorization_events WHERE nonce_hash=? LIMIT 1",(nonce_hash,)).fetchone():
+                _reason(report["reasons"], "nonce_replay_detected", "This signed agent nonce has already been used for an allowed request.")
+                report["decision"] = "deny"
+            elif conn.execute("SELECT 1 FROM authorization_events WHERE request_id=? AND decision='allow' LIMIT 1",(str(request.get("request_id","")),)).fetchone():
+                _reason(report["reasons"], "duplicate_request_id", "This request ID has already been authorized.")
+                report["decision"] = "deny"
+        stored_nonce = nonce_hash if report["decision"] == "allow" else None
+        created_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00","Z")
+        event = {
+            "created_at":created_at,"request_id":str(request.get("request_id","unknown")),
+            "agent_id":agent_id,"action":request.get("action"),"resource":request.get("resource"),
+            "decision":report["decision"],"reason_codes":[item["code"] for item in report["reasons"]],
+            "policy_sha256":report["policy"]["sha256"],
+            "request_sha256":hashlib.sha256(_canonical(request)).hexdigest(),
+            "previous_hash":previous
+        }
+        event_json = json.dumps(event,sort_keys=True,separators=(",",":"),ensure_ascii=False)
+        event_hash = hashlib.sha256((previous + event_json).encode("utf-8")).hexdigest()
+        conn.execute("""INSERT INTO authorization_events
+            (request_id,agent_id,nonce_hash,decision,event_json,previous_hash,event_hash)
+            VALUES (?,?,?,?,?,?,?)""",
+            (event["request_id"],agent_id,stored_nonce,report["decision"],event_json,previous,event_hash))
+        conn.commit()
+        report["ledger"] = {"path":str(requested.resolve()),"recorded":True,"sequence":count+1,"event_hash":event_hash}
+        report["replay_protection"] = "local-sqlite-transactional-unique-nonce"
+        try:
+            os.chmod(requested,0o600)
+        except OSError:
+            pass
+        return report["ledger"]
+    except sqlite3.Error as exc:
+        conn.rollback()
+        _reason(report["reasons"], "ledger_write_failed", f"Authorization ledger write failed: {type(exc).__name__}.")
+        report["decision"] = "deny"
+        return {"recorded":False,"error":type(exc).__name__}
+    finally:
+        conn.close()
 
 
 def export_agent_public_key(private_key_path: str | Path, *, password_env: str | None = None) -> dict:
