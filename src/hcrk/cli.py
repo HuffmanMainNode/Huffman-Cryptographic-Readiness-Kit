@@ -11,6 +11,7 @@ from . import __version__
 from .scanner import scan_path
 from .tls_probe import inspect_tls
 from .dependencies import inventory_dependencies
+from .certificates import inventory_certificates
 
 def _write_json(data: dict, output: str | None) -> None:
     rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
@@ -37,6 +38,12 @@ def build_parser() -> argparse.ArgumentParser:
     deps.add_argument("path", help="directory or dependency manifest to inspect")
     deps.add_argument("--output", "-o", help="write JSON report to this path")
 
+    certs = sub.add_parser("certificates", help="inventory local X.509 certificate metadata")
+    certs.add_argument("path", help="PEM/DER certificate file or directory")
+    certs.add_argument("--output", "-o", help="write JSON report to this path")
+    certs.add_argument("--max-file-bytes", type=int, default=2 * 1024 * 1024)
+    certs.add_argument("--max-files", type=int, default=100_000)
+
     tls = sub.add_parser("tls", help="inspect one explicitly supplied TLS endpoint")
     tls.add_argument("host", help="hostname or IP address you are authorized to inspect")
     tls.add_argument("--port", type=int, default=443)
@@ -54,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
             result = scan_path(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
         elif args.command == "dependencies":
             result = inventory_dependencies(args.path)
+        elif args.command == "certificates":
+            result = inventory_certificates(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
         elif args.command == "tls":
             result = inspect_tls(args.host, args.port, args.timeout)
         else:
@@ -61,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         _write_json(result, args.output)
         return 0
-    except (OSError, ValueError, ssl.SSLError, TimeoutError, ConnectionError) as exc:
+    except (OSError, ValueError, ssl.SSLError, TimeoutError, ConnectionError, RuntimeError) as exc:
         print(f"hcrk: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
 
