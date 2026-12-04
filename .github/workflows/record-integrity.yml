@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
 
 concurrency:
   group: record-integrity-${{ github.ref }}
@@ -42,5 +43,8 @@ jobs:
           git checkout --detach FETCH_HEAD
           git remote set-url origin "https://github.com/${GH_REPOSITORY}.git"
           git status --short --branch
-      - name: Validate engineering record library and review dates
-        run: python scripts/validate_records.py --check-staleness
+      - name: Validate engineering records and live GitHub Issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/validate_records.py --check-staleness --check-github-issues

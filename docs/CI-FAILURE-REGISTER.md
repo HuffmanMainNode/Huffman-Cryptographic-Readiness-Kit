@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-04
 
-Repository audit at reconciliation time: **70 Actions runs** are recorded: **39 successful, 30 failed, and 1 cancelled**. The 30 failures comprise **27 HCRK CI runs**, **2 GitHub-managed dependency-graph updater runs**, and **1 ERCS integrity-workflow checkout failure**. The cancelled run is recorded separately and is not counted as a failed workflow. The ERCS checkout failure has its own record (HCRK-ER-000001). The 29 earlier failed runs and the cancelled run have now each been assigned an independent permanent event record (HCRK-ER-000002 through HCRK-ER-000031).
+At audit cutoff **47412904493** (2026-12-04), **71 Actions runs** were recorded: **40 successful, 30 failed, and 1 cancelled**. The 30 failures comprise **27 HCRK CI runs**, **2 GitHub-managed dependency-graph updater runs**, and **1 ERCS integrity-workflow checkout failure**. The cancelled run is recorded separately and is not counted as a failed workflow. The ERCS checkout failure has its own record (HCRK-ER-000001). The 29 earlier failed runs and the cancelled run each have an independent permanent event record (HCRK-ER-000002 through HCRK-ER-000031). Later integrity-only runs are outside this audit cutoff.
 
 The latest source-code CI run is **#60** ([run 47397069943](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47397069943)): all **122 tests passed** on Python 3.11, 3.12, and 3.13. The same run built wheel and source distributions, generated and verified the offline bundle manifest, and installed the core wheel with package-index access disabled.
 

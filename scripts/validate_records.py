@@ -1,23 +1,49 @@
 #!/usr/bin/env python3
-"""Validate the HCRK Engineering Record and Continuity System registry."""
+"""Validate HCRK engineering records, review dates, and live GitHub Issue state."""
 from __future__ import annotations
 import argparse
 import json
+import os
 import re
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "records" / "registry.json"
-ID_RE = re.compile(r"^HCRK-ER-(\d{6})$")
+ID_RE = re.compile(r"^HCRK-ER-(\\d{6})$")
 STATUSES = {"needs-triage", "investigating", "mitigating", "blocked", "verification", "monitoring", "closed", "reopened"}
 RESOLUTIONS = {"fixed", "superseded", "external", "not-reproducible", "duplicate-linked", "accepted-risk", "wont-fix", "unresolved"}
 REQUIRED = {"id", "title", "category", "severity", "status", "resolution", "opened_at", "last_reviewed_at", "next_review_due", "issue_number", "issue_url", "project_impact", "observed_behavior", "expected_behavior", "root_cause", "mitigation", "mitigation_status", "verification", "evidence", "related_record_ids", "history"}
 
+def check_live_issue(repository: str, token: str, number: int, expected_state: str, rid: str) -> str | None:
+    url = f"https://api.github.com/repos/{repository}/issues/{number}"
+    request = Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "HCRK-Engineering-Record-Validator",
+    })
+    try:
+        with urlopen(request, timeout=15) as response:
+            issue = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        return f"{rid}: GitHub Issue #{number} lookup returned HTTP {exc.code}"
+    except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        return f"{rid}: GitHub Issue #{number} lookup failed: {exc}"
+    actual = issue.get("state")
+    if actual != expected_state:
+        return f"{rid}: record expects Issue #{number} to be {expected_state}, GitHub reports {actual!r}"
+    if rid not in issue.get("title", "") and rid not in issue.get("body", ""):
+        return f"{rid}: GitHub Issue #{number} does not reference its permanent record ID"
+    return None
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-staleness", action="store_true", help="Fail when an open record is past its next review date.")
+    parser.add_argument("--check-github-issues", action="store_true", help="Verify each canonical GitHub Issue exists and matches the record's open/closed state.")
     args = parser.parse_args()
     errors = []
     if not REGISTRY.is_file():
@@ -40,6 +66,11 @@ def main() -> int:
     seen = set()
     maximum = 0
     today = date.today()
+    live_checks = []
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if args.check_github_issues and (not repository or not token):
+        errors.append("--check-github-issues requires GITHUB_REPOSITORY and GITHUB_TOKEN")
     for entry in entries:
         if not isinstance(entry, dict):
             errors.append("Registry entry must be an object")
@@ -74,6 +105,9 @@ def main() -> int:
             errors.append(f"{rid}: missing fields: {', '.join(missing)}")
         if record.get("id") != rid:
             errors.append(f"{rid}: registry and record IDs differ")
+        for field in ("title", "status", "resolution", "issue_number", "issue_url"):
+            if entry.get(field) != record.get(field):
+                errors.append(f"{rid}: registry and record {field} values differ")
         if record.get("status") not in STATUSES:
             errors.append(f"{rid}: invalid status {record.get('status')!r}")
         if record.get("resolution") not in RESOLUTIONS:
@@ -86,12 +120,17 @@ def main() -> int:
             except (TypeError, ValueError):
                 errors.append(f"{rid}: {field} must be an ISO date")
         url, number = record.get("issue_url"), record.get("issue_number")
-        if not isinstance(url, str) or not re.fullmatch(r"https://github\.com/[^/]+/[^/]+/issues/\d+", url):
+        if not isinstance(url, str) or not re.fullmatch(r"https://github\\.com/[^/]+/[^/]+/issues/\\d+", url):
             errors.append(f"{rid}: issue_url must be a canonical GitHub issue URL")
         if not isinstance(number, int) or number < 1:
             errors.append(f"{rid}: issue_number must be a positive integer")
         elif isinstance(url, str) and not url.endswith(f"/{number}"):
             errors.append(f"{rid}: issue number does not match issue URL")
+        elif args.check_github_issues and repository and token:
+            expected_state = "closed" if record.get("status") == "closed" else "open"
+            live_checks.append((repository, token, number, expected_state, rid))
+        if not isinstance(record.get("evidence"), list) or not record.get("evidence"):
+            errors.append(f"{rid}: evidence must be a non-empty array")
         history = record.get("history")
         if not isinstance(history, list) or not history:
             errors.append(f"{rid}: history must contain an event")
@@ -103,12 +142,18 @@ def main() -> int:
     next_id = registry.get("next_sequence")
     if not isinstance(next_id, int) or next_id <= maximum:
         errors.append(f"next_sequence must be an integer greater than {maximum}")
+    if args.check_github_issues and repository and token:
+        for args_tuple in live_checks:
+            problem = check_live_issue(*args_tuple)
+            if problem:
+                errors.append(problem)
     if errors:
         print("Engineering record validation FAILED:")
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"Engineering record validation PASSED: {len(seen)} records; next ID HCRK-ER-{next_id:06d}.")
+    suffix = f"; {len(live_checks)} live GitHub Issues checked" if args.check_github_issues else ""
+    print(f"Engineering record validation PASSED: {len(seen)} records; next ID HCRK-ER-{next_id:06d}{suffix}.")
     return 0
 
 if __name__ == "__main__":

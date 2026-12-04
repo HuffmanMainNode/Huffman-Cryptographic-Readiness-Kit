@@ -9,12 +9,12 @@
 - Last source-code CI run: [47397069943](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47397069943).
 - 122 tests passed on each of Python 3.11, 3.12, and 3.13 (366 executions).
 - Wheel and source distributions built; offline bundle manifest generated and verified; core package installed in a fresh environment without package-index access; CLI executed.
-- The ERCS integrity workflow has also passed after its initial checkout defect was corrected: [47409475183](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47409475183).
+- ERCS integrity validation passed at audit cutoff in [run 47412904493](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47412904493), validating the 31-record library and registry.
 
 ## Engineering Record and Continuity System
 
 - Permanent record registry: [records/registry.json](../records/registry.json).
-- Human-readable index: [records/INCIDENT-INDEX.md](../records/INCIDENT-INDEX.md).
+- Human-readable incident index: [records/INCIDENT-INDEX.md](../records/INCIDENT-INDEX.md).
 - 31 event records exist: one ERCS bootstrap workflow failure and 30 historical CI/Actions occurrences.
 - 29 earlier failed runs were individually reconciled: 27 HCRK CI failures and 2 external GitHub dependency graph updater failures.
 - One cancelled CI run with failed test-job evidence was separately recorded.
@@ -22,6 +22,10 @@
 - Issue #3 (HCRK-ER-000001) remains open in monitoring pending future scheduled workflow observations.
 - Master reconciliation Issue #1 remains open pending final audit and governance acceptance.
 - ERCS implementation PR #2 remains open for review and merge.
+
+## Live issue-state validation
+
+The integrity validator now checks each canonical GitHub Issue through the GitHub API. It detects missing/unavailable Issues, permanent-ID mismatches, and disagreement between the record's open/closed status and GitHub's current Issue state. It also checks registry-to-record field consistency, evidence presence, unique IDs, folder completeness, and review dates.
 
 ## Current capability posture
 
@@ -32,13 +36,12 @@ These are initial capabilities with documented limitations. They do not establis
 ## Remaining project risks and next work
 
 1. Merge and protect the ERCS governance baseline.
-2. Complete a final reconciliation of every Actions run and job, including retries, skipped jobs, and any additional history outside the current 70-run listing.
-3. Add label taxonomy for record category, severity, and resolution if repository label administration becomes available; current event Issues use the existing bug label and explicit closed/completed state.
-4. Extend automated checks to detect deleted Issues, registry-to-Issue state drift, missing evidence, and overdue reviews.
-5. Complete discovery coverage and false-positive/negative measurement.
-6. Build an explainable risk assessment engine and independent migration verification.
-7. Develop vetted cryptographic provider adapters in isolated environments; do not implement new cryptographic primitives.
-8. Harden release provenance, reproducible builds, platform validation, and external review.
+2. Observe scheduled live-Issue reconciliation and review-date checks on the default branch after merge.
+3. Add a controlled label taxonomy for category, severity, and resolution when repository label administration is available. Existing Issues use the repository's current bug label and the closed/completed state for verified resolutions.
+4. Complete discovery coverage and false-positive/negative measurement.
+5. Build an explainable risk assessment engine and independent migration verification.
+6. Develop vetted cryptographic provider adapters in isolated environments; do not implement new cryptographic primitives.
+7. Harden release provenance, reproducible builds, platform validation, and external review.
 
 ## Update protocol
 
