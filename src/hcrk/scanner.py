@@ -64,7 +64,7 @@ def _iter_files(root: Path) -> Iterable[Path]:
         )
         for name in sorted(names):
             candidate = base / name
-            if candidate.is_symlink() or _is_secret_path(candidate):
+            if candidate.is_symlink():
                 continue
             yield candidate
 
