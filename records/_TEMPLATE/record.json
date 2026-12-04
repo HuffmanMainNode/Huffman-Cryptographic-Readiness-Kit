@@ -1,0 +1,34 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000000",
+  "title": "REPLACE WITH SUBJECT",
+  "category": "failure",
+  "severity": "unassessed",
+  "status": "needs-triage",
+  "resolution": "unresolved",
+  "opened_at": "YYYY-MM-DD",
+  "last_reviewed_at": "YYYY-MM-DD",
+  "next_review_due": "YYYY-MM-DD",
+  "issue_number": null,
+  "issue_url": null,
+  "project_impact": "Not yet assessed",
+  "affected_components": [],
+  "environment": [],
+  "observed_behavior": "Separate observed facts from interpretation.",
+  "expected_behavior": "Describe expected behavior.",
+  "root_cause": "Unknown pending investigation",
+  "mitigation": "No mitigation confirmed",
+  "mitigation_status": "not-started",
+  "verification": "Not verified",
+  "evidence": [],
+  "related_record_ids": [],
+  "related_workflow_runs": [],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "YYYY-MM-DD",
+      "event": "record-created",
+      "details": "Initial record."
+    }
+  ]
+}

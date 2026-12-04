@@ -1,0 +1,72 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000032",
+  "title": "ERCS validator rejected valid permanent IDs due to regex escaping",
+  "category": "validator-defect",
+  "severity": "medium",
+  "status": "closed",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2026-12-11",
+  "issue_number": 34,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/34",
+  "project_impact": "The integrity validator rejected all 31 valid record IDs, preventing structural and live-Issue checks from completing. The record files themselves were not shown to be corrupt.",
+  "affected_components": [
+    "scripts/validate_records.py",
+    "Engineering Record Integrity workflow"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Ubuntu 26.04",
+    "Python 3"
+  ],
+  "observed_behavior": "Workflow run 47413334605 failed. The validator reported HCRK-ER-000001 through HCRK-ER-000031 as invalid.",
+  "expected_behavior": "The validator must accept six-digit permanent IDs and verify their canonical GitHub Issue references and live state.",
+  "root_cause": "The ID regular expression was over-escaped in generated Python source and matched a literal backslash sequence instead of six numeric digits. The URL expression also contained unnecessary escaping.",
+  "mitigation": "Replace escaped digit matching with [0-9]{6}; simplify canonical URL validation with character classes; compare registry metadata to record files; retain live GitHub Issue state verification.",
+  "mitigation_status": "verified",
+  "verification": "Corrected validator passed Engineering Record Integrity workflow run 47413831514, including structural validation and live GitHub Issue state checks.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47413334605",
+      "note": "Validator rejected all valid record IDs"
+    },
+    {
+      "kind": "failed-workflow-job",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47413334605/job/145322399051",
+      "note": "Failure occurred in live Issue validation step"
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47413831514",
+      "note": "Corrected validator accepted all 32 records and verified live GitHub Issue states."
+    }
+  ],
+  "related_record_ids": [],
+  "related_workflow_runs": [
+    47413334605,
+    47413831514
+  ],
+  "related_commits": [
+    "43bb25c8f9f18936bdcf6f42b9d7d9374e9b2dfeeef84ad2ba717da7790d7bb4"
+  ],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Captured validator regex defect from failed run 47413334605."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-implemented",
+      "details": "Simplified the ID and Issue URL validation expressions; awaiting hosted verification."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Corrected validator passed workflow run 47413831514; Issue #34 closed as completed."
+    }
+  ]
+}
