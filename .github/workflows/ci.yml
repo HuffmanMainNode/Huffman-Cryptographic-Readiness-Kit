@@ -2,7 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -17,18 +16,18 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      # GitHub SHA-256-format repositories require the local Git repository
-      # to be initialized with the same object format before fetching.
+      # SHA-256-format repositories require a matching local Git object format.
+      # Fetch the event ref so pull requests test their merge commit, not main.
       - name: Initialize SHA-256 Git checkout
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPOSITORY: ${{ github.repository }}
+          GH_REF: ${{ github.ref }}
         run: |
           git init --object-format=sha256
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
-          git fetch --no-tags --depth=1 origin refs/heads/main
-          git checkout -B main FETCH_HEAD
-          # Do not leave the short-lived Actions token in the local Git config.
+          git fetch --no-tags --depth=1 origin "${GH_REF}"
+          git checkout --detach FETCH_HEAD
           git remote set-url origin "https://github.com/${GH_REPOSITORY}.git"
           git status --short --branch
       - name: Set up Python
