@@ -1,0 +1,66 @@
+"""Command-line interface for HCRK."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import __version__
+from .scanner import scan_path
+from .tls_probe import inspect_tls
+
+def _write_json(data: dict, output: str | None) -> None:
+    rendered = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    if output:
+        Path(output).write_text(rendered, encoding="utf-8")
+    else:
+        sys.stdout.write(rendered)
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="hcrk",
+        description="Local-first cryptographic readiness discovery. All commands are read-only.",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    scan = sub.add_parser("scan", help="heuristically discover cryptographic references in local files")
+    scan.add_argument("path", help="file or directory to inspect")
+    scan.add_argument("--output", "-o", help="write JSON report to this path")
+    scan.add_argument("--max-file-bytes", type=int, default=2 * 1024 * 1024)
+    scan.add_argument("--max-files", type=int, default=100_000)
+
+    tls = sub.add_parser("tls", help="inspect one explicitly supplied TLS endpoint")
+    tls.add_argument("host", help="hostname or IP address you are authorized to inspect")
+    tls.add_argument("--port", type=int, default=443)
+    tls.add_argument("--timeout", type=float, default=5.0)
+    tls.add_argument("--output", "-o", help="write JSON report to this path")
+    return parser
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "scan":
+            if args.max_file_bytes < 1 or args.max_files < 1:
+                parser.error("scan limits must be positive")
+            result = scan_path(args.path, max_file_bytes=args.max_file_bytes, max_files=args.max_files)
+        elif args.command == "tls":
+            result = inspect_tls(args.host, args.port, args.timeout)
+        else:
+            parser.error("unknown command")
+            return 2
+        _write_json(result, args.output)
+        return 0
+    except (OSError, ValueError, ssl_error_types()) as exc:  # type: ignore[misc]
+        print(f"hcrk: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+
+def ssl_error_types():
+    # Delayed import keeps scanner-only use independent of TLS runtime details.
+    import ssl
+    return (ssl.SSLError, TimeoutError, ConnectionError, OSError)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
