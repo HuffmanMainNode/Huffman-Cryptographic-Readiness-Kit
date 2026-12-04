@@ -8,6 +8,8 @@ on:
       - "src/**"
       - "tests/**"
       - ".github/workflows/ci.yml"
+      - "schemas/**"
+      - "tools/**"
   pull_request:
     paths:
       - "pyproject.toml"
@@ -60,3 +62,9 @@ jobs:
         run: python -m pytest
       - name: Check CLI entry point
         run: hcrk --version
+      - name: Install offline bundle build tools
+        run: python -m pip install build "setuptools>=77"
+      - name: Build and verify offline bundle
+        run: |
+          python tools/offline_bundle.py build --outdir "$RUNNER_TEMP/hcrk-offline"
+          python tools/offline_bundle.py verify "$RUNNER_TEMP/hcrk-offline"

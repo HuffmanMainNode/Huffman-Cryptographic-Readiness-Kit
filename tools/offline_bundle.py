@@ -48,8 +48,11 @@ def _source_commit(project_root: Path) -> str:
 
 def write_bundle_manifest(bundle_root: str | Path, *, project_root: str | Path | None = None,
                           source_commit: str | None = None, pki_wheelhouse_included: bool = False) -> dict:
-    root = Path(bundle_root).resolve()
-    if not root.exists() or not root.is_dir() or root.is_symlink():
+    requested_root = Path(bundle_root).expanduser()
+    if requested_root.is_symlink():
+        raise ValueError("Bundle root must not be a symbolic link")
+    root = requested_root.resolve()
+    if not root.exists() or not root.is_dir():
         raise ValueError("Bundle root must be an existing regular directory")
     artifacts = []
     for path in sorted(root.rglob("*")):
@@ -90,8 +93,11 @@ def write_bundle_manifest(bundle_root: str | Path, *, project_root: str | Path |
     return manifest
 
 def verify_bundle(bundle_root: str | Path) -> dict:
-    root = Path(bundle_root).expanduser()
-    if not root.exists() or not root.is_dir() or root.is_symlink():
+    requested_root = Path(bundle_root).expanduser()
+    if requested_root.is_symlink():
+        raise ValueError("Bundle root must not be a symbolic link")
+    root = requested_root
+    if not root.exists() or not root.is_dir():
         raise ValueError("Bundle root must be an existing regular directory")
     manifest_path = root / MANIFEST_NAME
     sums_path = root / CHECKSUMS_NAME
@@ -183,7 +189,10 @@ def verify_bundle(bundle_root: str | Path) -> dict:
 
 def build_bundle(outdir: str | Path, *, include_pki: bool = False, source_commit: str | None = None) -> dict:
     project = Path(__file__).resolve().parents[1]
-    output = Path(outdir).expanduser().resolve()
+    requested_output = Path(outdir).expanduser()
+    if requested_output.is_symlink():
+        raise ValueError("Output directory must not be a symbolic link")
+    output = requested_output.resolve()
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Output directory must be empty or not yet exist; refusing to overwrite existing files")
     output.mkdir(parents=True, exist_ok=True)

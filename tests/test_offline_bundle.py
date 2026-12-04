@@ -52,3 +52,11 @@ def test_bundle_rejects_symlink_artifact(tmp_path: Path):
     try: link.symlink_to(target)
     except OSError: pytest.skip("symlinks unavailable")
     with pytest.raises(ValueError): write_bundle_manifest(root)
+
+
+def test_bundle_rejects_symlink_root(tmp_path: Path):
+    root=make_bundle(tmp_path/"real-bundle")
+    link=tmp_path/"bundle-link"
+    try: link.symlink_to(root,target_is_directory=True)
+    except OSError: pytest.skip("symlinks unavailable")
+    with pytest.raises(ValueError): verify_bundle(link)

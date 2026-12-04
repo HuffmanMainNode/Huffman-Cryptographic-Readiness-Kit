@@ -90,7 +90,7 @@ This makes one TLS connection using the local Python/OpenSSL defaults and normal
 
 ## Build and verify an offline installation bundle
 
-Install the build frontend and setuptools in the build environment, then run `python tools/offline_bundle.py build --outdir dist/hcrk-offline`. This creates a wheel, source distribution, SHA-256 manifest, and checksum list. Add `--include-pki` while connected to download the optional cryptography wheels for the current platform/Python environment. Copy the bundle to the offline target and verify it with `python tools/offline_bundle.py verify dist/hcrk-offline` before installation.
+Install the build frontend and setuptools in the build environment (`python -m pip install build 'setuptools>=77'`), then run `python tools/offline_bundle.py build --outdir dist/hcrk-offline`. This creates a wheel, source distribution, SHA-256 manifest, and checksum list. Add `--include-pki` while connected to download the optional cryptography wheels for the current platform/Python environment. Copy the bundle to the offline target and verify it with `python tools/offline_bundle.py verify dist/hcrk-offline` before installation.
 
 Core installation uses the wheel without network access: `python -m pip install --no-index --no-deps --find-links dist/hcrk-offline hcrk==0.1.0`. For the optional PKI feature, install with the bundled wheelhouse: `python -m pip install --no-index --find-links dist/hcrk-offline/wheelhouse --find-links dist/hcrk-offline 'hcrk[pki]==0.1.0'`.
 
