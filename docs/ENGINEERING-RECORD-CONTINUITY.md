@@ -83,6 +83,32 @@ Validation runs on pull requests, pushes affecting records, and on a weekly sche
 
 Structural validation does not prove the engineering conclusion is correct. Evidence review and human oversight remain mandatory.
 
+## Validation boundary and assurance levels
+
+The validator is a consistency control, not an oracle. Its result must be reported at the level actually established:
+
+1. **Recorded:** a case file and registry entry exist. This says nothing about correctness.
+2. **Structurally valid:** required fields, identifier syntax, registry agreement, canonical Issue references, evidence-reference shape, and dated history pass automated checks.
+3. **Reference-resolved:** the configured live GitHub check confirms that each canonical Issue exists, references the record ID, and has the expected open/closed state. A reachable URL is not proof that its contents are true.
+4. **Evidence-reviewed:** a reviewer inspects the underlying logs, commits, test outputs, environment, and provenance and records the review. Automated structural validation cannot award this level.
+5. **Independently corroborated:** a separate trusted party or system reproduces or independently verifies the relevant result and records its method and evidence. This is not implied by a passing CI run.
+
+Do not label a record or corrective action independently verified unless the evidence and reviewer or independent verifier are named in the record.
+
+## Validator hardening
+
+The validator rejects duplicate canonical GitHub Issue numbers, missing or unsupported record schema versions, malformed evidence references, empty human-readable case files, invalid history dates, non-chronological history, and history events dated after the last review. The stdlib-only adversarial test suite exercises these rejection paths and valid baseline behavior.
+
+These checks strengthen consistency and detect common data-quality regressions. They do not prove that a record's history was never rewritten, that referenced evidence is authentic, or that a mitigation is effective in production.
+
+## Tamper resistance and external anchoring
+
+Git's content-addressed objects and commit history make ordinary changes detectable relative to a known commit, but repository administrators or compromised credentials may rewrite branches, tags, or repository contents. A checksum or manifest stored only in the same mutable repository is not an independent trust anchor.
+
+The next assurance layer should publish signed, versioned record-library snapshots and their manifest digests to an independently controlled location or mirror. The signing key must be held outside the repository, with documented custody, rotation, revocation, and recovery. Verification must be performed from a separately obtained trust anchor. Until that independent anchor and signature-verification path exist and are tested, ERCS must be described as version-controlled and consistency-checked, not immutable or tamper-proof.
+
+Branch protection, required reviews, restricted administration, signed tags, and independent backups are complementary controls. Their configuration must be inspected and verified rather than assumed.
+
 ## Definition of operational
 
 ERCS is operational only after the taxonomy and templates are merged, integrity validation passes, all historical failed runs have individual IDs and Issues, the project status snapshot is published, and at least one scheduled reconciliation has been observed.
