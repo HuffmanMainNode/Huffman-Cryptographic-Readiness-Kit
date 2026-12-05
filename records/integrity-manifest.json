@@ -2,7 +2,7 @@
   "manifest_schema_version": "1.0",
   "record_prefix": "HCRK-ER",
   "git_object_format": "sha256",
-  "source_commit": "8680badd0c71909cebcaae18750ff72fee820c8625595a685ea576435bac3712",
+  "source_commit": "6822c6ec841a9ba028e92ca38d21d1b5732b84d9aeb69c0bacadb234513b22c4",
   "entries": [
     {
       "path": "records/_TEMPLATE/record.json",
@@ -510,6 +510,51 @@
       "git_blob_oid": "42106ebebb43b1ea8901f37e6cf24784151320b9855e6bd5d38c8b98ffa8de1c"
     },
     {
+      "path": "records/HCRK-ER-000034/evidence/README.md",
+      "mode": "100644",
+      "git_blob_oid": "3383c98a6d7596af0c601d74e13781cdbfc3d05991d3bca7755b1accd40b460b"
+    },
+    {
+      "path": "records/HCRK-ER-000034/record.json",
+      "mode": "100644",
+      "git_blob_oid": "a7bdac7e857551a09b7483dcf97815c7ed1bd6093d5d25bbddc690e2272a8d94"
+    },
+    {
+      "path": "records/HCRK-ER-000034/record.md",
+      "mode": "100644",
+      "git_blob_oid": "8fae461d6e21e624d9c685e4da1aed2033b8b0cfc5f9c3718bae70112e267621"
+    },
+    {
+      "path": "records/HCRK-ER-000035/evidence/README.md",
+      "mode": "100644",
+      "git_blob_oid": "e761623e6db545d2934bea0136b5dfe63390ea7ac8eca98237ad1616913a615b"
+    },
+    {
+      "path": "records/HCRK-ER-000035/record.json",
+      "mode": "100644",
+      "git_blob_oid": "33cf545e9d476049c0d57e9d7f760f3bf28a9745154e2598fb1e3ce0ca142878"
+    },
+    {
+      "path": "records/HCRK-ER-000035/record.md",
+      "mode": "100644",
+      "git_blob_oid": "7e52100104d64fea5eda2a07d1f3b776dc6222463b12a3e1dfbf35bf70f112bd"
+    },
+    {
+      "path": "records/HCRK-ER-000036/evidence/README.md",
+      "mode": "100644",
+      "git_blob_oid": "5232e5c3529ececb1b9f4e521ef5efcaf7fabaf84dea65343e64cc5ad56633be"
+    },
+    {
+      "path": "records/HCRK-ER-000036/record.json",
+      "mode": "100644",
+      "git_blob_oid": "2e129ca20783ea225d18d3d29cf49d727adb98828306c87a1a47e7ca2039d3ba"
+    },
+    {
+      "path": "records/HCRK-ER-000036/record.md",
+      "mode": "100644",
+      "git_blob_oid": "deb3f60aad413917d8c33ce9c84aa90229647506c7199a30dc6f34f34d76928f"
+    },
+    {
       "path": "records/INCIDENT-INDEX.md",
       "mode": "100644",
       "git_blob_oid": "c234e0606f062bf1c3b84bfbffe0c14e318acecfcdb02e0aea0997c984c20f87"
@@ -522,7 +567,7 @@
     {
       "path": "records/registry.json",
       "mode": "100644",
-      "git_blob_oid": "3013df886b906ace1861c971cc0b16b97093097bfdd0d434c97c008f498cad14"
+      "git_blob_oid": "7142ab31c8d6125d70ff5d579e61cc0b24ff3ec7ad48c39466b48179085bd169"
     }
   ]
 }

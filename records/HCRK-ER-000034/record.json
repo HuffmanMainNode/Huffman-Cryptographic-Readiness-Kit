@@ -1,0 +1,77 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000034",
+  "title": "ERCS manifest check repeated failure before baseline inventory correction",
+  "category": "integrity-manifest-defect",
+  "severity": "low",
+  "status": "mitigating",
+  "resolution": "unresolved",
+  "opened_at": "2026-12-05",
+  "last_reviewed_at": "2026-12-05",
+  "next_review_due": "2026-12-12",
+  "issue_number": 37,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/37",
+  "project_impact": "The ERCS integrity workflow correctly stopped before downstream checks because the manifest inventory had not yet been refreshed to include all tracked record-library files.",
+  "affected_components": [
+    "records/integrity-manifest.json",
+    "scripts/verify_record_manifest.py",
+    "Engineering Record Integrity workflow"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Ubuntu",
+    "SHA-256 Git object format"
+  ],
+  "observed_behavior": "Workflow run 47461213901 failed in the manifest verification step while the baseline inventory remained incomplete.",
+  "expected_behavior": "The manifest must enumerate all tracked files under records/, including record files, evidence guidance, templates, the registry, and incident index.",
+  "root_cause": "The baseline manifest had not yet been regenerated from the complete Git tree. This distinct run occurred while the same corrective change was still being staged.",
+  "mitigation": "Regenerate the manifest from the complete Git tree after all new failure records and registry updates are included; retain regression tests for missing and unmanifested files.",
+  "mitigation_status": "in-progress",
+  "verification": "Pending a successful manifest verification and full integrity workflow on the corrected branch.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461213901",
+      "note": "Distinct failed workflow occurrence caused by the incomplete baseline manifest."
+    },
+    {
+      "kind": "failed-workflow-job",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461213901/job/145486936359",
+      "note": "Manifest verification failed before downstream checks."
+    },
+    {
+      "kind": "root-cause-record",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36",
+      "note": "Related root-cause record HCRK-ER-000033."
+    },
+    {
+      "kind": "canonical-issue",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/37",
+      "note": "Canonical communication for this occurrence."
+    }
+  ],
+  "related_record_ids": [
+    "HCRK-ER-000033"
+  ],
+  "related_workflow_runs": [
+    47461213901
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "event": "record-created",
+      "details": "Captured distinct failed workflow occurrence 47461213901."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "root-cause-linked",
+      "details": "Linked to HCRK-ER-000033; retained this occurrence's own permanent identity."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "mitigation-underway",
+      "details": "Manifest inventory expansion was still in progress. Verification remains pending."
+    }
+  ]
+}

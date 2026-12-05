@@ -1,7 +1,7 @@
 {
   "registry_schema_version": "1.0",
   "record_prefix": "HCRK-ER",
-  "next_sequence": 34,
+  "next_sequence": 37,
   "last_reconciled_at": "2026-12-05",
   "records": [
     {
@@ -462,6 +462,48 @@
       "folder": "records/HCRK-ER-000033",
       "issue_number": 36,
       "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36",
+      "opened_at": "2026-12-05",
+      "last_reviewed_at": "2026-12-05",
+      "next_review_due": "2026-12-12"
+    },
+    {
+      "id": "HCRK-ER-000034",
+      "title": "ERCS manifest check repeated failure before baseline inventory correction",
+      "category": "integrity-manifest-defect",
+      "severity": "low",
+      "status": "mitigating",
+      "resolution": "unresolved",
+      "folder": "records/HCRK-ER-000034",
+      "issue_number": 37,
+      "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/37",
+      "opened_at": "2026-12-05",
+      "last_reviewed_at": "2026-12-05",
+      "next_review_due": "2026-12-12"
+    },
+    {
+      "id": "HCRK-ER-000035",
+      "title": "ERCS manifest check failed while supporting files remained unindexed",
+      "category": "integrity-manifest-defect",
+      "severity": "low",
+      "status": "mitigating",
+      "resolution": "unresolved",
+      "folder": "records/HCRK-ER-000035",
+      "issue_number": 38,
+      "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/38",
+      "opened_at": "2026-12-05",
+      "last_reviewed_at": "2026-12-05",
+      "next_review_due": "2026-12-12"
+    },
+    {
+      "id": "HCRK-ER-000036",
+      "title": "ERCS manifest check failed on registry update before manifest refresh",
+      "category": "integrity-manifest-defect",
+      "severity": "low",
+      "status": "mitigating",
+      "resolution": "unresolved",
+      "folder": "records/HCRK-ER-000036",
+      "issue_number": 39,
+      "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/39",
       "opened_at": "2026-12-05",
       "last_reviewed_at": "2026-12-05",
       "next_review_due": "2026-12-12"
