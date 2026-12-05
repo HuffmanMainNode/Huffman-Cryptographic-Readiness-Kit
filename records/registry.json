@@ -1,8 +1,8 @@
 {
   "registry_schema_version": "1.0",
   "record_prefix": "HCRK-ER",
-  "next_sequence": 33,
-  "last_reconciled_at": "2026-12-04",
+  "next_sequence": 34,
+  "last_reconciled_at": "2026-12-05",
   "records": [
     {
       "id": "HCRK-ER-000001",
@@ -451,6 +451,20 @@
       "opened_at": "2026-12-04",
       "last_reviewed_at": "2026-12-04",
       "next_review_due": "2026-12-11"
+    },
+    {
+      "id": "HCRK-ER-000033",
+      "title": "ERCS baseline manifest omitted supporting record-library files",
+      "category": "integrity-manifest-defect",
+      "severity": "low",
+      "status": "mitigating",
+      "resolution": "unresolved",
+      "folder": "records/HCRK-ER-000033",
+      "issue_number": 36,
+      "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36",
+      "opened_at": "2026-12-05",
+      "last_reviewed_at": "2026-12-05",
+      "next_review_due": "2026-12-12"
     }
   ]
 }
