@@ -1,0 +1,338 @@
+{
+  "manifest_schema_version": "1.0",
+  "record_prefix": "HCRK-ER",
+  "git_object_format": "sha256",
+  "source_commit": "d6255f257088603aae57a4cb1b8d6713e106fe45401807cf2cb26601a30b2598",
+  "entries": [
+    {
+      "path": "records/HCRK-ER-000001/record.json",
+      "mode": "100644",
+      "git_blob_oid": "57669f5ee7956fdc2449797a9f960351675ef0ab837c7b77095b72ad4189f312"
+    },
+    {
+      "path": "records/HCRK-ER-000001/record.md",
+      "mode": "100644",
+      "git_blob_oid": "1cf249487a374cc0178fdc383c5a5130f99bc095a81f4c38c863503b3b744f2a"
+    },
+    {
+      "path": "records/HCRK-ER-000002/record.json",
+      "mode": "100644",
+      "git_blob_oid": "16f19d2cb7613b823d1f381d9c5b5960377553dbe6c09ee591615a3c15e1441e"
+    },
+    {
+      "path": "records/HCRK-ER-000002/record.md",
+      "mode": "100644",
+      "git_blob_oid": "f56be0d732eeac3778a5a9c0a1952cb39cc4deb74dfdf91c70630f64fabbbc35"
+    },
+    {
+      "path": "records/HCRK-ER-000003/record.json",
+      "mode": "100644",
+      "git_blob_oid": "5c4892861d71acf60427f94769fbe603b34e39423f800939b178da0931013294"
+    },
+    {
+      "path": "records/HCRK-ER-000003/record.md",
+      "mode": "100644",
+      "git_blob_oid": "9f88e95fe69e3ba491a33fb9b314789ea4239df6739c5521eacf5b0f85fecadc"
+    },
+    {
+      "path": "records/HCRK-ER-000004/record.json",
+      "mode": "100644",
+      "git_blob_oid": "a15d223402d6bc5a14ef2ee519e27c0d1218c1c2113ee36c01ea3c2f143892d0"
+    },
+    {
+      "path": "records/HCRK-ER-000004/record.md",
+      "mode": "100644",
+      "git_blob_oid": "045ba87b2a3ad6367e8846325d5eba94ca7ade896e2363781a0361e568aba3de"
+    },
+    {
+      "path": "records/HCRK-ER-000005/record.json",
+      "mode": "100644",
+      "git_blob_oid": "8411f04188a2a7eb197aaf29d157ada192aa2b7a526f52a0370c95f7e1564c85"
+    },
+    {
+      "path": "records/HCRK-ER-000005/record.md",
+      "mode": "100644",
+      "git_blob_oid": "9f3fca3b6e7d487f98aa5b863f365fbbd218be5efadfcbbba53d29daf92e3c39"
+    },
+    {
+      "path": "records/HCRK-ER-000006/record.json",
+      "mode": "100644",
+      "git_blob_oid": "c6eb9c7d390c1445a64dbe8ddb65d27577d0962cc0157beb2f2520e51bbe838c"
+    },
+    {
+      "path": "records/HCRK-ER-000006/record.md",
+      "mode": "100644",
+      "git_blob_oid": "0f02d8b041ada1ece9b67acbba64c00bf7dc566633e426dc87ba3313b925e5ad"
+    },
+    {
+      "path": "records/HCRK-ER-000007/record.json",
+      "mode": "100644",
+      "git_blob_oid": "3703d227cdb13cfafc6be748a0289eb7e85f5cd2fd1c12a0b9201e7512e4bf96"
+    },
+    {
+      "path": "records/HCRK-ER-000007/record.md",
+      "mode": "100644",
+      "git_blob_oid": "00b33ad9ebfd0278ae629b27df702c3388adfddc05d740bc5922f7ae26d07694"
+    },
+    {
+      "path": "records/HCRK-ER-000008/record.json",
+      "mode": "100644",
+      "git_blob_oid": "7c12d2c35e24b9f45f414cfb65573b24a8c904b6b91a945d8ae546947f57db03"
+    },
+    {
+      "path": "records/HCRK-ER-000008/record.md",
+      "mode": "100644",
+      "git_blob_oid": "477c7a387c3a9b663aa5694d7cd72ea813d2e865ca6f6eb64c3a2e497b9ff39c"
+    },
+    {
+      "path": "records/HCRK-ER-000009/record.json",
+      "mode": "100644",
+      "git_blob_oid": "49f447517de0fe8dca49c166ce08bb1ab5892246d95712a12bd46d9258095345"
+    },
+    {
+      "path": "records/HCRK-ER-000009/record.md",
+      "mode": "100644",
+      "git_blob_oid": "a465933c04f2d3fe88e3d9690a605c8935bf35f8baed045500e049b9ad96d6fd"
+    },
+    {
+      "path": "records/HCRK-ER-000010/record.json",
+      "mode": "100644",
+      "git_blob_oid": "abbeedfb2fe5402b420e96dfce06aa39c020d944e903f3c9268d7397faa8aa7c"
+    },
+    {
+      "path": "records/HCRK-ER-000010/record.md",
+      "mode": "100644",
+      "git_blob_oid": "29f69e54fa721e96886250b6cc6b9eb1cf45b573925987ffa98d0bc8feffc79c"
+    },
+    {
+      "path": "records/HCRK-ER-000011/record.json",
+      "mode": "100644",
+      "git_blob_oid": "fa2dd6757d40fd6fb30a33c5bc1fe77b031c3a5d9fee41cd7104221199688067"
+    },
+    {
+      "path": "records/HCRK-ER-000011/record.md",
+      "mode": "100644",
+      "git_blob_oid": "9953c2af9fc50019dcde947391dc2003df09ff719f7afc2d90b66cf8cc0f55fc"
+    },
+    {
+      "path": "records/HCRK-ER-000012/record.json",
+      "mode": "100644",
+      "git_blob_oid": "6f5a7b2e6510b912eb3f1ab68d9c466a6f8eddda1584705ffae455c6f5a320c3"
+    },
+    {
+      "path": "records/HCRK-ER-000012/record.md",
+      "mode": "100644",
+      "git_blob_oid": "30fd7c8b851c0074759adaeba94ef1d445b27f0d753afab083fb9e3edd840421"
+    },
+    {
+      "path": "records/HCRK-ER-000013/record.json",
+      "mode": "100644",
+      "git_blob_oid": "07f34cb443bb5258b60d414cdabab8ef09aa9af023aac989e1b27b0466e34a28"
+    },
+    {
+      "path": "records/HCRK-ER-000013/record.md",
+      "mode": "100644",
+      "git_blob_oid": "a6ee1938c31ed45ee0dbfdc3e57db69be5542cf227df6075d3519270164b4b40"
+    },
+    {
+      "path": "records/HCRK-ER-000014/record.json",
+      "mode": "100644",
+      "git_blob_oid": "72f82460be4dd8b5f51260d049e1d102fad6ebaf2e76f62c20ed2a00491e9578"
+    },
+    {
+      "path": "records/HCRK-ER-000014/record.md",
+      "mode": "100644",
+      "git_blob_oid": "91be96c200736082aba344e772f29e499fd6ed1bb220c923f604f425ef83b0e2"
+    },
+    {
+      "path": "records/HCRK-ER-000015/record.json",
+      "mode": "100644",
+      "git_blob_oid": "0fdffb0f5d26d5aa8537dfba11827699292012a1d7ed1239e66c7060510a883b"
+    },
+    {
+      "path": "records/HCRK-ER-000015/record.md",
+      "mode": "100644",
+      "git_blob_oid": "48d3fb408c547ec0d1da25f15205c8d668f13e0710a80a922983c0c92d06bfac"
+    },
+    {
+      "path": "records/HCRK-ER-000016/record.json",
+      "mode": "100644",
+      "git_blob_oid": "b623c792d70bf8729f4c504cda2ddb9f6709dba66225a994d5cf4b99ea4d7a6b"
+    },
+    {
+      "path": "records/HCRK-ER-000016/record.md",
+      "mode": "100644",
+      "git_blob_oid": "ef0056486b39b14f32a76774fcc9a4c0a72df043619d5bb34e67544f720826cb"
+    },
+    {
+      "path": "records/HCRK-ER-000017/record.json",
+      "mode": "100644",
+      "git_blob_oid": "d5dec154fbd059d1a99c7295e50956996696a313f8bf2136115b8650a3bcc4e5"
+    },
+    {
+      "path": "records/HCRK-ER-000017/record.md",
+      "mode": "100644",
+      "git_blob_oid": "b549406e9652f758c8797935ad01b3651e7e082a85864661816cfbbec1d19a24"
+    },
+    {
+      "path": "records/HCRK-ER-000018/record.json",
+      "mode": "100644",
+      "git_blob_oid": "3eaa0b5e5aa68b0a236cefca025213b6551e6f00fa836340cd12194aedc40a11"
+    },
+    {
+      "path": "records/HCRK-ER-000018/record.md",
+      "mode": "100644",
+      "git_blob_oid": "ce652bf4fa518d7d413a6194445aa381cbdb92d9ceb0c4a31a6cc5268b01ed05"
+    },
+    {
+      "path": "records/HCRK-ER-000019/record.json",
+      "mode": "100644",
+      "git_blob_oid": "cc06f68a648c0df9d2b425204675e28ee6891007f5e43274e61b6f36124b57fe"
+    },
+    {
+      "path": "records/HCRK-ER-000019/record.md",
+      "mode": "100644",
+      "git_blob_oid": "56d1a7d580947576d07fb7fdf19c74c2f6de7c8c3fac74e0566c384520d15bd0"
+    },
+    {
+      "path": "records/HCRK-ER-000020/record.json",
+      "mode": "100644",
+      "git_blob_oid": "f9b421be831939cedccd7bdc622296548f4045df1a98b5c7ff99fefaefe680ef"
+    },
+    {
+      "path": "records/HCRK-ER-000020/record.md",
+      "mode": "100644",
+      "git_blob_oid": "ac10eca3c4c9ff8e61be3ad4089deb88df3b9dc895b2c87e0979fb0cfb8cca84"
+    },
+    {
+      "path": "records/HCRK-ER-000021/record.json",
+      "mode": "100644",
+      "git_blob_oid": "0aff051a3c832086e7b91f330052ffe7f248a242913bb1a888236a5d417c7dc4"
+    },
+    {
+      "path": "records/HCRK-ER-000021/record.md",
+      "mode": "100644",
+      "git_blob_oid": "cbeb1b94268ee51f788dff3f4d9d8391fd802593cb0e46f4251ceb313baff7f9"
+    },
+    {
+      "path": "records/HCRK-ER-000022/record.json",
+      "mode": "100644",
+      "git_blob_oid": "8a5365234c2c452372de384574623265d5a778c13042a27d17302719b014e1a9"
+    },
+    {
+      "path": "records/HCRK-ER-000022/record.md",
+      "mode": "100644",
+      "git_blob_oid": "3312ef21e94d8218fa3f508a6b261f164b4fc50261f10802b6adf8963c99d90a"
+    },
+    {
+      "path": "records/HCRK-ER-000023/record.json",
+      "mode": "100644",
+      "git_blob_oid": "c4883f6884961e1be28430cc3eb51ffda39d4275c7e40d9b9935c68ce0e0ae1f"
+    },
+    {
+      "path": "records/HCRK-ER-000023/record.md",
+      "mode": "100644",
+      "git_blob_oid": "8874658a6a758881ba49f67ed7b6d37993135062e9d40b52fc85d8ebaa56cb91"
+    },
+    {
+      "path": "records/HCRK-ER-000024/record.json",
+      "mode": "100644",
+      "git_blob_oid": "0c32d7b6961df583f6db62d6d2884b1f4cbe49e41ece4c99dd565b2e70586fb2"
+    },
+    {
+      "path": "records/HCRK-ER-000024/record.md",
+      "mode": "100644",
+      "git_blob_oid": "1cd9e565faaf25696718ecc3d8fa30f2f37bf3e462385040e334db6d0a5cea49"
+    },
+    {
+      "path": "records/HCRK-ER-000025/record.json",
+      "mode": "100644",
+      "git_blob_oid": "dcf046a4e039cd2663ff5d71f81e2a44fd89781643be99298572cc79bb403cb6"
+    },
+    {
+      "path": "records/HCRK-ER-000025/record.md",
+      "mode": "100644",
+      "git_blob_oid": "573666d12b2a10221b6d8df7077545afc944c33fea63ded069b2ec2eae56b82b"
+    },
+    {
+      "path": "records/HCRK-ER-000026/record.json",
+      "mode": "100644",
+      "git_blob_oid": "8f25280256a54327900ec4061ef556f117bec3fb107202e42aaa322f93f5b7da"
+    },
+    {
+      "path": "records/HCRK-ER-000026/record.md",
+      "mode": "100644",
+      "git_blob_oid": "e06a487d20569fbf350c3e0bb83ecc0cc7d3c0f880faa00c7f1714f5e242a367"
+    },
+    {
+      "path": "records/HCRK-ER-000027/record.json",
+      "mode": "100644",
+      "git_blob_oid": "819f1af1fac1933dc5489ae885f6917ee111b0029aaa60100b96b809a57e12f1"
+    },
+    {
+      "path": "records/HCRK-ER-000027/record.md",
+      "mode": "100644",
+      "git_blob_oid": "79a7063a267230cf5d4fc24cb8f48d8898eff2cc02acf3ef472372bb9b265adf"
+    },
+    {
+      "path": "records/HCRK-ER-000028/record.json",
+      "mode": "100644",
+      "git_blob_oid": "d67a2c773e1babf0cc76ac914bfa0e48c7b8feccc3a36bf483007e083ab25fd9"
+    },
+    {
+      "path": "records/HCRK-ER-000028/record.md",
+      "mode": "100644",
+      "git_blob_oid": "ba8cec445a082d11a4b266caa90493ded37caac23d53aabb07ee5f11fa7bfac0"
+    },
+    {
+      "path": "records/HCRK-ER-000029/record.json",
+      "mode": "100644",
+      "git_blob_oid": "5f7661808891ce5b256288f065d548c15a670ce6068382c2e616725a3d2c3f0e"
+    },
+    {
+      "path": "records/HCRK-ER-000029/record.md",
+      "mode": "100644",
+      "git_blob_oid": "d54d1421db45c2b496c24912a8c74f8b12176985a08311d34300605ba8426ace"
+    },
+    {
+      "path": "records/HCRK-ER-000030/record.json",
+      "mode": "100644",
+      "git_blob_oid": "6169b72fa09d9f94991e10322fa921ce879eab54f29ac54d6307c7b2697030a1"
+    },
+    {
+      "path": "records/HCRK-ER-000030/record.md",
+      "mode": "100644",
+      "git_blob_oid": "f6abe88ef7dd764526404c09e97bc5325cd60fd332f472acfec3dff13ec6fe97"
+    },
+    {
+      "path": "records/HCRK-ER-000031/record.json",
+      "mode": "100644",
+      "git_blob_oid": "aaac6c985c509fd4936892543f064eb9c34777b6bb3cd49474954afe33f152ae"
+    },
+    {
+      "path": "records/HCRK-ER-000031/record.md",
+      "mode": "100644",
+      "git_blob_oid": "1b9e1960a260ab66132ca3289e168ecc3e8b040dbbd1c69ceba57f81de2d85f9"
+    },
+    {
+      "path": "records/HCRK-ER-000032/record.json",
+      "mode": "100644",
+      "git_blob_oid": "2353737d079206636276f1f9a0b9450c35b94f077e02463ddf9286657e7bd71f"
+    },
+    {
+      "path": "records/HCRK-ER-000032/record.md",
+      "mode": "100644",
+      "git_blob_oid": "f7d3f48c08261978a7f9715b30bd6b50ab1414101339422885e95e80d4d946bb"
+    },
+    {
+      "path": "records/INCIDENT-INDEX.md",
+      "mode": "100644",
+      "git_blob_oid": "c234e0606f062bf1c3b84bfbffe0c14e318acecfcdb02e0aea0997c984c20f87"
+    },
+    {
+      "path": "records/registry.json",
+      "mode": "100644",
+      "git_blob_oid": "b35bcfd26d664f43f33e207e75feda6ee2f2056b343705c30c285ef3a394e6e6"
+    }
+  ]
+}
