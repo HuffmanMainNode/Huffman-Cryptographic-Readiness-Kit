@@ -6,12 +6,17 @@ on:
     paths:
       - "records/**"
       - "scripts/validate_records.py"
+      - "scripts/verify_record_manifest.py"
+      - "tests/test_record_manifest.py"
+      - "tests/test_validate_records.py"
+      - "tests/test_record_manifest.py"
       - "docs/ENGINEERING-RECORD-CONTINUITY.md"
       - ".github/workflows/record-integrity.yml"
   pull_request:
     paths:
       - "records/**"
       - "scripts/validate_records.py"
+      - "tests/test_validate_records.py"
       - "docs/ENGINEERING-RECORD-CONTINUITY.md"
       - ".github/workflows/record-integrity.yml"
   schedule:
@@ -43,6 +48,12 @@ jobs:
           git checkout --detach FETCH_HEAD
           git remote set-url origin "https://github.com/${GH_REPOSITORY}.git"
           git status --short --branch
+      - name: Verify ERCS baseline manifest against Git tree
+        run: python scripts/verify_record_manifest.py
+      - name: Run engineering record validator tests
+        run: python -m unittest discover -s tests -p "test_validate_records.py" -v
+      - name: Run ERCS manifest verifier tests
+        run: python -m unittest discover -s tests -p "test_record_manifest.py" -v
       - name: Validate engineering records and live GitHub Issues
         env:
           GITHUB_TOKEN: ${{ github.token }}

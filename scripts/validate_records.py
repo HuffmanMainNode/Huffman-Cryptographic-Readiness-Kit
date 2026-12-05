@@ -65,6 +65,7 @@ def main() -> int:
         entries = []
     declared_ids = {entry.get("id") for entry in entries if isinstance(entry, dict)}
     seen = set()
+    seen_issue_numbers = set()
     maximum = 0
     today = date.today()
     live_checks = []
@@ -88,10 +89,18 @@ def main() -> int:
         if entry.get("folder") != folder:
             errors.append(f"{rid}: folder must be {folder}")
         directory = ROOT / folder
+        if directory.is_symlink():
+            errors.append(f"{rid}: record directory must not be a symlink")
+            continue
         jp, mp = directory / "record.json", directory / "record.md"
         if not jp.is_file() or not mp.is_file():
             errors.append(f"{rid}: record.json and record.md must both exist")
             continue
+        try:
+            if not mp.read_text(encoding="utf-8").strip():
+                errors.append(f"{rid}: record.md must not be empty")
+        except (OSError, UnicodeError) as exc:
+            errors.append(f"{rid}: cannot read record.md: {exc}")
         try:
             record = json.loads(jp.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
@@ -103,6 +112,8 @@ def main() -> int:
         missing = sorted(REQUIRED - set(record))
         if missing:
             errors.append(f"{rid}: missing fields: {', '.join(missing)}")
+        if record.get("record_schema_version") != "1.0":
+            errors.append(f"{rid}: unsupported or missing record_schema_version")
         if record.get("id") != rid:
             errors.append(f"{rid}: registry and record IDs differ")
         for field in ("title", "status", "resolution", "issue_number", "issue_url"):
@@ -122,9 +133,13 @@ def main() -> int:
         url, number = record.get("issue_url"), record.get("issue_number")
         if not isinstance(url, str) or not re.fullmatch(r"https://github[.]com/[^/]+/[^/]+/issues/[0-9]+", url):
             errors.append(f"{rid}: issue_url must be a canonical GitHub Issue URL")
-        if not isinstance(number, int) or number < 1:
+        if not isinstance(number, int) or isinstance(number, bool) or number < 1:
             errors.append(f"{rid}: issue_number must be a positive integer")
-        elif isinstance(url, str):
+        else:
+            if number in seen_issue_numbers:
+                errors.append(f"{rid}: duplicate canonical GitHub Issue number #{number}")
+            seen_issue_numbers.add(number)
+        if isinstance(number, int) and not isinstance(number, bool) and number > 0 and isinstance(url, str):
             if not url.endswith(f"/{number}"):
                 errors.append(f"{rid}: issue number does not match issue URL")
             if repository and url != f"https://github.com/{repository}/issues/{number}":
@@ -137,13 +152,36 @@ def main() -> int:
             for related_id in related:
                 if related_id not in declared_ids:
                     errors.append(f"{rid}: related record {related_id!r} is not in the registry")
-        if not isinstance(record.get("evidence"), list) or not record.get("evidence"):
+        evidence = record.get("evidence")
+        if not isinstance(evidence, list) or not evidence:
             errors.append(f"{rid}: evidence must be a non-empty array")
+        elif any(not isinstance(item, dict) or not item.get("kind") or not item.get("url") for item in evidence):
+            errors.append(f"{rid}: every evidence item needs kind and url")
         history = record.get("history")
         if not isinstance(history, list) or not history:
             errors.append(f"{rid}: history must contain an event")
-        elif any(not isinstance(event, dict) or not event.get("date") or not event.get("event") for event in history):
-            errors.append(f"{rid}: every history event needs date and event")
+        else:
+            previous_history_date = None
+            for index, event in enumerate(history):
+                if not isinstance(event, dict) or not isinstance(event.get("date"), str) or not isinstance(event.get("event"), str) or not event.get("event").strip():
+                    errors.append(f"{rid}: history event {index + 1} needs an ISO date and non-empty event")
+                    continue
+                try:
+                    event_date = date.fromisoformat(event["date"])
+                except ValueError:
+                    errors.append(f"{rid}: history event {index + 1} has invalid ISO date")
+                    continue
+                if previous_history_date and event_date < previous_history_date:
+                    errors.append(f"{rid}: history dates must be chronological")
+                previous_history_date = event_date
+            if history and isinstance(history[-1], dict):
+                try:
+                    last_event_date = date.fromisoformat(history[-1].get("date", ""))
+                    reviewed_date = date.fromisoformat(record.get("last_reviewed_at", ""))
+                    if last_event_date > reviewed_date:
+                        errors.append(f"{rid}: history contains an event later than last_reviewed_at")
+                except (TypeError, ValueError):
+                    pass
     for child in (ROOT / "records").iterdir():
         if child.is_dir() and ID_RE.fullmatch(child.name) and child.name not in seen:
             errors.append(f"Unindexed record folder: {child.name}")
