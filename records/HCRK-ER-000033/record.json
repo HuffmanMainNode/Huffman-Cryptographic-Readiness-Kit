@@ -1,0 +1,73 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000033",
+  "title": "ERCS baseline manifest omitted supporting record-library files",
+  "category": "integrity-manifest-defect",
+  "severity": "low",
+  "status": "mitigating",
+  "resolution": "unresolved",
+  "opened_at": "2026-12-05",
+  "last_reviewed_at": "2026-12-05",
+  "next_review_due": "2026-12-12",
+  "issue_number": 36,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36",
+  "project_impact": "The initial integrity manifest did not cover all tracked files under records/. The new integrity workflow correctly failed closed before subsequent tests and live Issue reconciliation could run.",
+  "affected_components": [
+    "records/integrity-manifest.json",
+    "scripts/verify_record_manifest.py",
+    "Engineering Record Integrity workflow"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Ubuntu",
+    "SHA-256 Git object format"
+  ],
+  "observed_behavior": "Workflow run 47461202739 failed because the initial manifest covered 66 files but omitted 35 tracked supporting files: records/README.md, records/_TEMPLATE/record.json, records/_TEMPLATE/record.md, and evidence/README.md in each of the 32 existing record folders.",
+  "expected_behavior": "The manifest must cover every intended tracked file under records/, including templates and guidance, while excluding only records/integrity-manifest.json itself.",
+  "root_cause": "The first manifest-generation filter selected the registry, incident index, and per-record record.json/record.md files, but did not enumerate all tracked files under the records tree.",
+  "mitigation": "Rebuild the manifest from the complete recursive Git tree, add the new record and its supporting files, and retain tests for changed, missing, duplicate, and unmanifested files.",
+  "mitigation_status": "in-progress",
+  "verification": "Pending passing manifest verification, manifest tests, validator tests, and live GitHub Issue reconciliation on the corrected branch.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461202739",
+      "note": "The initial ERCS baseline manifest omitted 35 tracked supporting files."
+    },
+    {
+      "kind": "failed-workflow-job",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461202739/job/145486905805",
+      "note": "Manifest verifier correctly rejected the incomplete baseline inventory."
+    },
+    {
+      "kind": "canonical-issue",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36",
+      "note": "Canonical communication and remediation tracking."
+    }
+  ],
+  "related_record_ids": [],
+  "related_workflow_runs": [
+    47461202739
+  ],
+  "related_commits": [
+    "e684264047d9c87af3a46beeecb026e1fcc71125722c07fde814d9dd0fa03a11",
+    "1bf4f0e95aed081674ba540a0bac168f5c6d05b599ea4f4444db13653dc71d31"
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "event": "record-created",
+      "details": "Captured the first manifest verification failure and its exact missing-file set."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "root-cause-identified",
+      "details": "Initial manifest generation filtered for selected record files rather than all tracked files under records/."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "mitigation-underway",
+      "details": "Expanding the manifest to the complete Git tree and adding regression coverage. Verification remains pending."
+    }
+  ]
+}
