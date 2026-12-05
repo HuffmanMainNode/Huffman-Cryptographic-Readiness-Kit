@@ -66,7 +66,7 @@ class RecordManifestTests(unittest.TestCase):
     def test_matching_git_tree_passes(self):
         result, output = self.run_verifier()
         self.assertEqual(result, 0, output)
-        self.assertIn("66", output) if "66" in output else self.assertIn("1 files match", output)
+        self.assertIn("1 files match", output)
 
     def test_changed_blob_is_rejected(self):
         result, output = self.run_verifier([("c" * 64, "records/registry.json")])
