@@ -4,8 +4,8 @@
   "title": "ERCS baseline manifest omitted supporting record-library files",
   "category": "integrity-manifest-defect",
   "severity": "low",
-  "status": "mitigating",
-  "resolution": "unresolved",
+  "status": "monitoring",
+  "resolution": "fixed",
   "opened_at": "2026-12-05",
   "last_reviewed_at": "2026-12-05",
   "next_review_due": "2026-12-12",
@@ -26,8 +26,8 @@
   "expected_behavior": "The manifest must cover every intended tracked file under records/, including templates and guidance, while excluding only records/integrity-manifest.json itself.",
   "root_cause": "The first manifest-generation filter selected the registry, incident index, and per-record record.json/record.md files, but did not enumerate all tracked files under the records tree.",
   "mitigation": "Rebuild the manifest from the complete recursive Git tree, add the new record and its supporting files, and retain tests for changed, missing, duplicate, and unmanifested files.",
-  "mitigation_status": "in-progress",
-  "verification": "Pending passing manifest verification, manifest tests, validator tests, and live GitHub Issue reconciliation on the corrected branch.",
+  "mitigation_status": "verified",
+  "verification": "ERCS integrity workflow run 47461504674 passed: 113 files matched SHA-256 Git blob IDs; 9 validator tests and 5 manifest tests passed; 36 records and 36 live GitHub Issues reconciled. Full CI run 47461504699 passed on Python 3.11, 3.12, and 3.13, including offline bundle build and verification.",
   "evidence": [
     {
       "kind": "failed-workflow-run",
@@ -43,9 +43,18 @@
       "kind": "canonical-issue",
       "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36",
       "note": "Canonical communication and remediation tracking."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504674",
+      "note": "Corrected 113-file manifest, adversarial tests, and live reconciliation passed."
     }
   ],
-  "related_record_ids": [],
+  "related_record_ids": [
+    "HCRK-ER-000034",
+    "HCRK-ER-000035",
+    "HCRK-ER-000036"
+  ],
   "related_workflow_runs": [
     47461202739
   ],
@@ -68,6 +77,11 @@
       "date": "2026-12-05",
       "event": "mitigation-underway",
       "details": "Expanding the manifest to the complete Git tree and adding regression coverage. Verification remains pending."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "mitigation-verified",
+      "details": "Corrected manifest and full ERCS workflow passed run 47461504674; 113 Git-tree files, 14 adversarial tests, 36 records, and 36 live Issues verified. Full CI matrix run 47461504699 also passed."
     }
   ]
 }

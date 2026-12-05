@@ -2,7 +2,7 @@
 
 Permanent record ID: HCRK-ER-000036  
 Canonical issue: [Issue #39](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/39)  
-Current status: Mitigating  
+Current status: Monitoring  
 Last reviewed: 2026-12-05
 
 ## Executive summary
@@ -21,9 +21,16 @@ This is a distinct failed workflow occurrence caused by the incomplete ERCS base
 Regenerate the manifest from the complete tracked Git tree after all new records and registry updates are included.
 
 ## Verification
-Pending a successful manifest check and full live Issue reconciliation.
+- Passed in workflow run [47461504674](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504674).
+- The complete 113-file Git-tree manifest passed.
+- All 9 validator tests and 5 manifest tests passed.
+- Live reconciliation passed for 36 records and 36 GitHub Issues.
+- Full CI matrix [47461504699](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504699) passed on Python 3.11, 3.12, and 3.13.
 
 ## Dated history
 - 2026-12-05: Record created from failed workflow run 47461307975.
 - 2026-12-05: Linked to root-cause record HCRK-ER-000033.
 - 2026-12-05: Mitigation underway; no passing verification claimed.
+
+## Monitoring
+The mitigation is verified. Keep this record in monitoring until the ERCS baseline is merged and a scheduled default-branch reconciliation is observed.

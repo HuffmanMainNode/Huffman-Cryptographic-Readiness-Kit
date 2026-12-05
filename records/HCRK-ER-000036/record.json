@@ -4,8 +4,8 @@
   "title": "ERCS manifest check failed on registry update before manifest refresh",
   "category": "integrity-manifest-defect",
   "severity": "low",
-  "status": "mitigating",
-  "resolution": "unresolved",
+  "status": "monitoring",
+  "resolution": "fixed",
   "opened_at": "2026-12-05",
   "last_reviewed_at": "2026-12-05",
   "next_review_due": "2026-12-12",
@@ -26,8 +26,8 @@
   "expected_behavior": "The manifest must enumerate all tracked files under records/, including record files, evidence guidance, templates, the registry, and incident index.",
   "root_cause": "The baseline manifest had not yet been regenerated from the complete Git tree. This distinct run occurred while the same corrective change was still being staged.",
   "mitigation": "Regenerate the manifest from the complete Git tree after all new failure records and registry updates are included; retain regression tests for missing and unmanifested files.",
-  "mitigation_status": "in-progress",
-  "verification": "Pending a successful manifest verification and full integrity workflow on the corrected branch.",
+  "mitigation_status": "verified",
+  "verification": "ERCS integrity workflow run 47461504674 passed: 113 files matched SHA-256 Git blob IDs; 9 validator tests and 5 manifest tests passed; 36 records and 36 live GitHub Issues reconciled. Full CI run 47461504699 passed on Python 3.11, 3.12, and 3.13, including offline bundle build and verification.",
   "evidence": [
     {
       "kind": "failed-workflow-run",
@@ -48,6 +48,11 @@
       "kind": "canonical-issue",
       "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/39",
       "note": "Canonical communication for this occurrence."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504674",
+      "note": "Corrected 113-file manifest, adversarial tests, and live reconciliation passed."
     }
   ],
   "related_record_ids": [
@@ -72,6 +77,11 @@
       "date": "2026-12-05",
       "event": "mitigation-underway",
       "details": "Manifest inventory expansion was still in progress. Verification remains pending."
+    },
+    {
+      "date": "2026-12-05",
+      "event": "mitigation-verified",
+      "details": "Corrected manifest and full ERCS workflow passed run 47461504674; 113 Git-tree files, 14 adversarial tests, 36 records, and 36 live Issues verified. Full CI matrix run 47461504699 also passed."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Permanent record ID: HCRK-ER-000033  
 Canonical issue: [Issue #36](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36)  
-Current status: Mitigating  
+Current status: Monitoring  
 Last reviewed: 2026-12-05
 
 ## Executive summary
@@ -32,7 +32,7 @@ Manifest generation selected only registry, incident index, and record.json/reco
 ## Verification and recurrence prevention
 - Regression test: manifest verifier rejects files not covered by the manifest.
 - Verification environment: GitHub Actions, SHA-256 Git checkout.
-- Verification result: Pending.
+- Verification result: Passed in workflow run [47461504674](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504674). The complete 113-file Git-tree manifest, 9 validator tests, 5 manifest tests, and 36 live Issue checks passed.
 - Residual risk: the in-repository manifest is not an independent trust anchor.
 
 ## Evidence index
@@ -45,5 +45,5 @@ Manifest generation selected only registry, incident index, and record.json/reco
 - 2026-12-05: Root cause identified as an incomplete Git-tree selection filter.
 - 2026-12-05: Corrective inventory and regression tests underway.
 
-## Closure review
-Not closed. Awaiting successful verification of the corrected manifest and full integrity workflow.
+## Monitoring review
+Mitigation verified in workflow run [47461504674](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504674). Full CI matrix [47461504699](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504699) passed on Python 3.11, 3.12, and 3.13. Keep monitoring until the governance baseline is merged and a scheduled default-branch reconciliation is observed.
