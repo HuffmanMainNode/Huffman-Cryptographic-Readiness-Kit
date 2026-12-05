@@ -109,6 +109,14 @@ The next assurance layer should publish signed, versioned record-library snapsho
 
 Branch protection, required reviews, restricted administration, signed tags, and independent backups are complementary controls. Their configuration must be inspected and verified rather than assumed.
 
+## Git-tree baseline manifest
+
+`records/integrity-manifest.json` records the SHA-256 Git blob object IDs for the 66 baseline files in the current 32-record library, including the registry and incident index. `scripts/verify_record_manifest.py` compares that manifest with the checked-out Git tree and rejects changed, missing, or newly added record-library files that are not represented in the manifest. The integrity workflow runs this check before the live Issue reconciliation.
+
+When an authorized record change is made, regenerate and review the manifest in the same change set. The manifest's `source_commit` identifies the baseline from which the file inventory was captured. The manifest itself is deliberately excluded from its own inventory.
+
+This is a **drift-detection baseline**, not a cryptographic signature or independent immutable anchor. An actor able to rewrite both the records and manifest can rewrite the claimed baseline. Preserve a signed digest or snapshot outside this repository before describing the archive as independently tamper-evident.
+
 ## Definition of operational
 
 ERCS is operational only after the taxonomy and templates are merged, integrity validation passes, all historical failed runs have individual IDs and Issues, the project status snapshot is published, and at least one scheduled reconciliation has been observed.
