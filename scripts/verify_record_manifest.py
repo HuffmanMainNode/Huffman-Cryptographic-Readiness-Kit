@@ -76,10 +76,10 @@ def main() -> int:
 
     actual = {}
     try:
-        for item in raw_tree.split(b"\\0"):
+        for item in raw_tree.split(b"\0"):
             if not item:
                 continue
-            metadata, raw_path = item.split(b"\\t", 1)
+            metadata, raw_path = item.split(b"\t", 1)
             mode, kind, oid = metadata.decode("ascii").split(" ")
             path = raw_path.decode("utf-8")
             if kind == "blob" and path != MANIFEST_PATH:
