@@ -13,6 +13,7 @@ on:
     paths:
       - "records/**"
       - "scripts/validate_records.py"
+      - "tests/test_validate_records.py"
       - "docs/ENGINEERING-RECORD-CONTINUITY.md"
       - ".github/workflows/record-integrity.yml"
   schedule:
