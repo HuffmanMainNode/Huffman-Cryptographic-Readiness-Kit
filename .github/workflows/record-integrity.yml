@@ -9,6 +9,7 @@ on:
       - "scripts/verify_record_manifest.py"
       - "tests/test_record_manifest.py"
       - "tests/test_validate_records.py"
+      - "tests/test_record_manifest.py"
       - "docs/ENGINEERING-RECORD-CONTINUITY.md"
       - ".github/workflows/record-integrity.yml"
   pull_request:
@@ -51,6 +52,8 @@ jobs:
         run: python scripts/verify_record_manifest.py
       - name: Run engineering record validator tests
         run: python -m unittest discover -s tests -p "test_validate_records.py" -v
+      - name: Run ERCS manifest verifier tests
+        run: python -m unittest discover -s tests -p "test_record_manifest.py" -v
       - name: Validate engineering records and live GitHub Issues
         env:
           GITHUB_TOKEN: ${{ github.token }}
