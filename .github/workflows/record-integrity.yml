@@ -1,0 +1,50 @@
+name: Engineering Record Integrity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "records/**"
+      - "scripts/validate_records.py"
+      - "docs/ENGINEERING-RECORD-CONTINUITY.md"
+      - ".github/workflows/record-integrity.yml"
+  pull_request:
+    paths:
+      - "records/**"
+      - "scripts/validate_records.py"
+      - "docs/ENGINEERING-RECORD-CONTINUITY.md"
+      - ".github/workflows/record-integrity.yml"
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: record-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # HCRK uses SHA-256 Git objects; initialize a matching local repository.
+      - name: Initialize SHA-256 Git checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_REF: ${{ github.ref }}
+        run: |
+          git init --object-format=sha256 --initial-branch=main
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GH_REF}"
+          git checkout --detach FETCH_HEAD
+          git remote set-url origin "https://github.com/${GH_REPOSITORY}.git"
+          git status --short --branch
+      - name: Validate engineering records and live GitHub Issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/validate_records.py --check-staleness --check-github-issues

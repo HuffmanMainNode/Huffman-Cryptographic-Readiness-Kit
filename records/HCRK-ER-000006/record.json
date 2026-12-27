@@ -1,0 +1,59 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000006",
+  "title": "CLI and scanner regression tests",
+  "category": "test-regression",
+  "severity": "medium",
+  "status": "closed",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2027-01-03",
+  "issue_number": 8,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/8",
+  "project_impact": "The recorded CI workflow failed in the affected checkout, package installation, test, or collection stage. Later successful CI verifies the corrective state but does not erase this occurrence.",
+  "affected_components": [
+    "HCRK CI tests",
+    "affected implementation or test fixture"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Python 3.11 / 3.12 / 3.13 matrix where applicable"
+  ],
+  "observed_behavior": "Workflow run 47383448610 concluded failure. The version test expected main(['--version']) to return normally although argparse raises SystemExit(0); the private-key-extension test also exposed a scanner exclusion-counting defect.",
+  "expected_behavior": "The workflow should check out the SHA-256 repository, install the package, collect tests, and pass the supported Python matrix.",
+  "root_cause": "The version test expected main(['--version']) to return normally although argparse raises SystemExit(0); the private-key-extension test also exposed a scanner exclusion-counting defect.",
+  "mitigation": "Correct the argparse exit-contract test and count excluded key-like files accurately.",
+  "mitigation_status": "verified",
+  "verification": "Later successful workflow run 47383947179 completed after the mitigation. See https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47383947179.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47383448610",
+      "note": "Original failed or cancelled workflow occurrence. This run remains permanently recorded as unsuccessful."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47383947179",
+      "note": "Later successful workflow checkpoint supporting the resolution."
+    }
+  ],
+  "related_record_ids": [],
+  "related_workflow_runs": [
+    47383448610,
+    47383947179
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Historical workflow occurrence 47383448610 reconciled into its own permanent engineering record and GitHub Issue."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Later successful workflow run 47383947179 supports the recorded resolution."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000010",
+  "title": "GitHub dependency graph snapshot service error",
+  "category": "external-service",
+  "severity": "low",
+  "status": "closed",
+  "resolution": "external",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2027-01-03",
+  "issue_number": 12,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/12",
+  "project_impact": "GitHub's dependency graph updater failed to submit a dependency snapshot. HCRK source tests were not the cause.",
+  "affected_components": [
+    "GitHub-managed Dependabot dependency graph updater"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Python 3.11 / 3.12 / 3.13 matrix where applicable"
+  ],
+  "observed_behavior": "Workflow run 47384587787 concluded failure. GitHub-managed Dependabot failed while submitting the pip dependency snapshot; the updater reported a dependency snapshot service error, not an HCRK test failure.",
+  "expected_behavior": "GitHub-managed dependency graph update should submit the pip dependency snapshot successfully, or report a transient external service failure without being mistaken for an HCRK source defect.",
+  "root_cause": "GitHub-managed Dependabot failed while submitting the pip dependency snapshot; the updater reported a dependency snapshot service error, not an HCRK test failure.",
+  "mitigation": "No HCRK source change was required. Retain dependency graph updates and verify recovery through later successful updater runs.",
+  "mitigation_status": "external-recovery-verified",
+  "verification": "Later successful workflow run 47395791316 completed after the mitigation. See https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47395791316.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47384587787",
+      "note": "Original failed or cancelled workflow occurrence. This run remains permanently recorded as unsuccessful."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47395791316",
+      "note": "Later successful workflow checkpoint supporting the resolution."
+    }
+  ],
+  "related_record_ids": [
+    "HCRK-ER-000014"
+  ],
+  "related_workflow_runs": [
+    47384587787,
+    47395791316
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Historical workflow occurrence 47384587787 reconciled into its own permanent engineering record and GitHub Issue."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "external-recovery-verified",
+      "details": "Later successful workflow run 47395791316 supports the recorded resolution."
+    }
+  ]
+}

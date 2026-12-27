@@ -1,0 +1,59 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000025",
+  "title": "Agent signing CLI overwrote signed output",
+  "category": "test-regression",
+  "severity": "high",
+  "status": "closed",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2027-01-03",
+  "issue_number": 27,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/27",
+  "project_impact": "The recorded CI workflow failed in the affected checkout, package installation, test, or collection stage. Later successful CI verifies the corrective state but does not erase this occurrence.",
+  "affected_components": [
+    "HCRK CI tests",
+    "affected implementation or test fixture"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Python 3.11 / 3.12 / 3.13 matrix where applicable"
+  ],
+  "observed_behavior": "Workflow run 47393481174 concluded failure. The signing CLI printed its success summary by rewriting the signed JSON output file, causing the CLI test to find no signature field.",
+  "expected_behavior": "The workflow should check out the SHA-256 repository, install the package, collect tests, and pass the supported Python matrix.",
+  "root_cause": "The signing CLI printed its success summary by rewriting the signed JSON output file, causing the CLI test to find no signature field.",
+  "mitigation": "Print the signing summary to stdout without rewriting the signed artifact; verify the Ed25519 signature in the CLI test.",
+  "mitigation_status": "verified",
+  "verification": "Later successful workflow run 47393589608 completed after the mitigation. See https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47393589608.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47393481174",
+      "note": "Original failed or cancelled workflow occurrence. This run remains permanently recorded as unsuccessful."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47393589608",
+      "note": "Later successful workflow checkpoint supporting the resolution."
+    }
+  ],
+  "related_record_ids": [],
+  "related_workflow_runs": [
+    47393481174,
+    47393589608
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Historical workflow occurrence 47393481174 reconciled into its own permanent engineering record and GitHub Issue."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Later successful workflow run 47393589608 supports the recorded resolution."
+    }
+  ]
+}

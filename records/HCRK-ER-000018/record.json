@@ -1,0 +1,61 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000018",
+  "title": "PEP 639 license metadata rejected",
+  "category": "package-build",
+  "severity": "medium",
+  "status": "closed",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2027-01-03",
+  "issue_number": 20,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/20",
+  "project_impact": "The recorded CI workflow failed in the affected checkout, package installation, test, or collection stage. Later successful CI verifies the corrective state but does not erase this occurrence.",
+  "affected_components": [
+    "pyproject.toml",
+    "Python package installation"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Python 3.11 / 3.12 / 3.13 matrix where applicable"
+  ],
+  "observed_behavior": "Workflow run 47385383941 concluded failure. The legacy Apache license Trove classifier remained alongside SPDX license metadata; current setuptools rejected the superseded classifier during editable installation.",
+  "expected_behavior": "The workflow should check out the SHA-256 repository, install the package, collect tests, and pass the supported Python matrix.",
+  "root_cause": "The legacy Apache license Trove classifier remained alongside SPDX license metadata; current setuptools rejected the superseded classifier during editable installation.",
+  "mitigation": "Remove the superseded license classifier and retain license = Apache-2.0.",
+  "mitigation_status": "verified",
+  "verification": "Later successful workflow run 47385485176 completed after the mitigation. See https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47385485176.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47385383941",
+      "note": "Original failed or cancelled workflow occurrence. This run remains permanently recorded as unsuccessful."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47385485176",
+      "note": "Later successful workflow checkpoint supporting the resolution."
+    }
+  ],
+  "related_record_ids": [
+    "HCRK-ER-000008"
+  ],
+  "related_workflow_runs": [
+    47385383941,
+    47385485176
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Historical workflow occurrence 47385383941 reconciled into its own permanent engineering record and GitHub Issue."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Later successful workflow run 47385485176 supports the recorded resolution."
+    }
+  ]
+}

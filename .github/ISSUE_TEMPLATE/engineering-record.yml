@@ -1,0 +1,77 @@
+name: Engineering Record
+description: Record a failure, concern, anomaly, regression, near miss, or unresolved engineering risk.
+title: "[HCRK-ER-XXXXXX] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every material concern belongs in the Engineering Record and Continuity System.
+        Do not invent an ID. A maintainer allocates the next ID from records/registry.json.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Record category
+      options:
+        - Failure occurrence
+        - Confirmed defect
+        - CI or build anomaly
+        - Security concern
+        - Near miss
+        - Regression
+        - External service failure
+        - Operational concern
+        - Unimplemented control or capability
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Initial severity
+      options:
+        - Unassessed
+        - Critical
+        - High
+        - Medium
+        - Low
+        - Informational
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed facts
+      description: Include timestamps, exact errors, workflow/run IDs, and environment. Separate facts from assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior or control
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Project impact
+      description: Identify affected capability, release, user, or milestone. Use unknown if unassessed.
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Mitigation or containment
+      description: State attempts and whether each is verified. A commit alone is not proof.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and related references
+      description: Link Actions runs, commits, logs, tests, and related record IDs. Never include secrets.
+  - type: textarea
+    id: recurrence
+    attributes:
+      label: Recurrence prevention
+      description: What test, control, alert, or process would prevent or detect recurrence?

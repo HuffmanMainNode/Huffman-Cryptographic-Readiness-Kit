@@ -1,0 +1,61 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000027",
+  "title": "Agent approval test omitted required audit ledger",
+  "category": "test-regression",
+  "severity": "medium",
+  "status": "closed",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2027-01-03",
+  "issue_number": 29,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/29",
+  "project_impact": "The recorded CI workflow failed in the affected checkout, package installation, test, or collection stage. Later successful CI verifies the corrective state but does not erase this occurrence.",
+  "affected_components": [
+    "HCRK CI tests",
+    "affected implementation or test fixture"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Python 3.11 / 3.12 / 3.13 matrix where applicable"
+  ],
+  "observed_behavior": "Workflow run 47394471331 concluded failure. A test-edit replacement updated only the first matching authorization call; the valid human-approval test still omitted the required ledger path.",
+  "expected_behavior": "The workflow should check out the SHA-256 repository, install the package, collect tests, and pass the supported Python matrix.",
+  "root_cause": "A test-edit replacement updated only the first matching authorization call; the valid human-approval test still omitted the required ledger path.",
+  "mitigation": "Update all remaining approval test calls and retain a dedicated no-ledger denial test.",
+  "mitigation_status": "verified",
+  "verification": "Later successful workflow run 47394756403 completed after the mitigation. See https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47394756403.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47394471331",
+      "note": "Original failed or cancelled workflow occurrence. This run remains permanently recorded as unsuccessful."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47394756403",
+      "note": "Later successful workflow checkpoint supporting the resolution."
+    }
+  ],
+  "related_record_ids": [
+    "HCRK-ER-000026"
+  ],
+  "related_workflow_runs": [
+    47394471331,
+    47394756403
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Historical workflow occurrence 47394471331 reconciled into its own permanent engineering record and GitHub Issue."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Later successful workflow run 47394756403 supports the recorded resolution."
+    }
+  ]
+}

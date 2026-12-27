@@ -1,0 +1,59 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000022",
+  "title": "CBOM TLS version extraction regression in cancelled matrix run",
+  "category": "test-regression",
+  "severity": "medium",
+  "status": "closed",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2027-01-03",
+  "issue_number": 24,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/24",
+  "project_impact": "The recorded CI workflow failed in the affected checkout, package installation, test, or collection stage. Later successful CI verifies the corrective state but does not erase this occurrence.",
+  "affected_components": [
+    "HCRK CI tests",
+    "affected implementation or test fixture"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Python 3.11 / 3.12 / 3.13 matrix where applicable"
+  ],
+  "observed_behavior": "Workflow run 47389659514 concluded cancelled with failed test-job evidence. The first CBOM exporter over-escaped regular-expression word-boundary and whitespace tokens, so TLS 1.3 extraction failed. The workflow conclusion was cancelled after fail-fast/concurrency, but two jobs contain failed-test evidence.",
+  "expected_behavior": "The workflow should check out the SHA-256 repository, install the package, collect tests, and pass the supported Python matrix.",
+  "root_cause": "The first CBOM exporter over-escaped regular-expression word-boundary and whitespace tokens, so TLS 1.3 extraction failed. The workflow conclusion was cancelled after fail-fast/concurrency, but two jobs contain failed-test evidence.",
+  "mitigation": "Correct the TLS-version extraction regular expression and retain a regression assertion for TLS 1.3 parsing.",
+  "mitigation_status": "verified",
+  "verification": "Later successful workflow run 47389723084 completed after the mitigation. See https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47389723084.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47389659514",
+      "note": "Original failed or cancelled workflow occurrence. This run remains permanently recorded as unsuccessful."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47389723084",
+      "note": "Later successful workflow checkpoint supporting the resolution."
+    }
+  ],
+  "related_record_ids": [],
+  "related_workflow_runs": [
+    47389659514,
+    47389723084
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Historical workflow occurrence 47389659514 reconciled into its own permanent engineering record and GitHub Issue."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Later successful workflow run 47389723084 supports the recorded resolution."
+    }
+  ]
+}

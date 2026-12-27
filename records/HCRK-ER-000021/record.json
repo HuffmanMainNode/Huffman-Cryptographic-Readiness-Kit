@@ -1,0 +1,61 @@
+{
+  "record_schema_version": "1.0",
+  "id": "HCRK-ER-000021",
+  "title": "SHA-256 checkout malformed authentication header",
+  "category": "ci-checkout",
+  "severity": "medium",
+  "status": "closed",
+  "resolution": "fixed",
+  "opened_at": "2026-12-04",
+  "last_reviewed_at": "2026-12-04",
+  "next_review_due": "2027-01-03",
+  "issue_number": 23,
+  "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/23",
+  "project_impact": "The recorded CI workflow failed in the affected checkout, package installation, test, or collection stage. Later successful CI verifies the corrective state but does not erase this occurrence.",
+  "affected_components": [
+    "GitHub Actions checkout",
+    "SHA-256 Git object format"
+  ],
+  "environment": [
+    "GitHub Actions",
+    "Python 3.11 / 3.12 / 3.13 matrix where applicable"
+  ],
+  "observed_behavior": "Workflow run 47386351455 concluded failure. Shell escaping produced a malformed Basic authentication header, causing checkout to fail before tests.",
+  "expected_behavior": "The workflow should check out the SHA-256 repository, install the package, collect tests, and pass the supported Python matrix.",
+  "root_cause": "Shell escaping produced a malformed Basic authentication header, causing checkout to fail before tests.",
+  "mitigation": "Use the verified temporary token-in-remote fetch procedure, then immediately reset origin to the public URL.",
+  "mitigation_status": "verified",
+  "verification": "Later successful workflow run 47386501967 completed after the mitigation. See https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47386501967.",
+  "evidence": [
+    {
+      "kind": "failed-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47386351455",
+      "note": "Original failed or cancelled workflow occurrence. This run remains permanently recorded as unsuccessful."
+    },
+    {
+      "kind": "verification-workflow-run",
+      "url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47386501967",
+      "note": "Later successful workflow checkpoint supporting the resolution."
+    }
+  ],
+  "related_record_ids": [
+    "HCRK-ER-000020"
+  ],
+  "related_workflow_runs": [
+    47386351455,
+    47386501967
+  ],
+  "related_commits": [],
+  "history": [
+    {
+      "date": "2026-12-04",
+      "event": "record-created",
+      "details": "Historical workflow occurrence 47386351455 reconciled into its own permanent engineering record and GitHub Issue."
+    },
+    {
+      "date": "2026-12-04",
+      "event": "mitigation-verified",
+      "details": "Later successful workflow run 47386501967 supports the recorded resolution."
+    }
+  ]
+}
