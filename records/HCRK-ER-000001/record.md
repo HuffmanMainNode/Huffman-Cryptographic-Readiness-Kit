@@ -55,3 +55,8 @@ All new workflows that check out HCRK must use the SHA-256-aware checkout proced
 ## Closure review
 
 Not closed. Resolution is recorded as fixed, but the record remains in monitoring pending subsequent scheduled and pull-request workflow runs.
+
+
+## Review update — 2026-12-27
+
+The record was re-reviewed during the mainline integrity hardening pass. Its original mitigation remains in place; the record remains under monitoring through the next scheduled integrity run.
