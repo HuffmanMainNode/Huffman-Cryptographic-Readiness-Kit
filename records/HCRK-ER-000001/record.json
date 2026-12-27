@@ -7,8 +7,8 @@
   "status": "monitoring",
   "resolution": "fixed",
   "opened_at": "2026-12-04",
-  "last_reviewed_at": "2026-12-04",
-  "next_review_due": "2026-12-11",
+  "last_reviewed_at": "2026-12-27",
+  "next_review_due": "2027-01-03",
   "issue_number": 3,
   "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/3",
   "project_impact": "The first ERCS validation attempt failed before the validator ran. No application source or tests were affected. Corrected workflow now passes.",
@@ -62,6 +62,11 @@
       "date": "2026-12-04",
       "event": "mitigation-verified",
       "details": "Replaced generic checkout with SHA-256-aware checkout; run 47408884186 passed."
+    },
+    {
+      "date": "2026-12-27",
+      "event": "review-checkpoint",
+      "details": "Re-reviewed the historical SHA-256 checkout failure. The current integrity workflow retains the SHA-256-aware checkout procedure; monitoring continues through the next scheduled integrity run."
     }
   ]
 }

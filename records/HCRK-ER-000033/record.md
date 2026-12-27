@@ -3,7 +3,7 @@
 Permanent record ID: HCRK-ER-000033  
 Canonical issue: [Issue #36](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36)  
 Current status: Monitoring  
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-27
 
 ## Executive summary
 The first Git-tree manifest verifier run correctly rejected an incomplete baseline inventory. The initial manifest covered the 32 JSON records, 32 Markdown case files, registry, and incident index, but omitted supporting files tracked beneath records/.
@@ -47,3 +47,8 @@ Manifest generation selected only registry, incident index, and record.json/reco
 
 ## Monitoring review
 Mitigation verified in workflow run [47461504674](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504674). Full CI matrix [47461504699](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/actions/runs/47461504699) passed on Python 3.11, 3.12, and 3.13. Keep monitoring until the governance baseline is merged and a scheduled default-branch reconciliation is observed.
+
+
+## Review update — 2026-12-27
+
+The record was re-reviewed during the mainline integrity hardening pass. Its original mitigation remains in place; the record remains under monitoring through the next scheduled integrity run.

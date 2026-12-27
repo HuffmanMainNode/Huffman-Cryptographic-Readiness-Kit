@@ -15,8 +15,8 @@
       "issue_number": 3,
       "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/3",
       "opened_at": "2026-12-04",
-      "last_reviewed_at": "2026-12-04",
-      "next_review_due": "2026-12-11"
+      "last_reviewed_at": "2026-12-27",
+      "next_review_due": "2027-01-03"
     },
     {
       "id": "HCRK-ER-000002",
@@ -463,8 +463,8 @@
       "issue_number": 36,
       "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/36",
       "opened_at": "2026-12-05",
-      "last_reviewed_at": "2026-12-05",
-      "next_review_due": "2026-12-12"
+      "last_reviewed_at": "2026-12-27",
+      "next_review_due": "2027-01-03"
     },
     {
       "id": "HCRK-ER-000034",
@@ -477,8 +477,8 @@
       "issue_number": 37,
       "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/37",
       "opened_at": "2026-12-05",
-      "last_reviewed_at": "2026-12-05",
-      "next_review_due": "2026-12-12"
+      "last_reviewed_at": "2026-12-27",
+      "next_review_due": "2027-01-03"
     },
     {
       "id": "HCRK-ER-000035",
@@ -491,8 +491,8 @@
       "issue_number": 38,
       "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/38",
       "opened_at": "2026-12-05",
-      "last_reviewed_at": "2026-12-05",
-      "next_review_due": "2026-12-12"
+      "last_reviewed_at": "2026-12-27",
+      "next_review_due": "2027-01-03"
     },
     {
       "id": "HCRK-ER-000036",
@@ -505,8 +505,8 @@
       "issue_number": 39,
       "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/39",
       "opened_at": "2026-12-05",
-      "last_reviewed_at": "2026-12-05",
-      "next_review_due": "2026-12-12"
+      "last_reviewed_at": "2026-12-27",
+      "next_review_due": "2027-01-03"
     }
   ]
 }

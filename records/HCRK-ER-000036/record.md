@@ -3,7 +3,7 @@
 Permanent record ID: HCRK-ER-000036  
 Canonical issue: [Issue #39](https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/39)  
 Current status: Monitoring  
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-27
 
 ## Executive summary
 This is a distinct failed workflow occurrence caused by the incomplete ERCS baseline manifest recorded in HCRK-ER-000033. It is preserved separately rather than merged into the root-cause event.
@@ -34,3 +34,8 @@ Regenerate the manifest from the complete tracked Git tree after all new records
 
 ## Monitoring
 The mitigation is verified. Keep this record in monitoring until the ERCS baseline is merged and a scheduled default-branch reconciliation is observed.
+
+
+## Review update — 2026-12-27
+
+The record was re-reviewed during the mainline integrity hardening pass. Its original mitigation remains in place; the record remains under monitoring through the next scheduled integrity run.

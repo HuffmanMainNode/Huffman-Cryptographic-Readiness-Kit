@@ -7,8 +7,8 @@
   "status": "monitoring",
   "resolution": "fixed",
   "opened_at": "2026-12-05",
-  "last_reviewed_at": "2026-12-05",
-  "next_review_due": "2026-12-12",
+  "last_reviewed_at": "2026-12-27",
+  "next_review_due": "2027-01-03",
   "issue_number": 37,
   "issue_url": "https://github.com/HuffmanMainNode/Huffman-Cryptographic-Readiness-Kit/issues/37",
   "project_impact": "The ERCS integrity workflow correctly stopped before downstream checks because the manifest inventory had not yet been refreshed to include all tracked record-library files.",
@@ -82,6 +82,11 @@
       "date": "2026-12-05",
       "event": "mitigation-verified",
       "details": "Corrected manifest and full ERCS workflow passed run 47461504674; 113 Git-tree files, 14 adversarial tests, 36 records, and 36 live Issues verified. Full CI matrix run 47461504699 also passed."
+    },
+    {
+      "date": "2026-12-27",
+      "event": "review-checkpoint",
+      "details": "Re-reviewed the historical manifest-inventory failure. The mainline hardening candidate includes full-tree manifest verification and regression tests; monitoring continues through the next scheduled integrity run."
     }
   ]
 }
